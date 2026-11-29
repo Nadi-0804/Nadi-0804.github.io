@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nadia Gouroubera — AI Systems & Computer Vision</title>
+    <meta
+      name="description"
+      content="Portfolio IA de Nadia Gouroubera (Nadi-0804) : Computer Vision, Deep Learning, Détection d'anomalies, Interfaces Holographiques et Développement Web."
+    />
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./assets/css/style.css" />
+  </head>
+  <body>
+    <canvas id="neural-bg" aria-hidden="true"></canvas>
+
+    <header class="navbar" id="top">
+      <div class="nav-inner">
+        <a href="#top" class="brand">
+          <span class="brand-badge">NG</span>
+          <span class="brand-name">NADIA<span class="accent">.AI</span></span>
+        </a>
+
+        <nav class="nav-links" aria-label="Navigation principale">
+          <a href="#expertise">Expertise</a>
+          <a href="#projects">Projets</a>
+          <a href="#stack">Architecture</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a
+            href="https://github.com/Nadi-0804"
+            target="_blank"
+            rel="noopener"
+            class="btn-ghost"
+          >
+            GitHub
+          </a>
+          <button
+            type="button"
+            id="theme-toggle"
+            class="btn-icon"
+            title="Changer de thème"
+            aria-label="Changer de thème"
+          >
+            ☀
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO SECTION -->
+      <section class="hero section">
+        <div class="hero-content">
+          <div class="status-pill">
+            <span class="pulse-dot"></span>
+            <span>APPLIED AI · COMPUTER VISION · DEEP LEARNING</span>
+          </div>
+
+          <h1>
+            Je conçois des systèmes
+            <span class="gradient-text">d’IA appliquée</span>
+            &amp; d’interaction temps réel.
+          </h1>
+
+          <p class="hero-desc">
+            <strong>Nadia Gouroubera</strong> — Spécialiste en Intelligence Artificielle,
+            Computer Vision et architectures Deep Learning. Je transforme des modèles complexes
+            (PyTorch, YOLO, MediaPipe) en produits concrets, fiables et déployés.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn-primary">Explorer mes projets</a>
+            <a href="#contact" class="btn-secondary">Me contacter</a>
+            <a
+              href="https://competencecoiffure.com/"
+              target="_blank"
+              rel="noopener"
+              class="btn-ghost-border"
+            >
+              Site client en ligne ↗
+            </a>
+          </div>
+
+          <div class="hero-meta">
+            <div>
+              <span>LOCALISATION</span>
+              <strong>Gatineau / Ottawa · Canada</strong>
+            </div>
+            <div>
+              <span>SPÉCIALITÉS</span>
+              <strong>Vision · Anomaly DL · Web Apps</strong>
+            </div>
+            <div>
+              <span>DÉPÔTS PUBLICS</span>
+              <strong>10 Projets sur GitHub</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- HOLOGRAPHIC AI TERMINAL CARD -->
+        <aside class="hero-visual" aria-label="Console système IA">
+          <div class="holo-card">
+            <div class="holo-card-bar">
+              <span class="dots"><i></i><i></i><i></i></span>
+              <span class="holo-title">SYS://NADIA_AI_CORE</span>
+              <span class="holo-live">ONLINE</span>
+            </div>
+
+            <div class="holo-orbit-wrap">
+              <canvas id="hero-core" width="320" height="220"></canvas>
+            </div>
+
+            <div class="holo-metrics">
+              <div class="hm-item">
+                <span>VISION MODELS</span>
+                <strong>YOLO · MediaPipe</strong>
+              </div>
+              <div class="hm-item">
+                <span>DEEP LEARNING</span>
+                <strong>PyTorch AE / DAE</strong>
+              </div>
+              <div class="hm-item">
+                <span>CYBER ML</span>
+                <strong>CICIDS2017 · 78 feat.</strong>
+              </div>
+              <div class="hm-item">
+                <span>WEB PROD</span>
+                <strong>FastAPI · Three.js</strong>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- EXPERTISE SECTION -->
+      <section id="expertise" class="section">
+        <div class="section-head">
+          <span class="section-index">01 // POSITIONNEMENT</span>
+          <h2>De la recherche Deep Learning aux systèmes déployés</h2>
+        </div>
+
+        <div class="expertise-grid">
+          <article class="glass-card">
+            <div class="card-tag">01 · COMPUTER VISION &amp; 3D</div>
+            <h3>Interaction gestuelle &amp; détection temps réel</h3>
+            <p>
+              Conception d’interfaces homme-machine sans contact (suivi des 21 points de la main,
+              détection Air-Tap, raycasting 3D) et pipelines de détection d’objets temps réel
+              sous WebRTC et OpenCV.
+            </p>
+          </article>
+
+          <article class="glass-card">
+            <div class="card-tag">02 · ANOMALY DETECTION &amp; CYBER</div>
+            <h3>Modèles robustes pour la fraude &amp; les risques</h3>
+            <p>
+              Entraînement d’Autoencodeurs classiques et Denoising Autoencoders (PyTorch) sur
+              transactions normales, calibration par quantiles et classification multi-classes de
+              menaces réseau avec explicabilité.
+            </p>
+          </article>
+
+          <article class="glass-card">
+            <div class="card-tag">03 · FULL-STACK AI &amp; WEB</div>
+            <h3>APIs, dashboards &amp; sites en production</h3>
+            <p>
+              Mise en production de modèles derrière des APIs FastAPI robustes, tableaux de bord
+              Streamlit interactifs et sites web clients complets livrés en production.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- PROJECTS SECTION -->
+      <section id="projects" class="section">
+        <div class="section-head row-between">
+          <div>
+            <span class="section-index">02 // RÉALISATIONS</span>
+            <h2>Projets sélectionnés</h2>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Filtrer les projets">
+            <button type="button" class="filter-btn active" data-filter="all">Tous</button>
+            <button type="button" class="filter-btn" data-filter="vision">Computer Vision &amp; 3D</button>
+            <button type="button" class="filter-btn" data-filter="dl">Deep Learning &amp; Cyber</button>
+            <button type="button" class="filter-btn" data-filter="web">Web Production</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projects-grid"></div>
+
+        <div class="more-repos-box">
+          <div>
+            <strong>Autres expérimentations &amp; travaux académiques sur GitHub</strong>
+            <p>
+              Bots et notebooks (<code>Aminadi-bot</code>), prédiction logistique
+              (<code>Delais_de_Livraison</code>), applications Java (<code>GestionEtudiants</code>)
+              et interfaces web (<code>web_client</code>).
+            </p>
+          </div>
+          <a
+            href="https://github.com/Nadi-0804?tab=repositories"
+            target="_blank"
+            rel="noopener"
+            class="btn-secondary"
+          >
+            Voir tous les dépôts ↗
+          </a>
+        </div>
+      </section>
+
+      <!-- TECH STACK SECTION -->
+      <section id="stack" class="section">
+        <div class="section-head">
+          <span class="section-index">03 // ARCHITECTURE TECHNIQUE</span>
+          <h2>Outils &amp; technologies maîtrisés</h2>
+        </div>
+
+        <div class="stack-grid" id="stack-grid"></div>
+      </section>
+
+      <!-- CONTACT SECTION -->
+      <section id="contact" class="section">
+        <div class="contact-panel">
+          <div class="contact-left">
+            <span class="section-index">04 // CONTACT</span>
+            <h2>Discutons d’IA, de Computer Vision ou d’un projet ambitieux</h2>
+            <p>
+              Disponible pour échanger autour de systèmes d’IA appliquée, de prototypes de vision
+              par ordinateur ou de développements web sur mesure.
+            </p>
+          </div>
+
+          <div class="contact-actions">
+            <a href="mailto:nadiagouroubera40@gmail.com" class="btn-primary">
+              nadiagouroubera40@gmail.com
+            </a>
+            <button type="button" id="copy-email" class="btn-secondary">
+              Copier l’adresse e-mail
+            </button>
+            <div class="social-row">
+              <a
+                href="https://github.com/Nadi-0804"
+                target="_blank"
+                rel="noopener"
+                class="social-chip"
+              >
+                GitHub · Nadi-0804 ↗
+              </a>
+              <a
+                href="https://competencecoiffure.com/"
+                target="_blank"
+                rel="noopener"
+                class="social-chip"
+              >
+                Compétence Coiffure ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>© 2026 Nadia Gouroubera — Nadi-0804</span>
+      <a href="#top">Retour en haut ↑</a>
+    </footer>
+
+    <script type="module" src="./assets/js/main.js"></script>
+  </body>
+</html>
