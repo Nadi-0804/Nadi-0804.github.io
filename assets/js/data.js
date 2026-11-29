@@ -2,122 +2,92 @@ export const PROJECTS = [
   {
     id: 'holo-keyboard',
     category: 'vision',
-    badge: 'COMPUTER VISION · HCI',
-    title: 'HOLO KEYBOARD AI',
+    tag: 'Vision & 3D',
+    title: 'Holo Keyboard AI',
     summary:
-      'Clavier holographique sans contact contrôlé par webcam. Détection de frappe Air-Tap, Pinch et Maintien sur deux mains simultanées avec perspective 3D, lissage anti-tremblement et synthèse audio Web Audio.',
-    highlights: [
-      'Suivi 2 mains (42 landmarks) via MediaPipe Tasks Vision',
-      'Détecteur Air-Tap invariant à la distance caméra',
-      'Dispositions AZERTY / QWERTY + lecture vocale TTS'
-    ],
-    tags: ['MediaPipe', 'JavaScript', 'Web Audio', 'Canvas 2D', 'Vite'],
+      'Clavier virtuel projeté sur le flux webcam pour écrire dans les airs : tape du doigt, pincement ou maintien sur deux mains, avec dispositions AZERTY/QWERTY et retour sonore.',
+    tech: ['MediaPipe', 'JavaScript', 'Canvas', 'Web Audio', 'Vite'],
+    image: './assets/img/projects/holo-keyboard.png',
     repoUrl: 'https://github.com/Nadi-0804/HOLO_KEYBOARD_AI-',
-    liveUrl: null,
-    featured: true
+    liveUrl: null
   },
   {
     id: 'handverse-ai',
     category: 'vision',
-    badge: '3D HOLOGRAM · VISION',
-    title: 'HANDVERSE AI',
+    tag: 'Vision & 3D',
+    title: 'Handverse AI',
     summary:
-      'Espace de travail holographique permettant de sélectionner, déplacer, pivoter et redimensionner des modèles 3D (Tour Eiffel, Sphère Quantique, Engrenage) par gestes naturels avec hitboxes volumétriques.',
-    highlights: [
-      'Raycasting 3D précis avec réticule laser et lissage EMA',
-      'Hystérésis de pincement + redimensionnement à deux mains',
-      'Mode souris de secours intégré sans webcam'
-    ],
-    tags: ['Three.js', 'MediaPipe', 'WebGL', 'Computer Vision'],
+      'Contrôle d’objets 3D en temps réel devant la webcam : pointer pour sélectionner, pincer pour déplacer, pivoter à main ouverte et redimensionner à deux mains (avec mode souris intégré).',
+    tech: ['Three.js', 'MediaPipe', 'WebGL', 'JavaScript'],
+    image: './assets/img/projects/handverse.png',
     repoUrl: 'https://github.com/Nadi-0804/HANDVERSE_AI',
-    liveUrl: null,
-    featured: true
+    liveUrl: null
   },
   {
     id: 'autoencoder-fraud',
     category: 'dl',
-    badge: 'DEEP LEARNING · PYTORCH',
+    tag: 'IA & Sécurité',
     title: 'Autoencoder Fraud Detection',
     summary:
-      'Système non supervisé de détection de fraudes bancaires comparant un Autoencodeur classique (AE) et un Denoising Autoencoder (DAE) entraînés uniquement sur transactions légitimes.',
-    highlights: [
-      'Architecture symétrique PyTorch (7 → 16 → 8 → 4 → 7)',
-      'Calibration statistique aux 99e et 95e percentiles',
-      'Explicabilité des anomalies variable par variable'
-    ],
-    tags: ['PyTorch', 'Autoencoder', 'Scikit-learn', 'Streamlit'],
+      'Détection de fraudes bancaires par PyTorch en comparant un Autoencodeur classique et un Denoising Autoencoder entraînés sur les transactions saines, avec explication variable par variable.',
+    tech: ['PyTorch', 'Scikit-learn', 'Pandas', 'Streamlit'],
+    image: './assets/img/projects/autoencoder.png',
     repoUrl: 'https://github.com/Nadi-0804/Autoencoder_Fraud_Detection',
-    liveUrl: null,
-    featured: false
+    liveUrl: null
   },
   {
     id: 'cyber-risk',
     category: 'dl',
-    badge: 'CYBERSÉCURITÉ · ML',
-    title: 'Cyber Intrusion Detection',
+    tag: 'IA & Sécurité',
+    title: 'Prédiction de risques réseau',
     summary:
-      'Plateforme de détection d’intrusions réseau entraînée sur CICIDS2017 (78 caractéristiques, 13 classes d’attaques) avec API REST FastAPI, assainissement temps réel et tableau de bord autonome.',
-    highlights: [
-      'Pipeline robuste gérant NaN / Infinity et 78 features réseau',
-      'Scénarios réels pré-calibrés (BENIGN, DDoS, PortScan)',
-      'API FastAPI + mode local autonome avec export CSV'
-    ],
-    tags: ['FastAPI', 'Random Forest', 'CICIDS2017', 'Streamlit'],
+      'Classification de trafic réseau sur CICIDS2017 (78 variables, 13 classes d’attaques) combinant une API FastAPI et un tableau de bord Streamlit avec scénarios pré-calibrés et analyse CSV.',
+    tech: ['FastAPI', 'Random Forest', 'CICIDS2017', 'Streamlit'],
+    image: './assets/img/projects/cyber-risk.png',
     repoUrl: 'https://github.com/Nadi-0804/Prediction_de_risques',
-    liveUrl: null,
-    featured: false
+    liveUrl: null
   },
   {
     id: 'yolo-vision',
     category: 'vision',
-    badge: 'TEMPS RÉEL · YOLO',
+    tag: 'Vision & 3D',
     title: 'YOLO Vision AI',
     summary:
-      'Application de détection d’objets en temps réel sur flux webcam WebRTC et analyse d’images avec tableau de bord analytique en direct, filtrage dynamique des classes et export d’images annotées.',
-    highlights: [
-      'Inférence locale Ultralytics YOLO + OpenCV',
-      'Dashboard temps réel via fragments Streamlit non bloquants',
-      'Double mode Webcam WebRTC & Analyse d’image'
-    ],
-    tags: ['Ultralytics YOLO', 'OpenCV', 'WebRTC', 'Streamlit'],
+      'Application de détection d’objets sur flux webcam en direct (WebRTC) et sur image fixe, avec seuil de confiance réglable, filtrage des catégories et statistiques en temps réel.',
+    tech: ['Ultralytics YOLO', 'OpenCV', 'WebRTC', 'Streamlit'],
+    image: './assets/img/projects/yolo-vision.png',
     repoUrl: 'https://github.com/Nadi-0804/YOLO_Object_Detection',
-    liveUrl: null,
-    featured: false
+    liveUrl: null
   },
   {
     id: 'competence-coiffure',
     category: 'web',
-    badge: 'CLIENT EN PRODUCTION',
+    tag: 'Site client en ligne',
     title: 'Compétence Coiffure — Gatineau',
     summary:
-      'Conception complète et mise en ligne du site web officiel d’un salon de coiffure à Gatineau : présentation des services (coiffure, coloration, tresses, soins), prise de contact et identité professionnelle.',
-    highlights: [
-      'Site déployé en production sous nom de domaine propre',
-      'Structure claire orientée clients locaux & mobile',
-      'Mise en valeur des prestations et coordonnées'
-    ],
-    tags: ['Web Design', 'HTML / CSS', 'Production', 'UX Client'],
+      'Conception et mise en ligne du site vitrine d’un salon de coiffure à Gatineau : présentation des services, coloration, tresses, soins capillaires et informations pratiques.',
+    tech: ['Web Design', 'HTML / CSS', 'Responsive', 'Mise en production'],
+    image: './assets/img/projects/competence-coiffure.png',
     repoUrl: null,
-    liveUrl: 'https://competencecoiffure.com/',
-    featured: false
+    liveUrl: 'https://competencecoiffure.com/'
   }
 ]
 
 export const TECH_STACK = [
   {
-    category: 'Computer Vision & 3D',
-    items: ['Ultralytics YOLO', 'MediaPipe Vision', 'OpenCV', 'Three.js / WebGL', 'WebRTC', 'Canvas 2D']
+    category: 'Vision & 3D',
+    items: ['Ultralytics YOLO', 'MediaPipe', 'OpenCV', 'Three.js', 'WebRTC', 'Canvas 2D']
   },
   {
-    category: 'Deep Learning & ML',
-    items: ['PyTorch', 'Autoencoders / DAE', 'Scikit-learn', 'Anomaly Detection', 'Pandas', 'NumPy']
+    category: 'Deep Learning & Data',
+    items: ['PyTorch', 'Autoencoders / DAE', 'Scikit-learn', 'Pandas', 'NumPy', 'Jupyter']
   },
   {
-    category: 'APIs & Data Apps',
-    items: ['FastAPI', 'Uvicorn', 'Streamlit', 'Pydantic', 'REST APIs', 'Joblib']
+    category: 'APIs & Interfaces Python',
+    items: ['FastAPI', 'Uvicorn', 'Streamlit', 'Pydantic', 'Joblib']
   },
   {
-    category: 'Web & Ingénierie',
-    items: ['Python', 'JavaScript ES6+', 'HTML5 / CSS3', 'Vite', 'Git / GitHub', 'Déploiement Web']
+    category: 'Web & Outils',
+    items: ['Python', 'JavaScript', 'HTML / CSS', 'Vite', 'Git & GitHub']
   }
 ]
