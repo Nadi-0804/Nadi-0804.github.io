@@ -1,4 +1,5 @@
 import { PROJECTS, TECH_STACK } from './data.js'
+import { initParticleNetwork, initPortraitOrbit } from './motionBg.js'
 
 const projectsGrid = document.querySelector('#projects-grid')
 const stackGrid = document.querySelector('#stack-grid')
@@ -201,3 +202,5 @@ setupProfilePhoto()
 renderProjects('all')
 renderStack()
 observeReveals(document)
+initParticleNetwork(document.querySelector('#motion-bg'))
+initPortraitOrbit(document.querySelector('#portrait-orbit'))
