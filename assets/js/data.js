@@ -1,12 +1,202 @@
+export const I18N = {
+  fr: {
+    navAbout: 'Expertise',
+    navExperience: 'Parcours',
+    navProjects: 'Projets',
+    navStack: 'Compétences',
+    navContact: 'Contact',
+    navCv: 'Mon CV',
+    welcome: 'Bienvenue dans mon portfolio',
+    heroRolePrefix: 'développeuse en ',
+    roles: [
+      'Machine Learning appliqué',
+      'Deep Learning & Vision',
+      'Applications NLP & LLM',
+      'Analyse & Conception de Systèmes'
+    ],
+    heroDesc:
+      'Je conçois des solutions d’IA appliquée, du machine learning et du deep learning jusqu’à l’analyse, la conception de systèmes et la mise en ligne d’applications web complètes.',
+    ctaProjects: 'Découvrir mes projets',
+    ctaCv: 'Consulter mon CV ↗',
+    ctaContact: 'Me contacter',
+    factLocLabel: 'Basée à',
+    factLocVal: 'Gatineau / Ottawa',
+    factLangLabel: 'Langues',
+    factLangVal: 'Bilingue · Français & Anglais',
+    factGitLabel: 'GitHub',
+    factGitVal: 'Nadi-0804 · 10 dépôts',
+    aboutTitle: 'Domaines d’expertise',
+    aboutSub: 'Ce que je maîtrise en IA appliquée, ingénierie logicielle et données.',
+    aboutCards: [
+      {
+        title: 'Machine Learning & Deep Learning appliqué',
+        text: 'Prétraitement de données, feature engineering, validation croisée (Random Forest, SVM, Régression Logistique) et réseaux profonds sous PyTorch, TensorFlow et Keras — incluant la vision par ordinateur (YOLO, MediaPipe) et la détection d’anomalies par Autoencodeurs.'
+      },
+      {
+        title: 'NLP, Agents IA & Applications LLM',
+        text: 'Conception de chatbots et d’agents intelligents avec LangChain, Groq (Llama 3.3) et OpenAI API, intégrant mémoire conversationnelle, prompt engineering, recherche web et notions de RAG / embeddings.'
+      },
+      {
+        title: 'Analyse, conception de systèmes & Web',
+        text: 'Analyse et conception de systèmes, modélisation SQL et NoSQL (MongoDB Atlas/Compass), APIs REST (FastAPI, Flask), tableaux de bord Power BI & Streamlit, tests logiciels et déploiement (Netlify, Azure).'
+      }
+    ],
+    expTitle: 'Parcours & expériences',
+    expSub: 'Expériences pratiques en IA, analyse de données et formation spécialisée.',
+    projectsTitle: 'Mes projets',
+    projectsSub: 'Clique sur une capture pour agrandir l’interface, ou ouvre le dépôt GitHub.',
+    filterAll: 'Tous (7)',
+    filterVision: 'Vision & 3D',
+    filterDl: 'ML, DL & Sécurité',
+    filterWeb: 'Web',
+    moreReposTitle: 'Autres projets IA, ML & logiciels sur GitHub',
+    moreReposText:
+      'Agents conversationnels MultiAgent IA, compétition Kaggle (prédiction de matchs), Text-to-Speech, prédiction de délais de livraison, chatbot nutritionnel et applications Java/C#.',
+    moreReposBtn: 'Voir tous les dépôts ↗',
+    stackTitle: 'Compétences & outils',
+    stackSub: 'Langages, frameworks IA, bases de données et plateformes de déploiement.',
+    contactTitle: 'Discutons de vos projets en IA ou développement',
+    contactSub:
+      'Bilingue français / anglais. Disponible par courriel, téléphone ou LinkedIn.',
+    copyEmail: 'Copier l’adresse courriel',
+    copiedEmail: '✓ Adresse copiée',
+    backToTop: 'Haut de page ↑',
+    enlargeHint: 'Agrandir l’interface',
+    codeBtn: 'Code GitHub ↗',
+    siteBtn: 'Visiter le site ↗'
+  },
+  en: {
+    navAbout: 'Expertise',
+    navExperience: 'Experience',
+    navProjects: 'Projects',
+    navStack: 'Skills',
+    navContact: 'Contact',
+    navCv: 'Resume / CV',
+    welcome: 'Welcome to my portfolio',
+    heroRolePrefix: 'builder in ',
+    roles: [
+      'Applied Machine Learning',
+      'Applied Deep Learning',
+      'NLP & LLM Applications',
+      'Systems Analysis & Design'
+    ],
+    heroDesc:
+      'I build applied AI solutions—from machine learning and deep learning models to systems analysis, architecture design and production web applications.',
+    ctaProjects: 'Explore my projects',
+    ctaCv: 'View my Resume ↗',
+    ctaContact: 'Contact me',
+    factLocLabel: 'Based in',
+    factLocVal: 'Gatineau / Ottawa',
+    factLangLabel: 'Languages',
+    factLangVal: 'Bilingual · French & English',
+    factGitLabel: 'GitHub',
+    factGitVal: 'Nadi-0804 · 10 repositories',
+    aboutTitle: 'Core Expertise',
+    aboutSub: 'Applied AI, systems engineering and full-stack data delivery.',
+    aboutCards: [
+      {
+        title: 'Applied Machine Learning & Deep Learning',
+        text: 'Data preprocessing, feature engineering, cross-validation (Random Forest, SVM, Logistic Regression) and neural networks with PyTorch, TensorFlow and Keras—including real-time computer vision (YOLO, MediaPipe) and Autoencoder anomaly detection.'
+      },
+      {
+        title: 'NLP, AI Agents & LLM Applications',
+        text: 'Building conversational AI agents and chatbots using LangChain, Groq (Llama 3.3) and OpenAI API with conversational memory, prompt engineering, web-search integration and RAG / embeddings fundamentals.'
+      },
+      {
+        title: 'Systems Analysis, Design & Web',
+        text: 'Systems analysis and software design, SQL & NoSQL modeling (MongoDB Atlas/Compass), REST APIs (FastAPI, Flask), Power BI & Streamlit dashboards, QA testing and cloud deployment (Netlify, Azure).'
+      }
+    ],
+    expTitle: 'Experience & Education',
+    expSub: 'Hands-on AI development, data analytics and computer science training.',
+    projectsTitle: 'Featured Projects',
+    projectsSub: 'Click any interface preview to zoom in, or open the GitHub repository.',
+    filterAll: 'All (7)',
+    filterVision: 'Vision & 3D',
+    filterDl: 'ML, DL & Security',
+    filterWeb: 'Web',
+    moreReposTitle: 'Additional AI, ML & software projects on GitHub',
+    moreReposText:
+      'MultiAgent IA conversational agents, Kaggle match outcome prediction, Text-to-Speech deep learning, delivery delay prediction, nutritional chatbot, Java and C# coursework.',
+    moreReposBtn: 'View all repositories ↗',
+    stackTitle: 'Technical Skills & Stack',
+    stackSub: 'Languages, AI frameworks, databases and deployment tools.',
+    contactTitle: 'Let’s connect on AI, data or software projects',
+    contactSub:
+      'Bilingual in French & English. Reach out via email, phone or LinkedIn.',
+    copyEmail: 'Copy email address',
+    copiedEmail: '✓ Email copied',
+    backToTop: 'Back to top ↑',
+    enlargeHint: 'Zoom interface',
+    codeBtn: 'GitHub Code ↗',
+    siteBtn: 'Visit live site ↗'
+  }
+}
+
+export const EXPERIENCES = [
+  {
+    period: { fr: 'Mai 2026 – Présent', en: 'May 2026 – Present' },
+    role: { fr: 'Fondatrice & Développeuse IA', en: 'Founder & AI Developer' },
+    org: 'MultiAgent IA — Ottawa, Canada',
+    points: {
+      fr: [
+        'Développement d’une application d’agents IA avec Python, Groq (Llama 3.3) et LangChain.',
+        'Intégration de mémoire conversationnelle, recherche web et chatbots spécialisés (restaurants, cliniques, salons, e-commerce).',
+        'Création d’un widget JavaScript réutilisable relié à un backend Flask, EmailJS et Google Analytics, déployé sur Netlify.'
+      ],
+      en: [
+        'Developed an AI-agent application using Python, Groq Llama 3.3 and LangChain for practical conversational workflows.',
+        'Implemented conversational memory, web-search integration and specialized chatbots for restaurants, clinics, salons and e-commerce.',
+        'Built an embeddable JavaScript widget connected to a Flask backend with EmailJS, Google Analytics and Netlify hosting.'
+      ]
+    }
+  },
+  {
+    period: { fr: 'Juin 2026', en: 'June 2026' },
+    role: { fr: 'Stagiaire Analyste de Données', en: 'Data Analyst Intern' },
+    org: 'FedEthics — Remote',
+    points: {
+      fr: [
+        'Contribution à un projet de recherche Data & IA convertissant du contenu écrit en audio par deep learning sous Google Colab.',
+        'Préparation et analyse des données, validation d’un prototype Text-to-Speech et rédaction de documentation technique.'
+      ],
+      en: [
+        'Contributed to a data and AI research project transforming written content into audio using deep-learning workflows in Google Colab.',
+        'Supported data preparation, analysis, Text-to-Speech proof-of-concept evaluation and project documentation.'
+      ]
+    }
+  },
+  {
+    period: { fr: 'Sept. 2025 – Présent', en: 'Sept. 2025 – Present' },
+    role: {
+      fr: 'DEC — Informatique : Intelligence Artificielle',
+      en: 'DEC — Computer Science: Artificial Intelligence'
+    },
+    org: 'Collège La Cité — Ottawa, ON',
+    points: {
+      fr: [
+        'Machine Learning & Deep Learning appliqués, programmation Python / C# / Java, bases de données SQL & NoSQL (MongoDB).',
+        'Analyse et conception de systèmes, visualisation Power BI, développement web et assurance qualité logicielle.'
+      ],
+      en: [
+        'Applied Machine Learning & Deep Learning, Python / C# / Java programming, SQL & NoSQL databases (MongoDB).',
+        'Systems analysis & design, Power BI data visualization, web development and software quality assurance.'
+      ]
+    }
+  }
+]
+
 export const PROJECTS = [
   {
     id: 'holo-keyboard',
     category: 'vision',
-    tag: 'Vision & 3D',
+    tag: { fr: 'Vision & 3D', en: 'Vision & 3D' },
     title: 'Holo Keyboard AI',
-    summary:
-      'Clavier virtuel projeté sur le flux webcam pour écrire dans les airs : tape du doigt, pincement ou maintien sur deux mains, avec dispositions AZERTY/QWERTY et retour sonore.',
-    tech: ['MediaPipe', 'JavaScript', 'Canvas', 'Web Audio', 'Vite'],
+    summary: {
+      fr: 'Clavier virtuel projeté sur le flux webcam pour écrire dans les airs : tape du doigt, pincement ou maintien sur deux mains, avec dispositions AZERTY/QWERTY et retour sonore.',
+      en: 'Contactless holographic air keyboard tracked via webcam: supports Air-Tap, Pinch and Dwell typing across two hands with AZERTY/QWERTY layouts and synthesized sound.'
+    },
+    tech: ['MediaPipe', 'JavaScript', 'Canvas 2D', 'Web Audio', 'Vite'],
     image: './assets/img/projects/holo-keyboard.png',
     repoUrl: 'https://github.com/Nadi-0804/HOLO_KEYBOARD_AI-',
     liveUrl: null
@@ -14,10 +204,12 @@ export const PROJECTS = [
   {
     id: 'handverse-ai',
     category: 'vision',
-    tag: 'Vision & 3D',
+    tag: { fr: 'Vision & 3D', en: 'Vision & 3D' },
     title: 'Handverse AI',
-    summary:
-      'Contrôle d’objets 3D en temps réel devant la webcam : pointer pour sélectionner, pincer pour déplacer, pivoter à main ouverte et redimensionner à deux mains (avec mode souris intégré).',
+    summary: {
+      fr: 'Contrôle d’objets 3D en temps réel devant la webcam : pointer pour sélectionner, pincer pour déplacer, pivoter à main ouverte et redimensionner à deux mains (avec mode souris intégré).',
+      en: 'Real-time 3D object manipulation via webcam hand gestures: point to select, pinch to drag, open hand to rotate and two-hand pinch to scale, with mouse fallback.'
+    },
     tech: ['Three.js', 'MediaPipe', 'WebGL', 'JavaScript'],
     image: './assets/img/projects/handverse.png',
     repoUrl: 'https://github.com/Nadi-0804/HANDVERSE_AI',
@@ -26,10 +218,12 @@ export const PROJECTS = [
   {
     id: 'autoencoder-fraud',
     category: 'dl',
-    tag: 'IA & Sécurité',
+    tag: { fr: 'Deep Learning · PyTorch', en: 'Deep Learning · PyTorch' },
     title: 'Autoencoder Fraud Detection',
-    summary:
-      'Détection de fraudes bancaires par PyTorch en comparant un Autoencodeur classique et un Denoising Autoencoder entraînés sur les transactions saines, avec explication variable par variable.',
+    summary: {
+      fr: 'Détection de fraudes bancaires par PyTorch en comparant un Autoencodeur classique et un Denoising Autoencoder entraînés sur les transactions saines, avec explication variable par variable.',
+      en: 'Unsupervised credit card fraud detection in PyTorch comparing an Autoencoder and a Denoising Autoencoder trained on normal transactions with per-feature anomaly breakdown.'
+    },
     tech: ['PyTorch', 'Scikit-learn', 'Pandas', 'Streamlit'],
     image: './assets/img/projects/autoencoder.png',
     repoUrl: 'https://github.com/Nadi-0804/Autoencoder_Fraud_Detection',
@@ -38,10 +232,12 @@ export const PROJECTS = [
   {
     id: 'cyber-risk',
     category: 'dl',
-    tag: 'IA & Sécurité',
+    tag: { fr: 'Machine Learning · Sécurité', en: 'Machine Learning · Security' },
     title: 'Prédiction de risques réseau',
-    summary:
-      'Classification de trafic réseau sur CICIDS2017 (78 variables, 13 classes d’attaques) combinant une API FastAPI et un tableau de bord Streamlit avec scénarios pré-calibrés et analyse CSV.',
+    summary: {
+      fr: 'Classification de trafic réseau sur CICIDS2017 (78 variables, 13 classes d’attaques) combinant une API FastAPI et un tableau de bord Streamlit avec scénarios pré-calibrés et analyse CSV.',
+      en: 'Network intrusion detection on CICIDS2017 (78 features, 13 classes) pairing a hardened FastAPI backend with a Streamlit dashboard, calibrated presets and CSV batch export.'
+    },
     tech: ['FastAPI', 'Random Forest', 'CICIDS2017', 'Streamlit'],
     image: './assets/img/projects/cyber-risk.png',
     repoUrl: 'https://github.com/Nadi-0804/Prediction_de_risques',
@@ -50,10 +246,12 @@ export const PROJECTS = [
   {
     id: 'yolo-vision',
     category: 'vision',
-    tag: 'Vision & 3D',
+    tag: { fr: 'Vision & 3D', en: 'Vision & 3D' },
     title: 'YOLO Vision AI',
-    summary:
-      'Application de détection d’objets sur flux webcam en direct (WebRTC) et sur image fixe, avec seuil de confiance réglable, filtrage des catégories et statistiques en temps réel.',
+    summary: {
+      fr: 'Application de détection d’objets sur flux webcam en direct (WebRTC) et sur image fixe, avec seuil de confiance réglable, filtrage des catégories et statistiques en temps réel.',
+      en: 'Real-time object detection on live WebRTC webcam streams and static images with configurable confidence threshold, class filtering and live dashboard metrics.'
+    },
     tech: ['Ultralytics YOLO', 'OpenCV', 'WebRTC', 'Streamlit'],
     image: './assets/img/projects/yolo-vision.png',
     repoUrl: 'https://github.com/Nadi-0804/YOLO_Object_Detection',
@@ -62,11 +260,13 @@ export const PROJECTS = [
   {
     id: 'competence-coiffure',
     category: 'web',
-    tag: 'Site client en ligne',
+    tag: { fr: 'Site client en ligne', en: 'Live Client Site' },
     title: 'Compétence Coiffure — Gatineau',
-    summary:
-      'Conception et mise en ligne du site vitrine d’un salon de coiffure à Gatineau : présentation des services, coloration, tresses, soins capillaires et informations pratiques.',
-    tech: ['Web Design', 'HTML / CSS', 'Responsive', 'Production'],
+    summary: {
+      fr: 'Conception et mise en ligne du site vitrine d’un salon de coiffure à Gatineau hébergé sur Netlify : services, coloration, tresses, soins capillaires et prise de contact.',
+      en: 'Designed and published a live website for a hair salon in Gatineau hosted on Netlify: services showcase, styling, braiding, hair care and contact details.'
+    },
+    tech: ['HTML5 / CSS3', 'Web Design', 'Responsive', 'Netlify'],
     image: './assets/img/projects/competence-coiffure.png',
     repoUrl: null,
     liveUrl: 'https://competencecoiffure.com/'
@@ -74,11 +274,13 @@ export const PROJECTS = [
   {
     id: 'beauty-love',
     category: 'web',
-    tag: 'Web Design',
+    tag: { fr: 'Web Design', en: 'Web Design' },
     title: 'Beauty Love',
-    summary:
-      'Site web multi-pages dédié à la beauté et aux soins esthétiques (Accueil, À propos, Services, Contact) avec vitrine produits, mise en page éditoriale et navigation fluide.',
-    tech: ['HTML5', 'CSS3', 'Design multi-pages', 'UI/UX'],
+    summary: {
+      fr: 'Site web e-commerce multi-pages dédié à la beauté et aux soins esthétiques (Accueil, À propos, Services, Contact) adapté pour bureau, tablette et mobile.',
+      en: 'Responsive multi-page beauty e-commerce website (Home, About, Services, Contact) adapted cleanly across desktop, tablet and mobile viewports.'
+    },
+    tech: ['HTML5', 'CSS3', 'Responsive UI', 'Multi-pages'],
     image: './assets/img/projects/beauty-love.png',
     repoUrl: 'https://github.com/Nadi-0804/web_client',
     liveUrl: null
@@ -87,19 +289,49 @@ export const PROJECTS = [
 
 export const TECH_STACK = [
   {
-    category: 'Vision & 3D',
-    items: ['Ultralytics YOLO', 'MediaPipe', 'OpenCV', 'Three.js', 'WebRTC', 'Canvas 2D']
+    category: { fr: 'Machine Learning & Deep Learning', en: 'Machine Learning & Deep Learning' },
+    items: [
+      'PyTorch',
+      'TensorFlow / Keras',
+      'Scikit-learn',
+      'Random Forest / SVM',
+      'Autoencoders / DAE',
+      'Ultralytics YOLO',
+      'MediaPipe',
+      'OpenCV'
+    ]
   },
   {
-    category: 'Deep Learning & Data',
-    items: ['PyTorch', 'Autoencoders / DAE', 'Scikit-learn', 'Pandas', 'NumPy', 'Jupyter']
+    category: { fr: 'NLP, Agents IA & LLMs', en: 'NLP, AI Agents & LLMs' },
+    items: [
+      'LangChain',
+      'Groq API (Llama 3.3)',
+      'OpenAI API',
+      'Prompt Engineering',
+      'Conversational Memory',
+      'RAG & Embeddings'
+    ]
   },
   {
-    category: 'APIs & Interfaces Python',
-    items: ['FastAPI', 'Uvicorn', 'Streamlit', 'Pydantic', 'Joblib']
+    category: { fr: 'Systèmes, APIs & Données', en: 'Systems, APIs & Data' },
+    items: [
+      'Analyse & conception',
+      'FastAPI / Flask',
+      'Streamlit',
+      'SQL & MongoDB Atlas',
+      'Power BI',
+      'Pandas / NumPy'
+    ]
   },
   {
-    category: 'Web & Outils',
-    items: ['Python', 'JavaScript', 'HTML / CSS', 'Vite', 'Git & GitHub']
+    category: { fr: 'Langages, Cloud & Outils', en: 'Languages, Cloud & Tools' },
+    items: [
+      'Python',
+      'JavaScript / Node.js',
+      'C# / Java',
+      'HTML5 / CSS3',
+      'Microsoft Azure',
+      'Netlify / Git & GitHub'
+    ]
   }
 ]

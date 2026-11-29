@@ -30,19 +30,24 @@
         background: var(--bg-page);
         color: var(--ink);
         font-family: "Plus Jakarta Sans", system-ui, sans-serif;
-        font-size: 10.5pt;
-        line-height: 1.48;
-        padding: 28px 16px;
+        font-size: 9.8pt;
+        line-height: 1.42;
+        padding: 24px 16px;
       }
 
       .toolbar {
-        max-width: 850px;
+        max-width: 860px;
         margin: 0 auto 14px;
         display: flex;
         justify-content: space-between;
         align-items: center;
-        gap: 12px;
+        gap: 10px;
         flex-wrap: wrap;
+      }
+
+      .toolbar-right {
+        display: flex;
+        gap: 8px;
       }
 
       .toolbar a,
@@ -50,7 +55,7 @@
         font-family: inherit;
         font-size: 13px;
         font-weight: 600;
-        padding: 9px 16px;
+        padding: 9px 15px;
         border-radius: 8px;
         cursor: pointer;
         text-decoration: none;
@@ -69,18 +74,18 @@
       }
 
       .sheet {
-        max-width: 850px;
+        max-width: 860px;
         margin: 0 auto;
         background: #ffffff;
         border-radius: 12px;
-        padding: 34px 40px;
+        padding: 30px 36px;
         box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
       }
 
       .cv-header {
         border-bottom: 2px solid var(--ink);
-        padding-bottom: 14px;
-        margin-bottom: 16px;
+        padding-bottom: 12px;
+        margin-bottom: 14px;
         display: flex;
         justify-content: space-between;
         align-items: flex-end;
@@ -90,20 +95,20 @@
 
       .cv-header h1 {
         font-family: "Outfit", sans-serif;
-        font-size: 22pt;
+        font-size: 20pt;
         line-height: 1.1;
         margin-bottom: 4px;
       }
 
       .cv-role {
-        font-size: 11.5pt;
+        font-size: 10.5pt;
         font-weight: 600;
         color: var(--accent);
       }
 
       .cv-contact {
         text-align: right;
-        font-size: 9.5pt;
+        font-size: 9pt;
         color: var(--muted);
       }
 
@@ -113,68 +118,69 @@
       }
 
       .cv-section {
-        margin-bottom: 15px;
+        margin-bottom: 13px;
       }
 
       .cv-section h2 {
         font-family: "Outfit", sans-serif;
-        font-size: 11.5pt;
+        font-size: 10.5pt;
         text-transform: uppercase;
         letter-spacing: 0.06em;
         color: var(--accent);
         border-bottom: 1px solid var(--border);
-        padding-bottom: 4px;
-        margin-bottom: 9px;
+        padding-bottom: 3px;
+        margin-bottom: 7px;
       }
 
       .summary {
         color: #1e293b;
-        font-size: 10pt;
+        font-size: 9.5pt;
       }
 
       .skills-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 8px 20px;
-        font-size: 9.8pt;
+        gap: 5px 18px;
+        font-size: 9.2pt;
       }
 
-      .project-item {
-        margin-bottom: 10px;
+      .entry {
+        margin-bottom: 8px;
       }
 
-      .project-item:last-child {
+      .entry:last-child {
         margin-bottom: 0;
       }
 
-      .project-head {
+      .entry-head {
         display: flex;
         justify-content: space-between;
         align-items: baseline;
         gap: 8px;
       }
 
-      .project-head strong {
-        font-size: 10.5pt;
+      .entry-head strong {
+        font-size: 9.8pt;
       }
 
-      .project-head span {
-        font-size: 9pt;
+      .entry-head span {
+        font-size: 8.8pt;
         color: var(--accent);
         font-weight: 600;
+        white-space: nowrap;
       }
 
-      .project-item ul {
+      .entry ul {
         margin-left: 16px;
-        margin-top: 3px;
+        margin-top: 2px;
         color: #334155;
-        font-size: 9.6pt;
+        font-size: 9.1pt;
       }
 
       .two-col {
         display: grid;
-        grid-template-columns: 1.2fr 0.8fr;
-        gap: 24px;
+        grid-template-columns: 1.3fr 0.7fr;
+        gap: 20px;
       }
 
       @media print {
@@ -188,7 +194,7 @@
         .sheet {
           box-shadow: none;
           border-radius: 0;
-          padding: 12mm 14mm;
+          padding: 10mm 13mm;
           max-width: 100%;
         }
       }
@@ -206,129 +212,277 @@
   </head>
   <body>
     <div class="toolbar">
-      <a href="./index.html" class="btn-back">← Retour au portfolio</a>
-      <button type="button" class="btn-print" onclick="window.print()">
-        Imprimer / Enregistrer en PDF
-      </button>
+      <a href="./index.html" class="btn-back" id="btn-back">← Retour au portfolio</a>
+      <div class="toolbar-right">
+        <button type="button" class="btn-back" id="cv-lang-btn">English version</button>
+        <button type="button" class="btn-print" id="btn-print" onclick="window.print()">
+          Imprimer / Enregistrer en PDF
+        </button>
+      </div>
     </div>
 
-    <main class="sheet">
-      <header class="cv-header">
-        <div>
-          <h1>Nadia Rachelle Gouroubera</h1>
-          <div class="cv-role">Développeuse en Intelligence Artificielle &amp; Vision par ordinateur</div>
-        </div>
-        <div class="cv-contact">
-          <div>Gatineau / Ottawa, Canada</div>
-          <div><a href="mailto:nadiagouroubera40@gmail.com">nadiagouroubera40@gmail.com</a></div>
-          <div>
-            <a href="https://github.com/Nadi-0804" target="_blank" rel="noopener">github.com/Nadi-0804</a>
-            ·
-            <a href="https://competencecoiffure.com/" target="_blank" rel="noopener">competencecoiffure.com</a>
-          </div>
-        </div>
-      </header>
+    <main class="sheet" id="cv-sheet"></main>
 
-      <section class="cv-section">
-        <h2>Profil</h2>
-        <p class="summary">
-          Développeuse spécialisée en intelligence artificielle appliquée, vision par ordinateur et
-          développement d’applications web. Expérience pratique dans l’entraînement de modèles PyTorch
-          (Autoencodeurs), la détection temps réel (YOLO, MediaPipe), le déploiement d’APIs FastAPI,
-          la création de tableaux de bord Streamlit et la mise en production de sites web clients.
-        </p>
-      </section>
+    <script>
+      const CV_DATA = {
+        fr: {
+          back: '← Retour au portfolio',
+          switchBtn: 'English version',
+          printBtn: 'Imprimer / Enregistrer en PDF',
+          role: 'Développeuse IA | Machine Learning & Deep Learning appliqué | NLP & LLM | Systèmes',
+          summaryTitle: 'Profil professionnel',
+          summary:
+            "Développeuse en Intelligence Artificielle formée au Collège La Cité avec une expérience pratique en Machine Learning appliqué, Deep Learning (PyTorch, TensorFlow/Keras), Vision par ordinateur (YOLO, MediaPipe), chatbots NLP/LLM (LangChain, Groq, OpenAI) ainsi qu'en analyse et conception de systèmes. Expérience complète de la préparation des données et du feature engineering jusqu'au déploiement d'APIs REST (FastAPI/Flask) et d'applications web. Bilingue français et anglais.",
+          skillsTitle: 'Compétences techniques',
+          skills: [
+            '<strong>Programmation :</strong> Python, JavaScript / Node.js, C#, Java, SQL, HTML5, CSS3',
+            '<strong>Machine Learning appliqué :</strong> Apprentissage supervisé, classification, régression, clustering, feature engineering, validation croisée, Random Forest, SVM, Régression Logistique',
+            '<strong>Deep Learning &amp; Vision :</strong> PyTorch (Autoencoders, Denoising AE), TensorFlow, Keras, Ultralytics YOLO, MediaPipe, OpenCV, Three.js',
+            '<strong>NLP, Agents &amp; LLMs :</strong> LangChain, Groq API (Llama 3.3), OpenAI API, Prompt Engineering, mémoire conversationnelle, bases RAG &amp; embeddings',
+            '<strong>Analyse &amp; Conception :</strong> Analyse et conception de systèmes, modélisation SQL / NoSQL (MongoDB Atlas/Compass), assurance qualité et tests logiciels',
+            '<strong>APIs, Data &amp; Cloud :</strong> FastAPI, Flask, Streamlit, Pandas, NumPy, Power BI, Microsoft Azure (bases), Netlify, Git / GitHub'
+          ],
+          expTitle: 'Expériences techniques',
+          experiences: [
+            {
+              title: 'Fondatrice &amp; Développeuse IA | MultiAgent IA — Ottawa, Canada',
+              date: 'Mai 2026 – Présent',
+              bullets: [
+                'Développement d’une application d’agents IA avec Python, Groq Llama 3.3 et LangChain pour automatiser des cas d’usage conversationnels.',
+                'Implémentation de mémoire conversationnelle, recherche web et chatbots spécialisés (restaurants, cliniques, salons, e-commerce).',
+                'Création d’un widget JavaScript réutilisable connecté à un backend Flask, EmailJS et Google Analytics ; déploiement sur Netlify.'
+              ]
+            },
+            {
+              title: 'Stagiaire Analyste de Données | FedEthics — Télétravail',
+              date: 'Juin 2026',
+              bullets: [
+                'Contribution à un projet de recherche Data &amp; IA transformant du contenu écrit en audio par deep learning dans Google Colab.',
+                'Préparation des flux de données, évaluation d’un prototype Text-to-Speech et rédaction de documentation analytique.'
+              ]
+            },
+            {
+              title: 'Développeuse IA &amp; Web | Projets appliqués — Collège La Cité, Ottawa',
+              date: 'Sept. 2025 – Présent',
+              bullets: [
+                'Conception de workflows Python en ML/DL, entraînement de modèles prédictifs, détection d’anomalies et interfaces interactives.'
+              ]
+            }
+          ],
+          projTitle: 'Projets sélectionnés en IA &amp; Systèmes',
+          projects: [
+            {
+              title: 'Autoencoder Fraud Detection &amp; Cyber Intrusion (CICIDS2017)',
+              tech: 'PyTorch · FastAPI · Scikit-learn · Streamlit',
+              bullets: [
+                'Détection de fraudes bancaires par Autoencoder / Denoising AE (explication par variable) et API FastAPI multi-classes sur 78 variables réseau.'
+              ]
+            },
+            {
+              title: 'Holo Keyboard AI, Handverse AI &amp; YOLO Vision AI',
+              tech: 'MediaPipe · Three.js · YOLO · OpenCV · WebRTC',
+              bullets: [
+                'Clavier holographique sans contact (frappe Air-Tap 2 mains), manipulation 3D par gestes et détection d’objets temps réel WebRTC.'
+              ]
+            },
+            {
+              title: 'Kaggle Football Prediction · Text-to-Speech · Délais de Livraison · Chatbot Nutritionnel',
+              tech: 'SVM · Random Forest · Deep Learning · NLP',
+              bullets: [
+                'Modélisation prédictive et validation croisée sur données historiques, conversion texte-audio et agents conversationnels structurés.'
+              ]
+            },
+            {
+              title: 'Compétence Coiffure (en production) · Beauty Love · Power BI &amp; MongoDB',
+              tech: 'HTML/CSS · Netlify · Power BI · MongoDB Atlas',
+              bullets: [
+                'Sites web responsives livrés (competencecoiffure.com), tableaux de bord Power BI et bases documentaires MongoDB.'
+              ]
+            }
+          ],
+          eduTitle: 'Formation',
+          edu: '<strong>DEC — Informatique : Intelligence Artificielle</strong><br/>Collège La Cité, Ottawa, ON · Sept. 2025 – Présent<br/><span style="color:#475569;">Python, Machine Learning &amp; Deep Learning appliqués, Analyse et conception de systèmes, SQL/NoSQL, Power BI, Développement Web et QA.</span>',
+          langTitle: 'Langues',
+          langs: '<strong>Français :</strong> Langue maternelle<br/><strong>Anglais :</strong> Maîtrise professionnelle (Bilingue)'
+        },
+        en: {
+          back: '← Back to portfolio',
+          switchBtn: 'Version française',
+          printBtn: 'Print / Save as PDF',
+          role: 'AI Developer | Applied Machine Learning & Deep Learning | NLP & LLMs | Systems Design',
+          summaryTitle: 'Professional Summary',
+          summary:
+            'Artificial Intelligence Developer trained at Collège La Cité with hands-on experience in Applied Machine Learning, Applied Deep Learning (PyTorch, TensorFlow/Keras), Computer Vision (YOLO, MediaPipe), NLP/LLM applications (LangChain, Groq, OpenAI) and Systems Analysis & Design. Experienced across data preprocessing, feature engineering, REST APIs (FastAPI/Flask) and web deployment. Bilingual in French and English.',
+          skillsTitle: 'Technical Skills',
+          skills: [
+            '<strong>Programming:</strong> Python, JavaScript / Node.js, C#, Java, SQL, HTML5, CSS3',
+            '<strong>Applied Machine Learning:</strong> Supervised learning, classification, regression, clustering, feature engineering, cross-validation, Random Forest, SVM, Logistic Regression',
+            '<strong>Applied Deep Learning &amp; Vision:</strong> PyTorch (Autoencoders, Denoising AE), TensorFlow, Keras, Ultralytics YOLO, MediaPipe, OpenCV, Three.js',
+            '<strong>NLP, AI Agents &amp; LLMs:</strong> LangChain, Groq API (Llama 3.3), OpenAI API, prompt engineering, conversational memory, RAG &amp; embeddings fundamentals',
+            '<strong>Systems &amp; Databases:</strong> Systems analysis &amp; design, SQL / NoSQL modeling (MongoDB Atlas/Compass), software testing &amp; QA',
+            '<strong>APIs, BI &amp; Cloud:</strong> FastAPI, Flask, Streamlit, Pandas, NumPy, Power BI, Microsoft Azure fundamentals, Netlify, Git / GitHub'
+          ],
+          expTitle: 'Technical Experience',
+          experiences: [
+            {
+              title: 'Founder &amp; AI Developer | MultiAgent IA — Ottawa, Canada',
+              date: 'May 2026 – Present',
+              bullets: [
+                'Developed an AI-agent application using Python, Groq Llama 3.3 and LangChain connecting LLMs to practical business workflows.',
+                'Implemented conversational memory, web-search integration and specialized chatbots for restaurants, clinics, salons and e-commerce.',
+                'Built a reusable JavaScript widget connected to a Flask backend with EmailJS, Google Analytics and Netlify deployment.'
+              ]
+            },
+            {
+              title: 'Data Analyst Intern | FedEthics — Remote',
+              date: 'June 2026',
+              bullets: [
+                'Contributed to a data and AI research project converting written content into audio via deep learning in Google Colab.',
+                'Handled data preparation, Text-to-Speech proof-of-concept review and analytical documentation.'
+              ]
+            },
+            {
+              title: 'AI &amp; Web Developer | Applied Projects — Collège La Cité, Ottawa',
+              date: 'Sept. 2025 – Present',
+              bullets: [
+                'Built Python ML/DL workflows, predictive models, anomaly detectors and full-stack interactive web dashboards.'
+              ]
+            }
+          ],
+          projTitle: 'Selected AI &amp; Software Projects',
+          projects: [
+            {
+              title: 'Autoencoder Fraud Detection &amp; Cyber Intrusion Detection (CICIDS2017)',
+              tech: 'PyTorch · FastAPI · Scikit-learn · Streamlit',
+              bullets: [
+                'Unsupervised PyTorch Autoencoder / Denoising AE fraud detector with per-feature explainability, plus 78-feature CICIDS2017 FastAPI risk classifier.'
+              ]
+            },
+            {
+              title: 'Holo Keyboard AI, Handverse AI &amp; YOLO Vision AI',
+              tech: 'MediaPipe · Three.js · YOLO · OpenCV · WebRTC',
+              bullets: [
+                'Contactless two-hand Air-Tap holographic keyboard, 3D gesture manipulation engine and real-time WebRTC object detection.'
+              ]
+            },
+            {
+              title: 'Kaggle Football Prediction · Text-to-Speech · Delivery Delay · Nutritional Chatbot',
+              tech: 'SVM · Random Forest · Deep Learning · NLP',
+              bullets: [
+                'Cross-validated classification models, deep-learning audio synthesis exploration and structured conversational workflows.'
+              ]
+            },
+            {
+              title: 'Compétence Coiffure (Live) · Beauty Love · Power BI &amp; MongoDB',
+              tech: 'HTML/CSS · Netlify · Power BI · MongoDB Atlas',
+              bullets: [
+                'Responsive production websites (competencecoiffure.com), Power BI data visualizations and MongoDB collections.'
+              ]
+            }
+          ],
+          eduTitle: 'Education',
+          edu: '<strong>DEC — Computer Science: Artificial Intelligence</strong><br/>Collège La Cité, Ottawa, ON · Sept. 2025 – Present<br/><span style="color:#475569;">Python, Applied Machine Learning &amp; Deep Learning, Systems Analysis &amp; Design, SQL/NoSQL, Power BI, Web Development &amp; QA.</span>',
+          langTitle: 'Languages',
+          langs: '<strong>French:</strong> Native<br/><strong>English:</strong> Professional working proficiency (Bilingual)'
+        }
+      }
 
-      <section class="cv-section">
-        <h2>Compétences techniques</h2>
-        <div class="skills-grid">
-          <div><strong>Vision par ordinateur &amp; 3D :</strong> Ultralytics YOLO, MediaPipe Tasks Vision, OpenCV, Three.js, WebRTC</div>
-          <div><strong>Deep Learning &amp; ML :</strong> PyTorch (Autoencoders, Denoising AE), Scikit-learn, Pandas, NumPy</div>
-          <div><strong>Backend &amp; Data Apps :</strong> FastAPI, Uvicorn, Pydantic, Streamlit, Joblib, Jupyter</div>
-          <div><strong>Développement Web &amp; Outils :</strong> Python, JavaScript (ES6+), HTML5, CSS3, Java, Vite, Git / GitHub</div>
-        </div>
-      </section>
+      let cvLang = localStorage.getItem('nadia_portfolio_lang') || 'fr'
+      const sheet = document.getElementById('cv-sheet')
+      const langBtn = document.getElementById('cv-lang-btn')
+      const backBtn = document.getElementById('btn-back')
+      const printBtn = document.getElementById('btn-print')
 
-      <section class="cv-section">
-        <h2>Réalisations clés en IA &amp; Web</h2>
+      function renderCV() {
+        const d = CV_DATA[cvLang]
+        document.documentElement.lang = cvLang
+        backBtn.textContent = d.back
+        langBtn.textContent = d.switchBtn
+        printBtn.textContent = d.printBtn
 
-        <div class="project-item">
-          <div class="project-head">
-            <strong>Holo Keyboard AI — Clavier holographique sans contact</strong>
-            <span>MediaPipe · JavaScript · Vite</span>
-          </div>
-          <ul>
-            <li>Détection de frappe Air-Tap, Pinch et Maintien sur deux mains simultanées (42 repères) avec lissage anti-tremblement et perspective 3D.</li>
-          </ul>
-        </div>
+        sheet.innerHTML = `
+          <header class="cv-header">
+            <div>
+              <h1>NADIA RACHELLE GOUROUBERA</h1>
+              <div class="cv-role">${d.role}</div>
+            </div>
+            <div class="cv-contact">
+              <div>Gatineau, QC · 819-319-1735</div>
+              <div><a href="mailto:nadiagouroubera40@gmail.com">nadiagouroubera40@gmail.com</a></div>
+              <div>
+                <a href="https://www.linkedin.com/in/nadia-gouroubera-9307083a5" target="_blank" rel="noopener">linkedin.com/in/nadia-gouroubera-9307083a5</a><br/>
+                <a href="https://github.com/Nadi-0804" target="_blank" rel="noopener">github.com/Nadi-0804</a> ·
+                <a href="https://competencecoiffure.com/" target="_blank" rel="noopener">competencecoiffure.com</a>
+              </div>
+            </div>
+          </header>
 
-        <div class="project-item">
-          <div class="project-head">
-            <strong>Handverse AI — Contrôle d’objets 3D par gestes</strong>
-            <span>Three.js · MediaPipe · WebGL</span>
-          </div>
-          <ul>
-            <li>Sélection par raycasting 3D avec hitboxes volumétriques, déplacement avec hystérésis, rotation et mise à l’échelle à deux mains.</li>
-          </ul>
-        </div>
+          <section class="cv-section">
+            <h2>${d.summaryTitle}</h2>
+            <p class="summary">${d.summary}</p>
+          </section>
 
-        <div class="project-item">
-          <div class="project-head">
-            <strong>Détection de fraudes bancaires par Autoencodeur</strong>
-            <span>PyTorch · Scikit-learn · Streamlit</span>
-          </div>
-          <ul>
-            <li>Modèles Autoencoder et Denoising Autoencoder (7 → 16 → 8 → 4 → 7) calibrés au 99e percentile avec explication de l’anomalie par variable.</li>
-          </ul>
-        </div>
+          <section class="cv-section">
+            <h2>${d.skillsTitle}</h2>
+            <div class="skills-grid">
+              ${d.skills.map((s) => `<div>${s}</div>`).join('')}
+            </div>
+          </section>
 
-        <div class="project-item">
-          <div class="project-head">
-            <strong>Prédiction de risques réseau (CICIDS2017)</strong>
-            <span>FastAPI · Random Forest · Streamlit</span>
-          </div>
-          <ul>
-            <li>Classification multi-classes sur 78 variables réseau via API REST FastAPI, assainissement des valeurs NaN/Inf et mode autonome avec export CSV.</li>
-          </ul>
-        </div>
+          <section class="cv-section">
+            <h2>${d.expTitle}</h2>
+            ${d.experiences
+              .map(
+                (e) => `
+              <div class="entry">
+                <div class="entry-head">
+                  <strong>${e.title}</strong>
+                  <span>${e.date}</span>
+                </div>
+                <ul>${e.bullets.map((b) => `<li>${b}</li>`).join('')}</ul>
+              </div>
+            `
+              )
+              .join('')}
+          </section>
 
-        <div class="project-item">
-          <div class="project-head">
-            <strong>YOLO Vision AI — Détection d’objets en temps réel</strong>
-            <span>Ultralytics YOLO · OpenCV · WebRTC</span>
-          </div>
-          <ul>
-            <li>Inférence temps réel sur flux webcam WebRTC et images fixes, filtrage dynamique des classes et suivi de latence en direct.</li>
-          </ul>
-        </div>
+          <section class="cv-section">
+            <h2>${d.projTitle}</h2>
+            ${d.projects
+              .map(
+                (p) => `
+              <div class="entry">
+                <div class="entry-head">
+                  <strong>${p.title}</strong>
+                  <span>${p.tech}</span>
+                </div>
+                <ul>${p.bullets.map((b) => `<li>${b}</li>`).join('')}</ul>
+              </div>
+            `
+              )
+              .join('')}
+          </section>
 
-        <div class="project-item">
-          <div class="project-head">
-            <strong>Développement Web — Compétence Coiffure &amp; Beauty Love</strong>
-            <span>HTML5 · CSS3 · Production Web</span>
-          </div>
-          <ul>
-            <li>Conception et mise en production du site vitrine <em>competencecoiffure.com</em> (Gatineau) et création du site multi-pages <em>Beauty Love</em>.</li>
-          </ul>
-        </div>
-      </section>
+          <section class="cv-section two-col">
+            <div>
+              <h2>${d.eduTitle}</h2>
+              <p style="font-size: 9.2pt; color: #1e293b;">${d.edu}</p>
+            </div>
+            <div>
+              <h2>${d.langTitle}</h2>
+              <p style="font-size: 9.2pt; color: #1e293b;">${d.langs}</p>
+            </div>
+          </section>
+        `
+      }
 
-      <section class="cv-section two-col">
-        <div>
-          <h2>Formation</h2>
-          <p style="font-size: 9.8pt; color: #1e293b;">
-            <strong>Collège La Cité</strong> — Applied Deep Learning &amp; Développement logiciel<br />
-            <span style="color: #475569;">Projets appliqués en vision par ordinateur, apprentissage profond et systèmes web.</span>
-          </p>
-        </div>
-        <div>
-          <h2>Langues &amp; Liens</h2>
-          <p style="font-size: 9.8pt; color: #1e293b;">
-            <strong>Français :</strong> Courant / Langue de travail<br />
-            <strong>Portfolio :</strong> nadi-0804.github.io
-          </p>
-        </div>
-      </section>
-    </main>
+      langBtn.addEventListener('click', () => {
+        cvLang = cvLang === 'fr' ? 'en' : 'fr'
+        localStorage.setItem('nadia_portfolio_lang', cvLang)
+        renderCV()
+      })
+
+      renderCV()
+    </script>
   </body>
 </html>

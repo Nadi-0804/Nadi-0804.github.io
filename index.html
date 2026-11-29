@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Nadia Rachelle Gouroubera — IA, Vision par ordinateur &amp; Web</title>
+    <title>Nadia Rachelle Gouroubera — IA Appliquée, Machine Learning &amp; Web</title>
     <meta
       name="description"
-      content="Portfolio de Nadia Rachelle Gouroubera : projets en intelligence artificielle, vision par ordinateur, deep learning et développement web."
+      content="Portfolio bilingue de Nadia Rachelle Gouroubera : Machine Learning appliqué, Deep Learning, NLP & LLM, Vision par ordinateur, Analyse et conception de systèmes et Développement Web."
     />
     <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -30,23 +30,24 @@
         </a>
 
         <nav class="nav-links" aria-label="Navigation principale">
-          <a href="#apropos">Ce que je fais</a>
-          <a href="#projets">Projets</a>
-          <a href="#outils">Outils</a>
-          <a href="#contact">Contact</a>
+          <a href="#apropos" data-i18n="navAbout">Expertise</a>
+          <a href="#parcours" data-i18n="navExperience">Parcours</a>
+          <a href="#projets" data-i18n="navProjects">Projets</a>
+          <a href="#outils" data-i18n="navStack">Compétences</a>
+          <a href="#contact" data-i18n="navContact">Contact</a>
         </nav>
 
         <div class="nav-actions">
-          <a href="./cv.html" target="_blank" rel="noopener" class="btn-secondary btn-sm">
-            Mon CV
-          </a>
-          <a
-            href="https://github.com/Nadi-0804"
-            target="_blank"
-            rel="noopener"
-            class="btn-ghost"
+          <button
+            type="button"
+            id="lang-toggle"
+            class="btn-secondary btn-sm lang-btn"
+            title="Switch language FR / EN"
           >
-            GitHub
+            EN
+          </button>
+          <a href="./cv.html" target="_blank" rel="noopener" class="btn-secondary btn-sm" data-i18n="navCv">
+            Mon CV
           </a>
           <button
             type="button"
@@ -87,7 +88,7 @@
               />
             </svg>
             <span class="magic-heart" aria-hidden="true">♥</span>
-            <span>Bienvenue dans mon portfolio</span>
+            <span data-i18n="welcome">Bienvenue dans mon portfolio</span>
             <span class="magic-spark s1" aria-hidden="true">✦</span>
             <span class="magic-spark s2" aria-hidden="true">✦</span>
           </div>
@@ -95,36 +96,36 @@
           <h1>
             Nadia Rachelle Gouroubera,<br />
             <span class="role-line">
-              développeuse en <span class="accent-text rotating-role" id="rotating-role">Intelligence Artificielle</span>.
+              <span data-i18n="heroRolePrefix">développeuse en </span>
+              <span class="accent-text rotating-role" id="rotating-role">Machine Learning appliqué</span>.
             </span>
           </h1>
 
-          <p class="hero-desc">
-            De la vision par ordinateur au deep learning, je transforme des idées ambitieuses en
-            applications concrètes : interfaces gestuelles devant la webcam, détection de fraudes et
-            d’intrusions, et sites web en production.
+          <p class="hero-desc" data-i18n="heroDesc">
+            Je conçois des solutions d’IA appliquée, du machine learning et du deep learning jusqu’à
+            l’analyse, la conception de systèmes et la mise en ligne d’applications web complètes.
           </p>
 
           <div class="hero-cta">
-            <a href="#projets" class="btn-primary">Découvrir mes projets</a>
-            <a href="./cv.html" target="_blank" rel="noopener" class="btn-secondary">
+            <a href="#projets" class="btn-primary" data-i18n="ctaProjects">Découvrir mes projets</a>
+            <a href="./cv.html" target="_blank" rel="noopener" class="btn-secondary" data-i18n="ctaCv">
               Consulter mon CV ↗
             </a>
-            <a href="#contact" class="btn-link">Me contacter</a>
+            <a href="#contact" class="btn-link" data-i18n="ctaContact">Me contacter</a>
           </div>
 
           <div class="hero-facts">
             <div>
-              <span>Basée à</span>
-              <strong>Gatineau / Ottawa</strong>
+              <span data-i18n="factLocLabel">Basée à</span>
+              <strong data-i18n="factLocVal">Gatineau / Ottawa</strong>
             </div>
             <div>
-              <span>GitHub</span>
-              <strong>Nadi-0804 (10 dépôts)</strong>
+              <span data-i18n="factLangLabel">Langues</span>
+              <strong data-i18n="factLangVal">Bilingue · Français &amp; Anglais</strong>
             </div>
             <div>
-              <span>Site client en ligne</span>
-              <strong>competencecoiffure.com</strong>
+              <span data-i18n="factGitLabel">GitHub</span>
+              <strong data-i18n="factGitVal">Nadi-0804 · 10 dépôts</strong>
             </div>
           </div>
         </div>
@@ -140,59 +141,45 @@
             <div class="photo-fallback" id="photo-fallback">
               <span class="monogram">NRG</span>
               <p>Nadia Rachelle Gouroubera</p>
-              <small>Emplacement prêt pour ta photo</small>
+              <small>Gatineau / Ottawa</small>
             </div>
           </div>
         </aside>
       </section>
 
-      <!-- CE QUE JE FAIS -->
+      <!-- EXPERTISE -->
       <section id="apropos" class="section reveal">
         <div class="section-head">
-          <h2>Ce que je fais</h2>
-          <p>Trois axes principaux sur lesquels je construis mes projets.</p>
+          <h2 data-i18n="aboutTitle">Domaines d’expertise</h2>
+          <p data-i18n="aboutSub">Ce que je maîtrise en IA appliquée, ingénierie logicielle et données.</p>
         </div>
 
-        <div class="expertise-grid">
-          <article class="card reveal-item">
-            <h3>Vision par ordinateur &amp; 3D</h3>
-            <p>
-              Détection d’objets en direct avec YOLO, suivi des mains via MediaPipe et contrôle
-              d’interfaces 3D ou d’un clavier virtuel sans contact devant la webcam.
-            </p>
-          </article>
+        <div class="expertise-grid" id="expertise-grid"></div>
+      </section>
 
-          <article class="card reveal-item">
-            <h3>Détection d’anomalies &amp; sécurité</h3>
-            <p>
-              Autoencodeurs et Denoising Autoencoders sous PyTorch pour repérer les fraudes
-              bancaires, ainsi que classification de trafic réseau (CICIDS2017) derrière une API FastAPI.
-            </p>
-          </article>
-
-          <article class="card reveal-item">
-            <h3>Interfaces &amp; mise en ligne</h3>
-            <p>
-              Tableaux de bord interactifs avec Streamlit, applications web en JavaScript / Three.js
-              et création complète de sites web clients en production.
-            </p>
-          </article>
+      <!-- PARCOURS & EXPÉRIENCES -->
+      <section id="parcours" class="section reveal">
+        <div class="section-head">
+          <h2 data-i18n="expTitle">Parcours &amp; expériences</h2>
+          <p data-i18n="expSub">Expériences pratiques en IA, analyse de données et formation spécialisée.</p>
         </div>
+
+        <div class="timeline-grid" id="timeline-grid"></div>
       </section>
 
       <!-- PROJETS -->
       <section id="projets" class="section reveal">
         <div class="section-head row-between">
           <div>
-            <h2>Mes projets</h2>
-            <p>Clique sur n’importe quelle capture pour l’agrandir, ou ouvre le dépôt GitHub.</p>
+            <h2 data-i18n="projectsTitle">Mes projets</h2>
+            <p data-i18n="projectsSub">Clique sur une capture pour agrandir l’interface, ou ouvre le dépôt GitHub.</p>
           </div>
 
           <div class="filter-bar" role="tablist" aria-label="Filtrer les projets">
-            <button type="button" class="filter-btn active" data-filter="all">Tous (7)</button>
-            <button type="button" class="filter-btn" data-filter="vision">Vision &amp; 3D</button>
-            <button type="button" class="filter-btn" data-filter="dl">IA &amp; Sécurité</button>
-            <button type="button" class="filter-btn" data-filter="web">Web</button>
+            <button type="button" class="filter-btn active" data-filter="all" data-i18n="filterAll">Tous (7)</button>
+            <button type="button" class="filter-btn" data-filter="vision" data-i18n="filterVision">Vision &amp; 3D</button>
+            <button type="button" class="filter-btn" data-filter="dl" data-i18n="filterDl">ML, DL &amp; Sécurité</button>
+            <button type="button" class="filter-btn" data-filter="web" data-i18n="filterWeb">Web</button>
           </div>
         </div>
 
@@ -200,10 +187,11 @@
 
         <div class="more-repos-box reveal-item">
           <div>
-            <strong>D’autres projets sont aussi sur mon GitHub</strong>
-            <p>
-              Notebooks et bots (Aminadi-bot), prédiction de délais de livraison et application Java
-              (GestionEtudiants).
+            <strong data-i18n="moreReposTitle">Autres projets IA, ML &amp; logiciels sur GitHub</strong>
+            <p data-i18n="moreReposText">
+              Agents conversationnels MultiAgent IA, compétition Kaggle (prédiction de matchs),
+              Text-to-Speech, prédiction de délais de livraison, chatbot nutritionnel et
+              applications Java/C#.
             </p>
           </div>
           <a
@@ -211,17 +199,18 @@
             target="_blank"
             rel="noopener"
             class="btn-secondary"
+            data-i18n="moreReposBtn"
           >
             Voir tous les dépôts ↗
           </a>
         </div>
       </section>
 
-      <!-- OUTILS -->
+      <!-- OUTILS & COMPÉTENCES -->
       <section id="outils" class="section reveal">
         <div class="section-head">
-          <h2>Outils &amp; technologies</h2>
-          <p>Les bibliothèques et environnements que j’utilise au quotidien.</p>
+          <h2 data-i18n="stackTitle">Compétences &amp; outils</h2>
+          <p data-i18n="stackSub">Langages, frameworks IA, bases de données et plateformes de déploiement.</p>
         </div>
 
         <div class="stack-grid" id="stack-grid"></div>
@@ -231,23 +220,28 @@
       <section id="contact" class="section reveal">
         <div class="contact-box">
           <div>
-            <h2>Travailler ensemble ou échanger</h2>
-            <p>
-              N’hésite pas à m’écrire par courriel, à consulter mon CV ou à parcourir mes dépôts
-              sur GitHub.
+            <h2 data-i18n="contactTitle">Discutons de vos projets en IA ou développement</h2>
+            <p data-i18n="contactSub">
+              Bilingue français / anglais. Disponible par courriel, téléphone ou LinkedIn.
             </p>
+            <p class="contact-phone">📞 819-319-1735 · Gatineau, QC</p>
           </div>
 
           <div class="contact-actions">
             <a href="mailto:nadiagouroubera40@gmail.com" class="btn-primary">
               nadiagouroubera40@gmail.com
             </a>
-            <button type="button" id="copy-email" class="btn-secondary">
+            <button type="button" id="copy-email" class="btn-secondary" data-i18n="copyEmail">
               Copier l’adresse courriel
             </button>
             <div class="social-row">
-              <a href="./cv.html" target="_blank" rel="noopener" class="social-chip">
-                Mon CV (PDF) ↗
+              <a
+                href="https://www.linkedin.com/in/nadia-gouroubera-9307083a5"
+                target="_blank"
+                rel="noopener"
+                class="social-chip"
+              >
+                LinkedIn ↗
               </a>
               <a
                 href="https://github.com/Nadi-0804"
@@ -255,15 +249,10 @@
                 rel="noopener"
                 class="social-chip"
               >
-                GitHub · Nadi-0804 ↗
+                GitHub ↗
               </a>
-              <a
-                href="https://competencecoiffure.com/"
-                target="_blank"
-                rel="noopener"
-                class="social-chip"
-              >
-                Compétence Coiffure ↗
+              <a href="./cv.html" target="_blank" rel="noopener" class="social-chip">
+                CV PDF ↗
               </a>
             </div>
           </div>
@@ -273,7 +262,7 @@
 
     <footer class="footer">
       <span>© 2026 Nadia Rachelle Gouroubera</span>
-      <a href="#top">Haut de page ↑</a>
+      <a href="#top" data-i18n="backToTop">Haut de page ↑</a>
     </footer>
 
     <!-- LIGHTBOX -->

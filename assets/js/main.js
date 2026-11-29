@@ -1,9 +1,13 @@
-import { PROJECTS, TECH_STACK } from './data.js'
+import { EXPERIENCES, I18N, PROJECTS, TECH_STACK } from './data.js'
 import { initParticleNetwork, initPortraitOrbit } from './motionBg.js'
 
 const projectsGrid = document.querySelector('#projects-grid')
 const stackGrid = document.querySelector('#stack-grid')
+const expertiseGrid = document.querySelector('#expertise-grid')
+const timelineGrid = document.querySelector('#timeline-grid')
+
 const themeToggle = document.querySelector('#theme-toggle')
+const langToggle = document.querySelector('#lang-toggle')
 const copyEmailBtn = document.querySelector('#copy-email')
 const scrollProgress = document.querySelector('#scroll-progress')
 const rotatingRoleEl = document.querySelector('#rotating-role')
@@ -18,7 +22,10 @@ const lightboxLink = document.querySelector('#lightbox-link')
 const lightboxClose = document.querySelector('#lightbox-close')
 const lightboxBackdrop = document.querySelector('#lightbox-backdrop')
 
-// Top reading progress bar
+let currentLang = localStorage.getItem('nadia_portfolio_lang') || 'fr'
+let currentFilter = 'all'
+let roleIndex = 0
+
 window.addEventListener('scroll', () => {
   const scrollTop = window.scrollY
   const docHeight = document.documentElement.scrollHeight - window.innerHeight
@@ -26,24 +33,16 @@ window.addEventListener('scroll', () => {
   scrollProgress.style.width = `${Math.min(100, Math.max(0, pct))}%`
 })
 
-// Smooth rotating role in hero
-const ROLES = [
-  'Intelligence Artificielle',
-  'Vision par ordinateur',
-  'Deep Learning & PyTorch',
-  'Applications Web'
-]
-let roleIndex = 0
 setInterval(() => {
-  roleIndex = (roleIndex + 1) % ROLES.length
+  const roles = I18N[currentLang].roles
+  roleIndex = (roleIndex + 1) % roles.length
   rotatingRoleEl.classList.add('switching')
   setTimeout(() => {
-    rotatingRoleEl.textContent = ROLES[roleIndex]
+    rotatingRoleEl.textContent = roles[roleIndex]
     rotatingRoleEl.classList.remove('switching')
-  }, 300)
+  }, 280)
 }, 2800)
 
-// Scroll reveal observer
 const revealObserver = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
@@ -53,13 +52,13 @@ const revealObserver = new IntersectionObserver(
       }
     })
   },
-  { threshold: 0.12 }
+  { threshold: 0.1 }
 )
 
 function observeReveals(root = document) {
   root.querySelectorAll('.reveal, .reveal-item').forEach((el, idx) => {
     if (el.classList.contains('reveal-item')) {
-      el.style.transitionDelay = `${(idx % 4) * 70}ms`
+      el.style.transitionDelay = `${(idx % 4) * 65}ms`
     }
     revealObserver.observe(el)
   })
@@ -84,16 +83,17 @@ function setupProfilePhoto() {
 }
 
 function openLightbox(project) {
+  const t = I18N[currentLang]
   lightboxImg.src = project.image
-  lightboxImg.alt = `Interface de ${project.title}`
+  lightboxImg.alt = `Interface — ${project.title}`
   lightboxTitle.textContent = project.title
   if (project.repoUrl) {
     lightboxLink.href = project.repoUrl
-    lightboxLink.textContent = 'Voir le code sur GitHub ↗'
+    lightboxLink.textContent = t.codeBtn
     lightboxLink.classList.remove('hidden')
   } else if (project.liveUrl) {
     lightboxLink.href = project.liveUrl
-    lightboxLink.textContent = 'Ouvrir le site ↗'
+    lightboxLink.textContent = t.siteBtn
     lightboxLink.classList.remove('hidden')
   } else {
     lightboxLink.classList.add('hidden')
@@ -111,7 +111,42 @@ window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closeLightbox()
 })
 
-function renderProjects(filter = 'all') {
+function renderExpertise() {
+  const cards = I18N[currentLang].aboutCards
+  expertiseGrid.innerHTML = cards
+    .map(
+      (c) => `
+      <article class="card reveal-item">
+        <h3>${c.title}</h3>
+        <p>${c.text}</p>
+      </article>
+    `
+    )
+    .join('')
+  observeReveals(expertiseGrid)
+}
+
+function renderExperiences() {
+  timelineGrid.innerHTML = EXPERIENCES.map(
+    (exp) => `
+      <article class="card timeline-card reveal-item">
+        <div class="timeline-head">
+          <span class="project-tag">${exp.period[currentLang]}</span>
+          <h3>${exp.role[currentLang]}</h3>
+          <p class="timeline-org">${exp.org}</p>
+        </div>
+        <ul class="timeline-list">
+          ${exp.points[currentLang].map((pt) => `<li>${pt}</li>`).join('')}
+        </ul>
+      </article>
+    `
+  ).join('')
+  observeReveals(timelineGrid)
+}
+
+function renderProjects(filter = currentFilter) {
+  currentFilter = filter
+  const t = I18N[currentLang]
   const list = filter === 'all' ? PROJECTS : PROJECTS.filter((p) => p.category === filter)
   projectsGrid.innerHTML = ''
 
@@ -122,26 +157,26 @@ function renderProjects(filter = 'all') {
     const links = []
     if (project.repoUrl) {
       links.push(
-        `<a href="${project.repoUrl}" target="_blank" rel="noopener" class="btn-secondary btn-sm">Code GitHub ↗</a>`
+        `<a href="${project.repoUrl}" target="_blank" rel="noopener" class="btn-secondary btn-sm">${t.codeBtn}</a>`
       )
     }
     if (project.liveUrl) {
       links.push(
-        `<a href="${project.liveUrl}" target="_blank" rel="noopener" class="btn-primary btn-sm">Visiter le site ↗</a>`
+        `<a href="${project.liveUrl}" target="_blank" rel="noopener" class="btn-primary btn-sm">${t.siteBtn}</a>`
       )
     }
 
     card.innerHTML = `
-      <button type="button" class="project-preview" aria-label="Agrandir l'interface de ${project.title}">
-        <img src="${project.image}" alt="Aperçu de l'interface ${project.title}" loading="lazy" />
-        <span class="preview-hint">Agrandir l’interface</span>
+      <button type="button" class="project-preview" aria-label="${t.enlargeHint} — ${project.title}">
+        <img src="${project.image}" alt="${project.title}" loading="lazy" />
+        <span class="preview-hint">${t.enlargeHint}</span>
       </button>
       <div class="project-body">
-        <span class="project-tag">${project.tag}</span>
+        <span class="project-tag">${project.tag[currentLang]}</span>
         <h3>${project.title}</h3>
-        <p class="project-summary">${project.summary}</p>
+        <p class="project-summary">${project.summary[currentLang]}</p>
         <div class="project-tech">
-          ${project.tech.map((t) => `<span>${t}</span>`).join('')}
+          ${project.tech.map((tech) => `<span>${tech}</span>`).join('')}
         </div>
         <div class="project-links">
           ${links.join('')}
@@ -160,7 +195,7 @@ function renderStack() {
   stackGrid.innerHTML = TECH_STACK.map(
     (group) => `
       <article class="card reveal-item">
-        <h3>${group.category}</h3>
+        <h3>${group.category[currentLang]}</h3>
         <div class="stack-pills">
           ${group.items.map((item) => `<span>${item}</span>`).join('')}
         </div>
@@ -169,6 +204,29 @@ function renderStack() {
   ).join('')
   observeReveals(stackGrid)
 }
+
+function applyLanguage(lang) {
+  currentLang = lang
+  localStorage.setItem('nadia_portfolio_lang', lang)
+  document.documentElement.lang = lang
+  langToggle.textContent = lang === 'fr' ? 'EN' : 'FR'
+
+  const dict = I18N[lang]
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const key = el.getAttribute('data-i18n')
+    if (dict[key]) el.textContent = dict[key]
+  })
+  rotatingRoleEl.textContent = dict.roles[roleIndex % dict.roles.length]
+
+  renderExpertise()
+  renderExperiences()
+  renderProjects(currentFilter)
+  renderStack()
+}
+
+langToggle.addEventListener('click', () => {
+  applyLanguage(currentLang === 'fr' ? 'en' : 'fr')
+})
 
 document.querySelectorAll('.filter-btn').forEach((btn) => {
   btn.addEventListener('click', () => {
@@ -192,15 +250,14 @@ themeToggle.addEventListener('click', () => {
 
 copyEmailBtn.addEventListener('click', async () => {
   await navigator.clipboard.writeText('nadiagouroubera40@gmail.com')
-  copyEmailBtn.textContent = '✓ Adresse copiée'
+  copyEmailBtn.textContent = I18N[currentLang].copiedEmail
   setTimeout(() => {
-    copyEmailBtn.textContent = 'Copier l’adresse courriel'
+    copyEmailBtn.textContent = I18N[currentLang].copyEmail
   }, 1500)
 })
 
 setupProfilePhoto()
-renderProjects('all')
-renderStack()
+applyLanguage(currentLang)
 observeReveals(document)
 initParticleNetwork(document.querySelector('#motion-bg'))
 initPortraitOrbit(document.querySelector('#portrait-orbit'))
