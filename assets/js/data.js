@@ -66,10 +66,22 @@ export const PROJECTS = [
     title: 'Compétence Coiffure — Gatineau',
     summary:
       'Conception et mise en ligne du site vitrine d’un salon de coiffure à Gatineau : présentation des services, coloration, tresses, soins capillaires et informations pratiques.',
-    tech: ['Web Design', 'HTML / CSS', 'Responsive', 'Mise en production'],
+    tech: ['Web Design', 'HTML / CSS', 'Responsive', 'Production'],
     image: './assets/img/projects/competence-coiffure.png',
     repoUrl: null,
     liveUrl: 'https://competencecoiffure.com/'
+  },
+  {
+    id: 'beauty-love',
+    category: 'web',
+    tag: 'Web Design',
+    title: 'Beauty Love',
+    summary:
+      'Site web multi-pages dédié à la beauté et aux soins esthétiques (Accueil, À propos, Services, Contact) avec vitrine produits, mise en page éditoriale et navigation fluide.',
+    tech: ['HTML5', 'CSS3', 'Design multi-pages', 'UI/UX'],
+    image: './assets/img/projects/beauty-love.png',
+    repoUrl: 'https://github.com/Nadi-0804/web_client',
+    liveUrl: null
   }
 ]
 

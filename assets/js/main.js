@@ -4,6 +4,8 @@ const projectsGrid = document.querySelector('#projects-grid')
 const stackGrid = document.querySelector('#stack-grid')
 const themeToggle = document.querySelector('#theme-toggle')
 const copyEmailBtn = document.querySelector('#copy-email')
+const scrollProgress = document.querySelector('#scroll-progress')
+const rotatingRoleEl = document.querySelector('#rotating-role')
 
 const profilePhoto = document.querySelector('#profile-photo')
 const photoFallback = document.querySelector('#photo-fallback')
@@ -15,7 +17,53 @@ const lightboxLink = document.querySelector('#lightbox-link')
 const lightboxClose = document.querySelector('#lightbox-close')
 const lightboxBackdrop = document.querySelector('#lightbox-backdrop')
 
-// Handle profile photo availability gracefully
+// Top reading progress bar
+window.addEventListener('scroll', () => {
+  const scrollTop = window.scrollY
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight
+  const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0
+  scrollProgress.style.width = `${Math.min(100, Math.max(0, pct))}%`
+})
+
+// Smooth rotating role in hero
+const ROLES = [
+  'Intelligence Artificielle',
+  'Vision par ordinateur',
+  'Deep Learning & PyTorch',
+  'Applications Web'
+]
+let roleIndex = 0
+setInterval(() => {
+  roleIndex = (roleIndex + 1) % ROLES.length
+  rotatingRoleEl.classList.add('switching')
+  setTimeout(() => {
+    rotatingRoleEl.textContent = ROLES[roleIndex]
+    rotatingRoleEl.classList.remove('switching')
+  }, 300)
+}, 2800)
+
+// Scroll reveal observer
+const revealObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible')
+        revealObserver.unobserve(entry.target)
+      }
+    })
+  },
+  { threshold: 0.12 }
+)
+
+function observeReveals(root = document) {
+  root.querySelectorAll('.reveal, .reveal-item').forEach((el, idx) => {
+    if (el.classList.contains('reveal-item')) {
+      el.style.transitionDelay = `${(idx % 4) * 70}ms`
+    }
+    revealObserver.observe(el)
+  })
+}
+
 function setupProfilePhoto() {
   if (profilePhoto.complete && profilePhoto.naturalWidth > 0) {
     photoFallback.style.display = 'none'
@@ -68,7 +116,7 @@ function renderProjects(filter = 'all') {
 
   list.forEach((project) => {
     const card = document.createElement('article')
-    card.className = 'project-card'
+    card.className = 'project-card reveal-item'
 
     const links = []
     if (project.repoUrl) {
@@ -103,12 +151,14 @@ function renderProjects(filter = 'all') {
     card.querySelector('.project-preview').addEventListener('click', () => openLightbox(project))
     projectsGrid.appendChild(card)
   })
+
+  observeReveals(projectsGrid)
 }
 
 function renderStack() {
   stackGrid.innerHTML = TECH_STACK.map(
     (group) => `
-      <article class="card">
+      <article class="card reveal-item">
         <h3>${group.category}</h3>
         <div class="stack-pills">
           ${group.items.map((item) => `<span>${item}</span>`).join('')}
@@ -116,6 +166,7 @@ function renderStack() {
       </article>
     `
   ).join('')
+  observeReveals(stackGrid)
 }
 
 document.querySelectorAll('.filter-btn').forEach((btn) => {
@@ -149,3 +200,4 @@ copyEmailBtn.addEventListener('click', async () => {
 setupProfilePhoto()
 renderProjects('all')
 renderStack()
+observeReveals(document)

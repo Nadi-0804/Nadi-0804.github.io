@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CV — Nadia Rachelle Gouroubera</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #0f172a;
+        --muted: #475569;
+        --accent: #0284c7;
+        --border: #e2e8f0;
+        --bg-page: #eef2f6;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background: var(--bg-page);
+        color: var(--ink);
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+        font-size: 10.5pt;
+        line-height: 1.48;
+        padding: 28px 16px;
+      }
+
+      .toolbar {
+        max-width: 850px;
+        margin: 0 auto 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .toolbar a,
+      .toolbar button {
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 9px 16px;
+        border-radius: 8px;
+        cursor: pointer;
+        text-decoration: none;
+      }
+
+      .btn-back {
+        background: #ffffff;
+        color: var(--ink);
+        border: 1px solid #cbd5e1;
+      }
+
+      .btn-print {
+        background: var(--accent);
+        color: #ffffff;
+        border: 1px solid var(--accent);
+      }
+
+      .sheet {
+        max-width: 850px;
+        margin: 0 auto;
+        background: #ffffff;
+        border-radius: 12px;
+        padding: 34px 40px;
+        box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+      }
+
+      .cv-header {
+        border-bottom: 2px solid var(--ink);
+        padding-bottom: 14px;
+        margin-bottom: 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .cv-header h1 {
+        font-family: "Outfit", sans-serif;
+        font-size: 22pt;
+        line-height: 1.1;
+        margin-bottom: 4px;
+      }
+
+      .cv-role {
+        font-size: 11.5pt;
+        font-weight: 600;
+        color: var(--accent);
+      }
+
+      .cv-contact {
+        text-align: right;
+        font-size: 9.5pt;
+        color: var(--muted);
+      }
+
+      .cv-contact a {
+        color: var(--ink);
+        text-decoration: none;
+      }
+
+      .cv-section {
+        margin-bottom: 15px;
+      }
+
+      .cv-section h2 {
+        font-family: "Outfit", sans-serif;
+        font-size: 11.5pt;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--accent);
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 4px;
+        margin-bottom: 9px;
+      }
+
+      .summary {
+        color: #1e293b;
+        font-size: 10pt;
+      }
+
+      .skills-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px 20px;
+        font-size: 9.8pt;
+      }
+
+      .project-item {
+        margin-bottom: 10px;
+      }
+
+      .project-item:last-child {
+        margin-bottom: 0;
+      }
+
+      .project-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 8px;
+      }
+
+      .project-head strong {
+        font-size: 10.5pt;
+      }
+
+      .project-head span {
+        font-size: 9pt;
+        color: var(--accent);
+        font-weight: 600;
+      }
+
+      .project-item ul {
+        margin-left: 16px;
+        margin-top: 3px;
+        color: #334155;
+        font-size: 9.6pt;
+      }
+
+      .two-col {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 24px;
+      }
+
+      @media print {
+        body {
+          background: #ffffff;
+          padding: 0;
+        }
+        .toolbar {
+          display: none;
+        }
+        .sheet {
+          box-shadow: none;
+          border-radius: 0;
+          padding: 12mm 14mm;
+          max-width: 100%;
+        }
+      }
+
+      @media (max-width: 680px) {
+        .cv-contact {
+          text-align: left;
+        }
+        .skills-grid,
+        .two-col {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="toolbar">
+      <a href="./index.html" class="btn-back">← Retour au portfolio</a>
+      <button type="button" class="btn-print" onclick="window.print()">
+        Imprimer / Enregistrer en PDF
+      </button>
+    </div>
+
+    <main class="sheet">
+      <header class="cv-header">
+        <div>
+          <h1>Nadia Rachelle Gouroubera</h1>
+          <div class="cv-role">Développeuse en Intelligence Artificielle &amp; Vision par ordinateur</div>
+        </div>
+        <div class="cv-contact">
+          <div>Gatineau / Ottawa, Canada</div>
+          <div><a href="mailto:nadiagouroubera40@gmail.com">nadiagouroubera40@gmail.com</a></div>
+          <div>
+            <a href="https://github.com/Nadi-0804" target="_blank" rel="noopener">github.com/Nadi-0804</a>
+            ·
+            <a href="https://competencecoiffure.com/" target="_blank" rel="noopener">competencecoiffure.com</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="cv-section">
+        <h2>Profil</h2>
+        <p class="summary">
+          Développeuse spécialisée en intelligence artificielle appliquée, vision par ordinateur et
+          développement d’applications web. Expérience pratique dans l’entraînement de modèles PyTorch
+          (Autoencodeurs), la détection temps réel (YOLO, MediaPipe), le déploiement d’APIs FastAPI,
+          la création de tableaux de bord Streamlit et la mise en production de sites web clients.
+        </p>
+      </section>
+
+      <section class="cv-section">
+        <h2>Compétences techniques</h2>
+        <div class="skills-grid">
+          <div><strong>Vision par ordinateur &amp; 3D :</strong> Ultralytics YOLO, MediaPipe Tasks Vision, OpenCV, Three.js, WebRTC</div>
+          <div><strong>Deep Learning &amp; ML :</strong> PyTorch (Autoencoders, Denoising AE), Scikit-learn, Pandas, NumPy</div>
+          <div><strong>Backend &amp; Data Apps :</strong> FastAPI, Uvicorn, Pydantic, Streamlit, Joblib, Jupyter</div>
+          <div><strong>Développement Web &amp; Outils :</strong> Python, JavaScript (ES6+), HTML5, CSS3, Java, Vite, Git / GitHub</div>
+        </div>
+      </section>
+
+      <section class="cv-section">
+        <h2>Réalisations clés en IA &amp; Web</h2>
+
+        <div class="project-item">
+          <div class="project-head">
+            <strong>Holo Keyboard AI — Clavier holographique sans contact</strong>
+            <span>MediaPipe · JavaScript · Vite</span>
+          </div>
+          <ul>
+            <li>Détection de frappe Air-Tap, Pinch et Maintien sur deux mains simultanées (42 repères) avec lissage anti-tremblement et perspective 3D.</li>
+          </ul>
+        </div>
+
+        <div class="project-item">
+          <div class="project-head">
+            <strong>Handverse AI — Contrôle d’objets 3D par gestes</strong>
+            <span>Three.js · MediaPipe · WebGL</span>
+          </div>
+          <ul>
+            <li>Sélection par raycasting 3D avec hitboxes volumétriques, déplacement avec hystérésis, rotation et mise à l’échelle à deux mains.</li>
+          </ul>
+        </div>
+
+        <div class="project-item">
+          <div class="project-head">
+            <strong>Détection de fraudes bancaires par Autoencodeur</strong>
+            <span>PyTorch · Scikit-learn · Streamlit</span>
+          </div>
+          <ul>
+            <li>Modèles Autoencoder et Denoising Autoencoder (7 → 16 → 8 → 4 → 7) calibrés au 99e percentile avec explication de l’anomalie par variable.</li>
+          </ul>
+        </div>
+
+        <div class="project-item">
+          <div class="project-head">
+            <strong>Prédiction de risques réseau (CICIDS2017)</strong>
+            <span>FastAPI · Random Forest · Streamlit</span>
+          </div>
+          <ul>
+            <li>Classification multi-classes sur 78 variables réseau via API REST FastAPI, assainissement des valeurs NaN/Inf et mode autonome avec export CSV.</li>
+          </ul>
+        </div>
+
+        <div class="project-item">
+          <div class="project-head">
+            <strong>YOLO Vision AI — Détection d’objets en temps réel</strong>
+            <span>Ultralytics YOLO · OpenCV · WebRTC</span>
+          </div>
+          <ul>
+            <li>Inférence temps réel sur flux webcam WebRTC et images fixes, filtrage dynamique des classes et suivi de latence en direct.</li>
+          </ul>
+        </div>
+
+        <div class="project-item">
+          <div class="project-head">
+            <strong>Développement Web — Compétence Coiffure &amp; Beauty Love</strong>
+            <span>HTML5 · CSS3 · Production Web</span>
+          </div>
+          <ul>
+            <li>Conception et mise en production du site vitrine <em>competencecoiffure.com</em> (Gatineau) et création du site multi-pages <em>Beauty Love</em>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="cv-section two-col">
+        <div>
+          <h2>Formation</h2>
+          <p style="font-size: 9.8pt; color: #1e293b;">
+            <strong>Collège La Cité</strong> — Applied Deep Learning &amp; Développement logiciel<br />
+            <span style="color: #475569;">Projets appliqués en vision par ordinateur, apprentissage profond et systèmes web.</span>
+          </p>
+        </div>
+        <div>
+          <h2>Langues &amp; Liens</h2>
+          <p style="font-size: 9.8pt; color: #1e293b;">
+            <strong>Français :</strong> Courant / Langue de travail<br />
+            <strong>Portfolio :</strong> nadi-0804.github.io
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

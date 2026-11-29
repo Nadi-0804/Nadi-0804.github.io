@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Nadia Gouroubera — IA, Vision par ordinateur &amp; Web</title>
+    <title>Nadia Rachelle Gouroubera — IA, Vision par ordinateur &amp; Web</title>
     <meta
       name="description"
-      content="Portfolio de Nadia Gouroubera : projets en vision par ordinateur, deep learning (PyTorch, YOLO, MediaPipe) et développement web."
+      content="Portfolio de Nadia Rachelle Gouroubera : projets en intelligence artificielle, vision par ordinateur, deep learning et développement web."
     />
     <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -18,11 +18,14 @@
     <link rel="stylesheet" href="./assets/css/style.css" />
   </head>
   <body>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+    <div class="ambient-glow" aria-hidden="true"></div>
+
     <header class="navbar" id="top">
       <div class="nav-inner">
         <a href="#top" class="brand">
           <span class="brand-dot"></span>
-          <span>Nadia Gouroubera</span>
+          <span>Nadia Rachelle</span>
         </a>
 
         <nav class="nav-links" aria-label="Navigation principale">
@@ -33,6 +36,9 @@
         </nav>
 
         <div class="nav-actions">
+          <a href="./cv.html" target="_blank" rel="noopener" class="btn-secondary btn-sm">
+            Mon CV
+          </a>
           <a
             href="https://github.com/Nadi-0804"
             target="_blank"
@@ -57,31 +63,31 @@
     <main>
       <!-- HERO -->
       <section class="hero section">
-        <div class="hero-content">
-          <p class="eyebrow">IA appliquée · Vision par ordinateur · Développement Web</p>
+        <div class="hero-content reveal-hero">
+          <div class="welcome-pill">
+            <span class="pulse-dot"></span>
+            <span>Bienvenue dans mon portfolio</span>
+          </div>
 
           <h1>
-            Salut, moi c’est Nadia.<br />
-            Je crée des applications en <span class="accent-text">IA &amp; vision</span>.
+            Nadia Rachelle Gouroubera,<br />
+            <span class="role-line">
+              développeuse en <span class="accent-text rotating-role" id="rotating-role">Intelligence Artificielle</span>.
+            </span>
           </h1>
 
           <p class="hero-desc">
-            Je travaille sur des projets concrets mêlant deep learning, suivi gestuel par caméra,
-            détection d’anomalies et interfaces web — de l’entraînement du modèle jusqu’à
-            l’application prête à être utilisée.
+            De la vision par ordinateur au deep learning, je transforme des idées ambitieuses en
+            applications concrètes : interfaces gestuelles devant la webcam, détection de fraudes et
+            d’intrusions, et sites web en production.
           </p>
 
           <div class="hero-cta">
-            <a href="#projets" class="btn-primary">Voir mes projets</a>
-            <a href="#contact" class="btn-secondary">Me contacter</a>
-            <a
-              href="https://competencecoiffure.com/"
-              target="_blank"
-              rel="noopener"
-              class="btn-link"
-            >
-              Compétence Coiffure ↗
+            <a href="#projets" class="btn-primary">Découvrir mes projets</a>
+            <a href="./cv.html" target="_blank" rel="noopener" class="btn-secondary">
+              Consulter mon CV ↗
             </a>
+            <a href="#contact" class="btn-link">Me contacter</a>
           </div>
 
           <div class="hero-facts">
@@ -94,22 +100,22 @@
               <strong>Nadi-0804 (10 dépôts)</strong>
             </div>
             <div>
-              <span>Site client</span>
+              <span>Site client en ligne</span>
               <strong>competencecoiffure.com</strong>
             </div>
           </div>
         </div>
 
-        <aside class="hero-photo-wrap" aria-label="Portrait">
+        <aside class="hero-photo-wrap reveal-hero delay-1" aria-label="Portrait">
           <div class="photo-frame" id="photo-frame">
             <img
               src="./assets/img/nadia.jpg"
-              alt="Portrait de Nadia Gouroubera"
+              alt="Portrait de Nadia Rachelle Gouroubera"
               id="profile-photo"
             />
             <div class="photo-fallback" id="photo-fallback">
-              <span class="monogram">NG</span>
-              <p>Nadia Gouroubera</p>
+              <span class="monogram">NRG</span>
+              <p>Nadia Rachelle Gouroubera</p>
               <small>Emplacement prêt pour ta photo</small>
             </div>
           </div>
@@ -117,14 +123,14 @@
       </section>
 
       <!-- CE QUE JE FAIS -->
-      <section id="apropos" class="section">
+      <section id="apropos" class="section reveal">
         <div class="section-head">
           <h2>Ce que je fais</h2>
           <p>Trois axes principaux sur lesquels je construis mes projets.</p>
         </div>
 
         <div class="expertise-grid">
-          <article class="card">
+          <article class="card reveal-item">
             <h3>Vision par ordinateur &amp; 3D</h3>
             <p>
               Détection d’objets en direct avec YOLO, suivi des mains via MediaPipe et contrôle
@@ -132,7 +138,7 @@
             </p>
           </article>
 
-          <article class="card">
+          <article class="card reveal-item">
             <h3>Détection d’anomalies &amp; sécurité</h3>
             <p>
               Autoencodeurs et Denoising Autoencoders sous PyTorch pour repérer les fraudes
@@ -140,7 +146,7 @@
             </p>
           </article>
 
-          <article class="card">
+          <article class="card reveal-item">
             <h3>Interfaces &amp; mise en ligne</h3>
             <p>
               Tableaux de bord interactifs avec Streamlit, applications web en JavaScript / Three.js
@@ -151,15 +157,15 @@
       </section>
 
       <!-- PROJETS -->
-      <section id="projets" class="section">
+      <section id="projets" class="section reveal">
         <div class="section-head row-between">
           <div>
             <h2>Mes projets</h2>
-            <p>Chaque carte montre l’interface réelle du projet et son lien vers le code.</p>
+            <p>Clique sur n’importe quelle capture pour l’agrandir, ou ouvre le dépôt GitHub.</p>
           </div>
 
           <div class="filter-bar" role="tablist" aria-label="Filtrer les projets">
-            <button type="button" class="filter-btn active" data-filter="all">Tous</button>
+            <button type="button" class="filter-btn active" data-filter="all">Tous (7)</button>
             <button type="button" class="filter-btn" data-filter="vision">Vision &amp; 3D</button>
             <button type="button" class="filter-btn" data-filter="dl">IA &amp; Sécurité</button>
             <button type="button" class="filter-btn" data-filter="web">Web</button>
@@ -168,12 +174,12 @@
 
         <div class="projects-grid" id="projects-grid"></div>
 
-        <div class="more-repos-box">
+        <div class="more-repos-box reveal-item">
           <div>
             <strong>D’autres projets sont aussi sur mon GitHub</strong>
             <p>
-              Notebooks et bots (Aminadi-bot), prédiction de délais de livraison, application Java
-              (GestionEtudiants) et projets web.
+              Notebooks et bots (Aminadi-bot), prédiction de délais de livraison et application Java
+              (GestionEtudiants).
             </p>
           </div>
           <a
@@ -188,7 +194,7 @@
       </section>
 
       <!-- OUTILS -->
-      <section id="outils" class="section">
+      <section id="outils" class="section reveal">
         <div class="section-head">
           <h2>Outils &amp; technologies</h2>
           <p>Les bibliothèques et environnements que j’utilise au quotidien.</p>
@@ -198,12 +204,13 @@
       </section>
 
       <!-- CONTACT -->
-      <section id="contact" class="section">
+      <section id="contact" class="section reveal">
         <div class="contact-box">
           <div>
             <h2>Travailler ensemble ou échanger</h2>
             <p>
-              N’hésite pas à m’écrire par courriel ou à consulter mes dépôts directement sur GitHub.
+              N’hésite pas à m’écrire par courriel, à consulter mon CV ou à parcourir mes dépôts
+              sur GitHub.
             </p>
           </div>
 
@@ -215,6 +222,9 @@
               Copier l’adresse courriel
             </button>
             <div class="social-row">
+              <a href="./cv.html" target="_blank" rel="noopener" class="social-chip">
+                Mon CV (PDF) ↗
+              </a>
               <a
                 href="https://github.com/Nadi-0804"
                 target="_blank"
@@ -238,12 +248,18 @@
     </main>
 
     <footer class="footer">
-      <span>© 2026 Nadia Gouroubera</span>
+      <span>© 2026 Nadia Rachelle Gouroubera</span>
       <a href="#top">Haut de page ↑</a>
     </footer>
 
-    <!-- LIGHTBOX POUR AGRANDIR LES INTERFACES -->
-    <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="Aperçu de l'interface">
+    <!-- LIGHTBOX -->
+    <div
+      class="lightbox hidden"
+      id="lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Aperçu de l'interface"
+    >
       <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
       <div class="lightbox-content">
         <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Fermer">✕</button>
