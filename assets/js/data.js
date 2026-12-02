@@ -3,11 +3,12 @@ export const I18N = {
     pageTitle: 'Nadia Rachelle Gouroubera — IA Appliquée, Machine Learning & Web',
     navAbout: 'Expertise',
     navExperience: 'Parcours',
+    navBadges: 'Écussons',
     navProjects: 'Projets',
     navStack: 'Compétences',
     navContact: 'Contact',
     navCv: 'Mon CV',
-    welcome: 'Disponible · Poste IA / ML Junior & Stage — Ottawa / Gatineau',
+    welcome: 'Bienvenue dans mon portfolio',
     heroRolePrefix: 'développeuse en ',
     roles: [
       'Machine Learning appliqué',
@@ -46,6 +47,9 @@ export const I18N = {
     ],
     expTitle: 'Parcours & expériences',
     expSub: 'Expériences pratiques en IA, analyse de données et formation spécialisée.',
+    badgesTitle: 'Écussons Compétences Cité — Niveau Transformation',
+    badgesSub:
+      'Distinctions officielles décernées par les professeurs et l’administration du Collège La Cité (niveau supérieur).',
     projectsTitle: 'Mes projets',
     projectsSub: 'Cliquez sur une capture pour agrandir l’interface, ou ouvrez le dépôt GitHub.',
     filterAll: 'Tous (7)',
@@ -75,11 +79,12 @@ export const I18N = {
     pageTitle: 'Nadia Rachelle Gouroubera — Applied AI, Machine Learning & Web',
     navAbout: 'Expertise',
     navExperience: 'Experience',
+    navBadges: 'Badges',
     navProjects: 'Projects',
     navStack: 'Skills',
     navContact: 'Contact',
     navCv: 'Resume / CV',
-    welcome: 'Open to Work · Junior AI / ML & Co-op — Ottawa / Gatineau',
+    welcome: 'Welcome to my portfolio',
     heroRolePrefix: 'developer specializing in ',
     roles: [
       'Applied Machine Learning',
@@ -118,6 +123,9 @@ export const I18N = {
     ],
     expTitle: 'Experience & Education',
     expSub: 'Hands-on AI development, data analytics and computer science training.',
+    badgesTitle: 'Compétences Cité Badges — Transformation Level',
+    badgesSub:
+      'Official top-tier distinctions awarded by Collège La Cité faculty and administration.',
     projectsTitle: 'Featured Projects',
     projectsSub: 'Click any interface preview to zoom in, or open the GitHub repository.',
     filterAll: 'All (7)',
@@ -148,7 +156,7 @@ export const I18N = {
 export const EXPERIENCES = [
   {
     period: { fr: 'Mai 2026 – Présent', en: 'May 2026 – Present' },
-    role: { fr: 'Fondatrice & Développeuse IA', en: 'Founder & AI Developer' },
+    role: { fr: 'Développeuse IA Freelance', en: 'Freelance AI Developer' },
     org: 'MultiAgent IA — Ottawa, Canada',
     points: {
       fr: [
@@ -193,6 +201,75 @@ export const EXPERIENCES = [
       en: [
         'Applied Machine Learning & Deep Learning, Python / C# / Java programming, SQL & NoSQL databases (MongoDB).',
         'Systems analysis & design, Power BI data visualization, web development and software quality assurance.'
+      ]
+    }
+  }
+]
+
+export const BADGES = [
+  {
+    id: 'bilingual',
+    theme: 'blue',
+    color: '#2b6ea3',
+    title: { fr: 'Capacité bilingue', en: 'Bilingual Capacity' },
+    level: { fr: 'Niveau Transformation', en: 'Transformation Level' },
+    date: { fr: 'Obtenu le 15 mars 2026', en: 'Awarded March 15, 2026' },
+    issuer: 'Collège La Cité',
+    points: {
+      fr: [
+        'Terminologie technique maîtrisée efficacement dans les deux langues officielles.',
+        'Aisance de communication et intégration fluide en environnement de travail bilingue.',
+        'Engagement envers l’offre de services dans les deux langues officielles.'
+      ],
+      en: [
+        'Effective command of domain-specific technical terminology in French and English.',
+        'Confident communication and seamless integration in bilingual workplaces.',
+        'Strong awareness and commitment to bilingual service delivery.'
+      ]
+    }
+  },
+  {
+    id: 'creativity',
+    theme: 'green',
+    color: '#1f9d55',
+    title: { fr: 'Créativité', en: 'Creativity' },
+    level: { fr: 'Niveau Transformation', en: 'Transformation Level' },
+    date: { fr: 'Obtenu le 28 sept. 2026', en: 'Awarded Sept. 28, 2026' },
+    issuer: 'Collège La Cité',
+    points: {
+      fr: [
+        'Résolution de problèmes centrée sur l’humain et solutions novatrices hors des sentiers battus.',
+        'Grande aptitude au travail d’équipe et à l’interprofessionnalisme.',
+        'Capacité à exploiter les retours et erreurs pour concevoir des solutions originales.'
+      ],
+      en: [
+        'Human-centered problem solving and out-of-the-box innovation.',
+        'Strong teamwork and cross-disciplinary collaboration to solve complex challenges.',
+        'Turning iteration and feedback into original, practical solutions.'
+      ]
+    }
+  },
+  {
+    id: 'entrepreneurship',
+    theme: 'red',
+    color: '#c94048',
+    title: {
+      fr: 'Esprit d’entreprise et d’initiative',
+      en: 'Entrepreneurship & Initiative'
+    },
+    level: { fr: 'Niveau Transformation', en: 'Transformation Level' },
+    date: { fr: 'Obtenu le 28 sept. 2026', en: 'Awarded Sept. 28, 2026' },
+    issuer: 'Collège La Cité',
+    points: {
+      fr: [
+        'Prise de décisions et passage à l’action avec analyse et risques calculés.',
+        'Leadership et autonomie pour mener à bien des projets et mobiliser son entourage.',
+        'Innovation et création de nouvelles valeurs par initiative personnelle.'
+      ],
+      en: [
+        'Decisive action supported by structured risk analysis and calculated risk-taking.',
+        'Leadership and autonomy in driving projects from ideation to delivery.',
+        'Proactive innovation focused on generating tangible new value.'
       ]
     }
   }

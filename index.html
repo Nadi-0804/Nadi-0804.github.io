@@ -32,6 +32,7 @@
         <nav class="nav-links" id="primary-nav" aria-label="Navigation principale">
           <a href="#apropos" data-i18n="navAbout">Expertise</a>
           <a href="#parcours" data-i18n="navExperience">Parcours</a>
+          <a href="#ecussons" data-i18n="navBadges">Écussons</a>
           <a href="#projets" data-i18n="navProjects">Projets</a>
           <a href="#outils" data-i18n="navStack">Compétences</a>
           <a href="#contact" data-i18n="navContact">Contact</a>
@@ -78,28 +79,31 @@
       <section class="hero section">
         <div class="hero-content reveal-hero">
           <div class="welcome-pill">
-            <svg class="magic-border" viewBox="0 0 360 40" preserveAspectRatio="none" aria-hidden="true">
+            <svg class="magic-border" viewBox="0 0 300 42" preserveAspectRatio="none" aria-hidden="true">
               <defs>
                 <linearGradient id="magicGrad" x1="0%" y1="0%" x2="100%" y2="0%">
                   <stop offset="0%" stop-color="#38bdf8" />
-                  <stop offset="50%" stop-color="#34d399" />
-                  <stop offset="100%" stop-color="#818cf8" />
+                  <stop offset="50%" stop-color="#a855f7" />
+                  <stop offset="100%" stop-color="#f472b6" />
                 </linearGradient>
               </defs>
               <rect
                 class="magic-trace"
                 x="1.5"
                 y="1.5"
-                width="357"
-                height="37"
-                rx="18.5"
+                width="297"
+                height="39"
+                rx="19.5"
                 fill="none"
                 stroke="url(#magicGrad)"
-                stroke-width="2"
+                stroke-width="2.2"
               />
             </svg>
-            <span class="status-dot" aria-hidden="true"></span>
-            <span data-i18n="welcome">Disponible · Poste IA / ML Junior &amp; Stage — Ottawa / Gatineau</span>
+            <span class="welcome-shimmer" aria-hidden="true"></span>
+            <span class="magic-star" aria-hidden="true">✦</span>
+            <span class="welcome-text" data-i18n="welcome">Bienvenue dans mon portfolio</span>
+            <span class="magic-spark s1" aria-hidden="true">✦</span>
+            <span class="magic-spark s2" aria-hidden="true">✧</span>
           </div>
 
           <h1>
@@ -190,6 +194,18 @@
         </div>
 
         <div class="timeline-grid" id="timeline-grid"></div>
+      </section>
+
+      <!-- ÉCUSSONS & DISTINCTIONS — COMPÉTENCES CITÉ -->
+      <section id="ecussons" class="section reveal">
+        <div class="section-head">
+          <h2 data-i18n="badgesTitle">Écussons Compétences Cité — Niveau Transformation</h2>
+          <p data-i18n="badgesSub">
+            Distinctions officielles décernées par les professeurs et l’administration du Collège La Cité (niveau supérieur).
+          </p>
+        </div>
+
+        <div class="badges-grid" id="badges-grid"></div>
       </section>
 
       <!-- PROJETS -->

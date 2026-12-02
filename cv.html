@@ -197,6 +197,34 @@
         gap: 20px;
       }
 
+      .cv-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        margin-top: 5px;
+      }
+
+      .cv-badge-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 8.1pt;
+        font-weight: 600;
+        padding: 2px 8px;
+        border-radius: 999px;
+        border: 1px solid var(--c);
+        color: var(--c);
+        background: color-mix(in srgb, var(--c) 9%, #ffffff);
+      }
+
+      .cv-badge-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--c);
+        flex-shrink: 0;
+      }
+
       @page {
         size: letter;
         margin: 0;
@@ -307,7 +335,7 @@
           expTitle: 'Expériences techniques',
           experiences: [
             {
-              title: 'Fondatrice &amp; Développeuse IA | MultiAgent IA — Ottawa, Canada',
+              title: 'Développeuse IA Freelance | MultiAgent IA — Ottawa, Canada',
               date: 'Mai 2026 – Présent',
               bullets: [
                 'Développement d’une application d’agents IA avec Python, Groq Llama 3.3 et LangChain pour automatiser des cas d’usage conversationnels.',
@@ -362,8 +390,8 @@
               ]
             }
           ],
-          eduTitle: 'Formation',
-          edu: '<strong>DEC — Informatique : Intelligence Artificielle</strong><br/>Collège La Cité, Ottawa, ON · Sept. 2025 – Présent<br/><span style="color:#475569;">Python, Machine Learning &amp; Deep Learning appliqués, Analyse et conception de systèmes, SQL/NoSQL, Power BI, Développement Web et QA.</span>',
+          eduTitle: 'Formation &amp; Écussons Compétences Cité',
+          edu: '<strong>DEC — Informatique : Intelligence Artificielle</strong> · Collège La Cité, Ottawa (Sept. 2025 – Présent)<br/><span style="color:#475569;">Python, ML &amp; DL appliqués, Analyse/conception de systèmes, SQL/NoSQL, Power BI, Web et QA.</span><div class="cv-badges"><span class="cv-badge-pill" style="--c:#2b6ea3"><span class="cv-badge-dot"></span>Capacité bilingue · Transformation</span><span class="cv-badge-pill" style="--c:#1f9d55"><span class="cv-badge-dot"></span>Créativité · Transformation</span><span class="cv-badge-pill" style="--c:#c94048"><span class="cv-badge-dot"></span>Esprit d’entreprise &amp; initiative · Transformation</span></div>',
           langTitle: 'Langues',
           langs: '<strong>Français :</strong> Langue maternelle<br/><strong>Anglais :</strong> Maîtrise professionnelle (Bilingue)'
         },
@@ -392,7 +420,7 @@
           expTitle: 'Technical Experience',
           experiences: [
             {
-              title: 'Founder &amp; AI Developer | MultiAgent IA — Ottawa, Canada',
+              title: 'Freelance AI Developer | MultiAgent IA — Ottawa, Canada',
               date: 'May 2026 – Present',
               bullets: [
                 'Developed an AI-agent application using Python, Groq Llama 3.3 and LangChain connecting LLMs to practical business workflows.',
@@ -447,8 +475,8 @@
               ]
             }
           ],
-          eduTitle: 'Education',
-          edu: '<strong>DEC — Computer Science: Artificial Intelligence</strong><br/>Collège La Cité, Ottawa, ON · Sept. 2025 – Present<br/><span style="color:#475569;">Python, Applied Machine Learning &amp; Deep Learning, Systems Analysis &amp; Design, SQL/NoSQL, Power BI, Web Development &amp; QA.</span>',
+          eduTitle: 'Education &amp; Compétences Cité Badges',
+          edu: '<strong>DEC — Computer Science: Artificial Intelligence</strong> · Collège La Cité, Ottawa (Sept. 2025 – Present)<br/><span style="color:#475569;">Python, Applied ML &amp; DL, Systems Analysis &amp; Design, SQL/NoSQL, Power BI, Web Development &amp; QA.</span><div class="cv-badges"><span class="cv-badge-pill" style="--c:#2b6ea3"><span class="cv-badge-dot"></span>Bilingual Capacity · Transformation</span><span class="cv-badge-pill" style="--c:#1f9d55"><span class="cv-badge-dot"></span>Creativity · Transformation</span><span class="cv-badge-pill" style="--c:#c94048"><span class="cv-badge-dot"></span>Entrepreneurship &amp; Initiative · Transformation</span></div>',
           langTitle: 'Languages',
           langs: '<strong>French:</strong> Native<br/><strong>English:</strong> Professional working proficiency (Bilingual)'
         }

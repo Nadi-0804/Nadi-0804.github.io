@@ -1,10 +1,11 @@
-import { EXPERIENCES, I18N, PROJECTS, TECH_STACK } from './data.js'
+import { BADGES, EXPERIENCES, I18N, PROJECTS, TECH_STACK } from './data.js'
 import { initParticleNetwork, initPortraitOrbit } from './motionBg.js'
 
 const projectsGrid = document.querySelector('#projects-grid')
 const stackGrid = document.querySelector('#stack-grid')
 const expertiseGrid = document.querySelector('#expertise-grid')
 const timelineGrid = document.querySelector('#timeline-grid')
+const badgesGrid = document.querySelector('#badges-grid')
 
 const themeToggle = document.querySelector('#theme-toggle')
 const langToggle = document.querySelector('#lang-toggle')
@@ -211,6 +212,60 @@ function renderExperiences(immediate = false) {
   observeReveals(timelineGrid, immediate)
 }
 
+function badgeIconSvg(id) {
+  if (id === 'bilingual') {
+    return `
+      <svg viewBox="0 0 40 40" width="28" height="28" fill="none" aria-hidden="true">
+        <path d="M7 11a4 4 0 0 1 4-4h18a4 4 0 0 1 4 4v13a4 4 0 0 1-4 4h-8l-6 5v-5h-4a4 4 0 0 1-4-4V11Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+        <text x="11.5" y="18.5" fill="currentColor" font-family="Outfit, sans-serif" font-size="8.2" font-weight="700">FR</text>
+        <text x="17.5" y="25" fill="currentColor" font-family="Outfit, sans-serif" font-size="7.2" font-weight="700">EN</text>
+      </svg>
+    `
+  }
+  if (id === 'creativity') {
+    return `
+      <svg viewBox="0 0 40 40" width="28" height="28" fill="none" aria-hidden="true">
+        <path d="M20 7c-5.8 0-10.5 4.5-10.5 10.2 0 3.7 2 6.9 5 8.7V29a2.5 2.5 0 0 0 2.5 2.5h6a2.5 2.5 0 0 0 2.5-2.5v-3.1c3-1.8 5-5 5-8.7C30.5 11.5 25.8 7 20 7Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+        <circle cx="17.5" cy="16.5" r="2.8" stroke="currentColor" stroke-width="1.9"/>
+        <circle cx="23.5" cy="20" r="2.2" stroke="currentColor" stroke-width="1.9"/>
+        <path d="M16 34.5h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+    `
+  }
+  return `
+    <svg viewBox="0 0 40 40" width="28" height="28" fill="none" aria-hidden="true">
+      <circle cx="20" cy="11.5" r="3.4" stroke="currentColor" stroke-width="2.2"/>
+      <circle cx="11" cy="15" r="2.6" stroke="currentColor" stroke-width="2"/>
+      <circle cx="29" cy="15" r="2.6" stroke="currentColor" stroke-width="2"/>
+      <path d="M14.2 31v-9.2a4.5 4.5 0 0 1 4.5-4.5h2.6a4.5 4.5 0 0 1 4.5 4.5V31" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M7.5 31v-6.8a3.2 3.2 0 0 1 3.2-3.2h1.3M32.5 31v-6.8a3.2 3.2 0 0 0-3.2-3.2H28" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  `
+}
+
+function renderBadges(immediate = false) {
+  if (!badgesGrid) return
+  badgesGrid.innerHTML = BADGES.map(
+    (b) => `
+      <article class="card badge-card badge-${b.theme} reveal-item" style="--badge-color: ${b.color}">
+        <div class="badge-top-bar" aria-hidden="true"></div>
+        <div class="badge-header">
+          <div class="badge-emblem">${badgeIconSvg(b.id)}</div>
+          <div class="badge-meta">
+            <span class="badge-level-pill">${b.level[currentLang]}</span>
+            <h3>${b.title[currentLang]}</h3>
+            <p class="badge-issuer">${b.issuer} · ${b.date[currentLang]}</p>
+          </div>
+        </div>
+        <ul class="timeline-list badge-points">
+          ${b.points[currentLang].map((pt) => `<li>${pt}</li>`).join('')}
+        </ul>
+      </article>
+    `
+  ).join('')
+  observeReveals(badgesGrid, immediate)
+}
+
 function renderProjects(filter = currentFilter, immediate = false) {
   currentFilter = filter
   const t = I18N[currentLang]
@@ -293,6 +348,7 @@ function applyLanguage(lang) {
   const immediate = hasInitialized
   renderExpertise(immediate)
   renderExperiences(immediate)
+  renderBadges(immediate)
   renderProjects(currentFilter, immediate)
   renderStack(immediate)
   if (immediate) {
