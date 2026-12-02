@@ -84,37 +84,51 @@
 
       .cv-header {
         border-bottom: 2px solid var(--ink);
-        padding-bottom: 12px;
-        margin-bottom: 14px;
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-end;
-        gap: 16px;
-        flex-wrap: wrap;
+        padding-bottom: 11px;
+        margin-bottom: 13px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: start;
+        gap: 18px;
       }
 
       .cv-header h1 {
         font-family: "Outfit", sans-serif;
-        font-size: 20pt;
+        font-size: 19pt;
         line-height: 1.1;
         margin-bottom: 4px;
       }
 
       .cv-role {
-        font-size: 10.5pt;
+        font-size: 9.8pt;
         font-weight: 600;
         color: var(--accent);
+        line-height: 1.3;
+      }
+
+      .cv-availability {
+        margin-top: 4px;
+        font-size: 8.6pt;
+        font-weight: 600;
+        color: #0f766e;
       }
 
       .cv-contact {
         text-align: right;
-        font-size: 9pt;
+        font-size: 8.8pt;
         color: var(--muted);
+        white-space: nowrap;
+        line-height: 1.45;
       }
 
       .cv-contact a {
         color: var(--ink);
         text-decoration: none;
+      }
+
+      .cv-contact a:hover {
+        color: var(--accent);
+        text-decoration: underline;
       }
 
       .cv-section {
@@ -183,10 +197,17 @@
         gap: 20px;
       }
 
+      @page {
+        size: letter;
+        margin: 0;
+      }
+
       @media print {
         body {
           background: #ffffff;
           padding: 0;
+          font-size: 8.9pt;
+          line-height: 1.32;
         }
         .toolbar {
           display: none;
@@ -194,14 +215,42 @@
         .sheet {
           box-shadow: none;
           border-radius: 0;
-          padding: 10mm 13mm;
+          padding: 8mm 11.5mm;
           max-width: 100%;
+        }
+        .cv-header {
+          padding-bottom: 9px;
+          margin-bottom: 10px;
+        }
+        .cv-section {
+          margin-bottom: 8.5px;
+        }
+        .cv-section h2 {
+          margin-bottom: 5px;
+        }
+        .skills-grid {
+          gap: 4px 16px;
+          font-size: 8.8pt;
+        }
+        .summary {
+          font-size: 8.9pt;
+        }
+        .entry {
+          margin-bottom: 5px;
+        }
+        .entry ul {
+          font-size: 8.75pt;
         }
       }
 
       @media (max-width: 680px) {
+        .cv-header {
+          grid-template-columns: 1fr;
+          gap: 10px;
+        }
         .cv-contact {
           text-align: left;
+          white-space: normal;
         }
         .skills-grid,
         .two-col {
@@ -215,8 +264,16 @@
       <a href="./index.html" class="btn-back" id="btn-back">← Retour au portfolio</a>
       <div class="toolbar-right">
         <button type="button" class="btn-back" id="cv-lang-btn">English version</button>
+        <a
+          href="./assets/cv/Nadia_Rachelle_Gouroubera_CV_FR.pdf"
+          download
+          class="btn-back"
+          id="btn-download-pdf"
+        >
+          Télécharger PDF ↓
+        </a>
         <button type="button" class="btn-print" id="btn-print" onclick="window.print()">
-          Imprimer / Enregistrer en PDF
+          Imprimer
         </button>
       </div>
     </div>
@@ -226,10 +283,15 @@
     <script>
       const CV_DATA = {
         fr: {
+          pageTitle: 'CV — Nadia Rachelle Gouroubera',
           back: '← Retour au portfolio',
           switchBtn: 'English version',
-          printBtn: 'Imprimer / Enregistrer en PDF',
-          role: 'Développeuse IA | Machine Learning & Deep Learning appliqué | NLP & LLM | Systèmes',
+          downloadBtn: 'Télécharger PDF ↓',
+          pdfUrl: './assets/cv/Nadia_Rachelle_Gouroubera_CV_FR.pdf',
+          printBtn: 'Imprimer',
+          role: 'Développeuse IA Junior | Machine Learning & Deep Learning | NLP & LLM',
+          availability: 'Disponible · Poste IA / ML Junior, Data ou Stage (Ottawa–Gatineau / Télétravail)',
+          locationLine: 'Gatineau / Ottawa, Canada · 819-319-1735',
           summaryTitle: 'Profil professionnel',
           summary:
             "Développeuse en Intelligence Artificielle formée au Collège La Cité avec une expérience pratique en Machine Learning appliqué, Deep Learning (PyTorch, TensorFlow/Keras), Vision par ordinateur (YOLO, MediaPipe), chatbots NLP/LLM (LangChain, Groq, OpenAI) ainsi qu'en analyse et conception de systèmes. Expérience complète de la préparation des données et du feature engineering jusqu'au déploiement d'APIs REST (FastAPI/Flask) et d'applications web. Bilingue français et anglais.",
@@ -306,10 +368,15 @@
           langs: '<strong>Français :</strong> Langue maternelle<br/><strong>Anglais :</strong> Maîtrise professionnelle (Bilingue)'
         },
         en: {
+          pageTitle: 'Resume — Nadia Rachelle Gouroubera',
           back: '← Back to portfolio',
           switchBtn: 'Version française',
-          printBtn: 'Print / Save as PDF',
-          role: 'AI Developer | Applied Machine Learning & Deep Learning | NLP & LLMs | Systems Design',
+          downloadBtn: 'Download PDF ↓',
+          pdfUrl: './assets/cv/Nadia_Rachelle_Gouroubera_Resume_EN.pdf',
+          printBtn: 'Print',
+          role: 'Junior AI Developer | Applied Machine Learning & Deep Learning | NLP & LLMs',
+          availability: 'Open to Work · Junior AI / ML, Data or Co-op Roles (Ottawa–Gatineau / Remote)',
+          locationLine: 'Ottawa / Gatineau, Canada · 819-319-1735',
           summaryTitle: 'Professional Summary',
           summary:
             'Artificial Intelligence Developer trained at Collège La Cité with hands-on experience in Applied Machine Learning, Applied Deep Learning (PyTorch, TensorFlow/Keras), Computer Vision (YOLO, MediaPipe), NLP/LLM applications (LangChain, Groq, OpenAI) and Systems Analysis & Design. Experienced across data preprocessing, feature engineering, REST APIs (FastAPI/Flask) and web deployment. Bilingual in French and English.',
@@ -387,33 +454,39 @@
         }
       }
 
-      let cvLang = localStorage.getItem('nadia_portfolio_lang') || 'fr'
+      const urlLang = new URLSearchParams(window.location.search).get('lang')
+      let cvLang =
+        urlLang === 'en' || urlLang === 'fr'
+          ? urlLang
+          : localStorage.getItem('nadia_portfolio_lang') || 'fr'
       const sheet = document.getElementById('cv-sheet')
       const langBtn = document.getElementById('cv-lang-btn')
       const backBtn = document.getElementById('btn-back')
       const printBtn = document.getElementById('btn-print')
+      const downloadBtn = document.getElementById('btn-download-pdf')
 
       function renderCV() {
         const d = CV_DATA[cvLang]
         document.documentElement.lang = cvLang
+        document.title = d.pageTitle
         backBtn.textContent = d.back
         langBtn.textContent = d.switchBtn
         printBtn.textContent = d.printBtn
+        downloadBtn.textContent = d.downloadBtn
+        downloadBtn.href = d.pdfUrl
 
         sheet.innerHTML = `
           <header class="cv-header">
             <div>
               <h1>NADIA RACHELLE GOUROUBERA</h1>
               <div class="cv-role">${d.role}</div>
+              <div class="cv-availability">${d.availability}</div>
             </div>
             <div class="cv-contact">
-              <div>Gatineau, QC · 819-319-1735</div>
+              <div>${d.locationLine}</div>
               <div><a href="mailto:nadiagouroubera40@gmail.com">nadiagouroubera40@gmail.com</a></div>
-              <div>
-                <a href="https://www.linkedin.com/in/nadia-gouroubera-9307083a5" target="_blank" rel="noopener">linkedin.com/in/nadia-gouroubera-9307083a5</a><br/>
-                <a href="https://github.com/Nadi-0804" target="_blank" rel="noopener">github.com/Nadi-0804</a> ·
-                <a href="https://competencecoiffure.com/" target="_blank" rel="noopener">competencecoiffure.com</a>
-              </div>
+              <div><a href="https://nadi-0804.github.io/" target="_blank" rel="noopener">nadi-0804.github.io</a> · <a href="https://github.com/Nadi-0804" target="_blank" rel="noopener">github.com/Nadi-0804</a></div>
+              <div><a href="https://www.linkedin.com/in/nadia-gouroubera-9307083a5" target="_blank" rel="noopener">linkedin.com/in/nadia-gouroubera-9307083a5</a></div>
             </div>
           </header>
 

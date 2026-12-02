@@ -8,7 +8,11 @@ const timelineGrid = document.querySelector('#timeline-grid')
 
 const themeToggle = document.querySelector('#theme-toggle')
 const langToggle = document.querySelector('#lang-toggle')
+const menuToggle = document.querySelector('#menu-toggle')
+const primaryNav = document.querySelector('#primary-nav')
 const copyEmailBtn = document.querySelector('#copy-email')
+const heroPdfLink = document.querySelector('#hero-pdf-link')
+const contactPdfLink = document.querySelector('#contact-pdf-link')
 const scrollProgress = document.querySelector('#scroll-progress')
 const rotatingRoleEl = document.querySelector('#rotating-role')
 
@@ -25,12 +29,18 @@ const lightboxBackdrop = document.querySelector('#lightbox-backdrop')
 let currentLang = localStorage.getItem('nadia_portfolio_lang') || 'fr'
 let currentFilter = 'all'
 let roleIndex = 0
+let hasInitialized = false
+
+function tVal(val) {
+  return typeof val === 'string' ? val : val[currentLang]
+}
 
 window.addEventListener('scroll', () => {
   const scrollTop = window.scrollY
   const docHeight = document.documentElement.scrollHeight - window.innerHeight
   const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0
   scrollProgress.style.width = `${Math.min(100, Math.max(0, pct))}%`
+  observeReveals(document)
 })
 
 setInterval(() => {
@@ -52,15 +62,68 @@ const revealObserver = new IntersectionObserver(
       }
     })
   },
-  { threshold: 0.1 }
+  { threshold: 0.01, rootMargin: '0px 0px 80px 0px' }
 )
 
-function observeReveals(root = document) {
+function observeReveals(root = document, immediate = false) {
   root.querySelectorAll('.reveal, .reveal-item').forEach((el, idx) => {
+    if (el.classList.contains('is-visible')) return
+    if (immediate) {
+      el.style.transitionDelay = '0ms'
+      el.classList.add('is-visible')
+      revealObserver.unobserve(el)
+      return
+    }
+    const rect = el.getBoundingClientRect()
+    if (rect.top < window.innerHeight + 220) {
+      el.classList.add('is-visible')
+      revealObserver.unobserve(el)
+      return
+    }
     if (el.classList.contains('reveal-item')) {
-      el.style.transitionDelay = `${(idx % 4) * 65}ms`
+      el.style.transitionDelay = `${(idx % 4) * 55}ms`
     }
     revealObserver.observe(el)
+  })
+}
+
+function revealTargetSection(hash, scroll = false) {
+  if (!hash || hash === '#top') return
+  const target = document.querySelector(hash)
+  if (!target) return
+  observeReveals(document, true)
+  if (scroll) {
+    requestAnimationFrame(() => target.scrollIntoView({ behavior: 'auto' }))
+  }
+}
+
+window.addEventListener('hashchange', () => revealTargetSection(window.location.hash, true))
+document.querySelectorAll('a[href^="#"]').forEach((link) => {
+  link.addEventListener('click', () => {
+    const href = link.getAttribute('href')
+    revealTargetSection(href)
+    closeMobileMenu()
+  })
+})
+
+function closeMobileMenu() {
+  if (!primaryNav || !menuToggle) return
+  primaryNav.classList.remove('open')
+  menuToggle.setAttribute('aria-expanded', 'false')
+  menuToggle.textContent = '☰'
+}
+
+if (menuToggle && primaryNav) {
+  menuToggle.addEventListener('click', () => {
+    const isOpen = primaryNav.classList.toggle('open')
+    menuToggle.setAttribute('aria-expanded', String(isOpen))
+    menuToggle.textContent = isOpen ? '✕' : '☰'
+  })
+  document.addEventListener('click', (e) => {
+    if (!primaryNav.classList.contains('open')) return
+    if (!primaryNav.contains(e.target) && !menuToggle.contains(e.target)) {
+      closeMobileMenu()
+    }
   })
 }
 
@@ -84,9 +147,10 @@ function setupProfilePhoto() {
 
 function openLightbox(project) {
   const t = I18N[currentLang]
+  const title = tVal(project.title)
   lightboxImg.src = project.image
-  lightboxImg.alt = `Interface — ${project.title}`
-  lightboxTitle.textContent = project.title
+  lightboxImg.alt = `Interface — ${title}`
+  lightboxTitle.textContent = title
   if (project.repoUrl) {
     lightboxLink.href = project.repoUrl
     lightboxLink.textContent = t.codeBtn
@@ -108,10 +172,13 @@ function closeLightbox() {
 lightboxClose.addEventListener('click', closeLightbox)
 lightboxBackdrop.addEventListener('click', closeLightbox)
 window.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') closeLightbox()
+  if (e.key === 'Escape') {
+    closeLightbox()
+    closeMobileMenu()
+  }
 })
 
-function renderExpertise() {
+function renderExpertise(immediate = false) {
   const cards = I18N[currentLang].aboutCards
   expertiseGrid.innerHTML = cards
     .map(
@@ -123,17 +190,17 @@ function renderExpertise() {
     `
     )
     .join('')
-  observeReveals(expertiseGrid)
+  observeReveals(expertiseGrid, immediate)
 }
 
-function renderExperiences() {
+function renderExperiences(immediate = false) {
   timelineGrid.innerHTML = EXPERIENCES.map(
     (exp) => `
       <article class="card timeline-card reveal-item">
         <div class="timeline-head">
           <span class="project-tag">${exp.period[currentLang]}</span>
           <h3>${exp.role[currentLang]}</h3>
-          <p class="timeline-org">${exp.org}</p>
+          <p class="timeline-org">${tVal(exp.org)}</p>
         </div>
         <ul class="timeline-list">
           ${exp.points[currentLang].map((pt) => `<li>${pt}</li>`).join('')}
@@ -141,10 +208,10 @@ function renderExperiences() {
       </article>
     `
   ).join('')
-  observeReveals(timelineGrid)
+  observeReveals(timelineGrid, immediate)
 }
 
-function renderProjects(filter = currentFilter) {
+function renderProjects(filter = currentFilter, immediate = false) {
   currentFilter = filter
   const t = I18N[currentLang]
   const list = filter === 'all' ? PROJECTS : PROJECTS.filter((p) => p.category === filter)
@@ -153,6 +220,7 @@ function renderProjects(filter = currentFilter) {
   list.forEach((project) => {
     const card = document.createElement('article')
     card.className = 'project-card reveal-item'
+    const title = tVal(project.title)
 
     const links = []
     if (project.repoUrl) {
@@ -167,13 +235,13 @@ function renderProjects(filter = currentFilter) {
     }
 
     card.innerHTML = `
-      <button type="button" class="project-preview" aria-label="${t.enlargeHint} — ${project.title}">
-        <img src="${project.image}" alt="${project.title}" loading="lazy" />
+      <button type="button" class="project-preview" aria-label="${t.enlargeHint} — ${title}">
+        <img src="${project.image}" alt="${title}" loading="lazy" />
         <span class="preview-hint">${t.enlargeHint}</span>
       </button>
       <div class="project-body">
         <span class="project-tag">${project.tag[currentLang]}</span>
-        <h3>${project.title}</h3>
+        <h3>${title}</h3>
         <p class="project-summary">${project.summary[currentLang]}</p>
         <div class="project-tech">
           ${project.tech.map((tech) => `<span>${tech}</span>`).join('')}
@@ -188,21 +256,21 @@ function renderProjects(filter = currentFilter) {
     projectsGrid.appendChild(card)
   })
 
-  observeReveals(projectsGrid)
+  observeReveals(projectsGrid, immediate)
 }
 
-function renderStack() {
+function renderStack(immediate = false) {
   stackGrid.innerHTML = TECH_STACK.map(
     (group) => `
       <article class="card reveal-item">
         <h3>${group.category[currentLang]}</h3>
         <div class="stack-pills">
-          ${group.items.map((item) => `<span>${item}</span>`).join('')}
+          ${group.items.map((item) => `<span>${tVal(item)}</span>`).join('')}
         </div>
       </article>
     `
   ).join('')
-  observeReveals(stackGrid)
+  observeReveals(stackGrid, immediate)
 }
 
 function applyLanguage(lang) {
@@ -212,16 +280,25 @@ function applyLanguage(lang) {
   langToggle.textContent = lang === 'fr' ? 'EN' : 'FR'
 
   const dict = I18N[lang]
+  if (dict.pageTitle) document.title = dict.pageTitle
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const key = el.getAttribute('data-i18n')
     if (dict[key]) el.textContent = dict[key]
   })
   rotatingRoleEl.textContent = dict.roles[roleIndex % dict.roles.length]
 
-  renderExpertise()
-  renderExperiences()
-  renderProjects(currentFilter)
-  renderStack()
+  if (heroPdfLink && dict.pdfUrl) heroPdfLink.href = dict.pdfUrl
+  if (contactPdfLink && dict.pdfUrl) contactPdfLink.href = dict.pdfUrl
+
+  const immediate = hasInitialized
+  renderExpertise(immediate)
+  renderExperiences(immediate)
+  renderProjects(currentFilter, immediate)
+  renderStack(immediate)
+  if (immediate) {
+    observeReveals(document, true)
+  }
+  hasInitialized = true
 }
 
 langToggle.addEventListener('click', () => {
@@ -232,7 +309,7 @@ document.querySelectorAll('.filter-btn').forEach((btn) => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'))
     btn.classList.add('active')
-    renderProjects(btn.dataset.filter)
+    renderProjects(btn.dataset.filter, true)
   })
 })
 
@@ -249,7 +326,17 @@ themeToggle.addEventListener('click', () => {
 })
 
 copyEmailBtn.addEventListener('click', async () => {
-  await navigator.clipboard.writeText('nadiagouroubera40@gmail.com')
+  const email = 'nadiagouroubera40@gmail.com'
+  try {
+    await navigator.clipboard.writeText(email)
+  } catch {
+    const ta = document.createElement('textarea')
+    ta.value = email
+    document.body.appendChild(ta)
+    ta.select()
+    document.execCommand('copy')
+    ta.remove()
+  }
   copyEmailBtn.textContent = I18N[currentLang].copiedEmail
   setTimeout(() => {
     copyEmailBtn.textContent = I18N[currentLang].copyEmail
@@ -259,5 +346,6 @@ copyEmailBtn.addEventListener('click', async () => {
 setupProfilePhoto()
 applyLanguage(currentLang)
 observeReveals(document)
+revealTargetSection(window.location.hash, true)
 initParticleNetwork(document.querySelector('#motion-bg'))
 initPortraitOrbit(document.querySelector('#portrait-orbit'))

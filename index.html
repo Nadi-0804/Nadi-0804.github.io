@@ -29,7 +29,7 @@
           <span>Nadia Rachelle</span>
         </a>
 
-        <nav class="nav-links" aria-label="Navigation principale">
+        <nav class="nav-links" id="primary-nav" aria-label="Navigation principale">
           <a href="#apropos" data-i18n="navAbout">Expertise</a>
           <a href="#parcours" data-i18n="navExperience">Parcours</a>
           <a href="#projets" data-i18n="navProjects">Projets</a>
@@ -58,6 +58,17 @@
           >
             ☀
           </button>
+          <button
+            type="button"
+            id="menu-toggle"
+            class="btn-icon menu-toggle"
+            title="Menu"
+            aria-label="Ouvrir le menu"
+            aria-expanded="false"
+            aria-controls="primary-nav"
+          >
+            ☰
+          </button>
         </div>
       </div>
     </header>
@@ -67,11 +78,11 @@
       <section class="hero section">
         <div class="hero-content reveal-hero">
           <div class="welcome-pill">
-            <svg class="magic-border" viewBox="0 0 260 40" preserveAspectRatio="none" aria-hidden="true">
+            <svg class="magic-border" viewBox="0 0 360 40" preserveAspectRatio="none" aria-hidden="true">
               <defs>
                 <linearGradient id="magicGrad" x1="0%" y1="0%" x2="100%" y2="0%">
                   <stop offset="0%" stop-color="#38bdf8" />
-                  <stop offset="50%" stop-color="#f472b6" />
+                  <stop offset="50%" stop-color="#34d399" />
                   <stop offset="100%" stop-color="#818cf8" />
                 </linearGradient>
               </defs>
@@ -79,7 +90,7 @@
                 class="magic-trace"
                 x="1.5"
                 y="1.5"
-                width="257"
+                width="357"
                 height="37"
                 rx="18.5"
                 fill="none"
@@ -87,18 +98,13 @@
                 stroke-width="2"
               />
             </svg>
-            <span class="magic-heart" aria-hidden="true">♥</span>
-            <span data-i18n="welcome">Bienvenue dans mon portfolio</span>
-            <span class="magic-spark s1" aria-hidden="true">✦</span>
-            <span class="magic-spark s2" aria-hidden="true">✦</span>
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-i18n="welcome">Disponible · Poste IA / ML Junior &amp; Stage — Ottawa / Gatineau</span>
           </div>
 
           <h1>
             Nadia Rachelle Gouroubera,<br />
-            <span class="role-line">
-              <span data-i18n="heroRolePrefix">développeuse en </span>
-              <span class="accent-text rotating-role" id="rotating-role">Machine Learning appliqué</span>.
-            </span>
+            <span class="role-line"><span data-i18n="heroRolePrefix">développeuse en </span><span class="accent-text rotating-role" id="rotating-role">Machine Learning appliqué</span><span class="role-dot">.</span></span>
           </h1>
 
           <p class="hero-desc" data-i18n="heroDesc">
@@ -110,6 +116,15 @@
             <a href="#projets" class="btn-primary" data-i18n="ctaProjects">Découvrir mes projets</a>
             <a href="./cv.html" target="_blank" rel="noopener" class="btn-secondary" data-i18n="ctaCv">
               Consulter mon CV ↗
+            </a>
+            <a
+              href="./assets/cv/Nadia_Rachelle_Gouroubera_CV_FR.pdf"
+              download
+              id="hero-pdf-link"
+              class="btn-secondary"
+              data-i18n="ctaPdf"
+            >
+              CV PDF ↓
             </a>
             <a href="#contact" class="btn-link" data-i18n="ctaContact">Me contacter</a>
           </div>
@@ -125,7 +140,17 @@
             </div>
             <div>
               <span data-i18n="factGitLabel">GitHub</span>
-              <strong data-i18n="factGitVal">Nadi-0804 · 10 dépôts</strong>
+              <strong>
+                <a
+                  href="https://github.com/Nadi-0804"
+                  target="_blank"
+                  rel="noopener"
+                  class="fact-link"
+                  data-i18n="factGitVal"
+                >
+                  Nadi-0804 · 10+ dépôts ↗
+                </a>
+              </strong>
             </div>
           </div>
         </div>
@@ -172,7 +197,7 @@
         <div class="section-head row-between">
           <div>
             <h2 data-i18n="projectsTitle">Mes projets</h2>
-            <p data-i18n="projectsSub">Clique sur une capture pour agrandir l’interface, ou ouvre le dépôt GitHub.</p>
+            <p data-i18n="projectsSub">Cliquez sur une capture pour agrandir l’interface, ou ouvrez le dépôt GitHub.</p>
           </div>
 
           <div class="filter-bar" role="tablist" aria-label="Filtrer les projets">
@@ -224,7 +249,7 @@
             <p data-i18n="contactSub">
               Bilingue français / anglais. Disponible par courriel, téléphone ou LinkedIn.
             </p>
-            <p class="contact-phone">📞 819-319-1735 · Gatineau, QC</p>
+            <p class="contact-phone" data-i18n="contactLocation">📞 819-319-1735 · Gatineau / Ottawa, Canada</p>
           </div>
 
           <div class="contact-actions">
@@ -251,8 +276,23 @@
               >
                 GitHub ↗
               </a>
-              <a href="./cv.html" target="_blank" rel="noopener" class="social-chip">
-                CV PDF ↗
+              <a
+                href="./cv.html"
+                target="_blank"
+                rel="noopener"
+                class="social-chip"
+                data-i18n="cvWebChip"
+              >
+                CV Web ↗
+              </a>
+              <a
+                href="./assets/cv/Nadia_Rachelle_Gouroubera_CV_FR.pdf"
+                download
+                id="contact-pdf-link"
+                class="social-chip"
+                data-i18n="cvPdfChip"
+              >
+                CV PDF ↓
               </a>
             </div>
           </div>

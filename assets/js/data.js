@@ -1,12 +1,13 @@
 export const I18N = {
   fr: {
+    pageTitle: 'Nadia Rachelle Gouroubera — IA Appliquée, Machine Learning & Web',
     navAbout: 'Expertise',
     navExperience: 'Parcours',
     navProjects: 'Projets',
     navStack: 'Compétences',
     navContact: 'Contact',
     navCv: 'Mon CV',
-    welcome: 'Bienvenue dans mon portfolio',
+    welcome: 'Disponible · Poste IA / ML Junior & Stage — Ottawa / Gatineau',
     heroRolePrefix: 'développeuse en ',
     roles: [
       'Machine Learning appliqué',
@@ -18,13 +19,15 @@ export const I18N = {
       'Je conçois des solutions d’IA appliquée, du machine learning et du deep learning jusqu’à l’analyse, la conception de systèmes et la mise en ligne d’applications web complètes.',
     ctaProjects: 'Découvrir mes projets',
     ctaCv: 'Consulter mon CV ↗',
+    ctaPdf: 'CV PDF ↓',
     ctaContact: 'Me contacter',
+    pdfUrl: './assets/cv/Nadia_Rachelle_Gouroubera_CV_FR.pdf',
     factLocLabel: 'Basée à',
     factLocVal: 'Gatineau / Ottawa',
     factLangLabel: 'Langues',
     factLangVal: 'Bilingue · Français & Anglais',
     factGitLabel: 'GitHub',
-    factGitVal: 'Nadi-0804 · 10 dépôts',
+    factGitVal: 'Nadi-0804 · 10+ dépôts ↗',
     aboutTitle: 'Domaines d’expertise',
     aboutSub: 'Ce que je maîtrise en IA appliquée, ingénierie logicielle et données.',
     aboutCards: [
@@ -44,7 +47,7 @@ export const I18N = {
     expTitle: 'Parcours & expériences',
     expSub: 'Expériences pratiques en IA, analyse de données et formation spécialisée.',
     projectsTitle: 'Mes projets',
-    projectsSub: 'Clique sur une capture pour agrandir l’interface, ou ouvre le dépôt GitHub.',
+    projectsSub: 'Cliquez sur une capture pour agrandir l’interface, ou ouvrez le dépôt GitHub.',
     filterAll: 'Tous (7)',
     filterVision: 'Vision & 3D',
     filterDl: 'ML, DL & Sécurité',
@@ -57,40 +60,46 @@ export const I18N = {
     stackSub: 'Langages, frameworks IA, bases de données et plateformes de déploiement.',
     contactTitle: 'Discutons de vos projets en IA ou développement',
     contactSub:
-      'Bilingue français / anglais. Disponible par courriel, téléphone ou LinkedIn.',
+      'Bilingue français / anglais. Disponible pour un poste junior, un stage ou un mandat en IA / Data à Ottawa–Gatineau ou en télétravail.',
+    contactLocation: '📞 819-319-1735 · Gatineau / Ottawa, Canada',
     copyEmail: 'Copier l’adresse courriel',
     copiedEmail: '✓ Adresse copiée',
+    cvWebChip: 'CV Web ↗',
+    cvPdfChip: 'CV PDF ↓',
     backToTop: 'Haut de page ↑',
     enlargeHint: 'Agrandir l’interface',
     codeBtn: 'Code GitHub ↗',
     siteBtn: 'Visiter le site ↗'
   },
   en: {
+    pageTitle: 'Nadia Rachelle Gouroubera — Applied AI, Machine Learning & Web',
     navAbout: 'Expertise',
     navExperience: 'Experience',
     navProjects: 'Projects',
     navStack: 'Skills',
     navContact: 'Contact',
     navCv: 'Resume / CV',
-    welcome: 'Welcome to my portfolio',
-    heroRolePrefix: 'builder in ',
+    welcome: 'Open to Work · Junior AI / ML & Co-op — Ottawa / Gatineau',
+    heroRolePrefix: 'developer specializing in ',
     roles: [
       'Applied Machine Learning',
-      'Applied Deep Learning',
+      'Applied Deep Learning & Vision',
       'NLP & LLM Applications',
       'Systems Analysis & Design'
     ],
     heroDesc:
       'I build applied AI solutions—from machine learning and deep learning models to systems analysis, architecture design and production web applications.',
     ctaProjects: 'Explore my projects',
-    ctaCv: 'View my Resume ↗',
+    ctaCv: 'View Resume ↗',
+    ctaPdf: 'Resume PDF ↓',
     ctaContact: 'Contact me',
+    pdfUrl: './assets/cv/Nadia_Rachelle_Gouroubera_Resume_EN.pdf',
     factLocLabel: 'Based in',
-    factLocVal: 'Gatineau / Ottawa',
+    factLocVal: 'Ottawa / Gatineau',
     factLangLabel: 'Languages',
     factLangVal: 'Bilingual · French & English',
     factGitLabel: 'GitHub',
-    factGitVal: 'Nadi-0804 · 10 repositories',
+    factGitVal: 'Nadi-0804 · 10+ repos ↗',
     aboutTitle: 'Core Expertise',
     aboutSub: 'Applied AI, systems engineering and full-stack data delivery.',
     aboutCards: [
@@ -121,11 +130,14 @@ export const I18N = {
     moreReposBtn: 'View all repositories ↗',
     stackTitle: 'Technical Skills & Stack',
     stackSub: 'Languages, AI frameworks, databases and deployment tools.',
-    contactTitle: 'Let’s connect on AI, data or software projects',
+    contactTitle: 'Let’s connect on AI, data or software roles',
     contactSub:
-      'Bilingual in French & English. Reach out via email, phone or LinkedIn.',
+      'Bilingual in French & English. Available for Junior AI/ML, Data or Co-op opportunities in Ottawa–Gatineau or remote across Canada.',
+    contactLocation: '📞 819-319-1735 · Ottawa / Gatineau, Canada',
     copyEmail: 'Copy email address',
     copiedEmail: '✓ Email copied',
+    cvWebChip: 'Web Resume ↗',
+    cvPdfChip: 'Resume PDF ↓',
     backToTop: 'Back to top ↑',
     enlargeHint: 'Zoom interface',
     codeBtn: 'GitHub Code ↗',
@@ -154,7 +166,7 @@ export const EXPERIENCES = [
   {
     period: { fr: 'Juin 2026', en: 'June 2026' },
     role: { fr: 'Stagiaire Analyste de Données', en: 'Data Analyst Intern' },
-    org: 'FedEthics — Remote',
+    org: { fr: 'FedEthics — Télétravail', en: 'FedEthics — Remote' },
     points: {
       fr: [
         'Contribution à un projet de recherche Data & IA convertissant du contenu écrit en audio par deep learning sous Google Colab.',
@@ -233,7 +245,10 @@ export const PROJECTS = [
     id: 'cyber-risk',
     category: 'dl',
     tag: { fr: 'Machine Learning · Sécurité', en: 'Machine Learning · Security' },
-    title: 'Prédiction de risques réseau',
+    title: {
+      fr: 'Prédiction de risques réseau',
+      en: 'Network Intrusion Risk Prediction'
+    },
     summary: {
       fr: 'Classification de trafic réseau sur CICIDS2017 (78 variables, 13 classes d’attaques) combinant une API FastAPI et un tableau de bord Streamlit avec scénarios pré-calibrés et analyse CSV.',
       en: 'Network intrusion detection on CICIDS2017 (78 features, 13 classes) pairing a hardened FastAPI backend with a Streamlit dashboard, calibrated presets and CSV batch export.'
@@ -315,7 +330,7 @@ export const TECH_STACK = [
   {
     category: { fr: 'Systèmes, APIs & Données', en: 'Systems, APIs & Data' },
     items: [
-      'Analyse & conception',
+      { fr: 'Analyse & conception', en: 'Systems Analysis & Design' },
       'FastAPI / Flask',
       'Streamlit',
       'SQL & MongoDB Atlas',
