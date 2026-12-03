@@ -318,8 +318,8 @@
           pdfUrl: './assets/cv/Nadia_Rachelle_Gouroubera_CV_FR.pdf',
           printBtn: 'Imprimer',
           role: 'Développeuse IA Junior | Machine Learning & Deep Learning | NLP & LLM',
-          availability: 'Disponible · Poste IA / ML Junior, Data ou Stage (Ottawa–Gatineau / Télétravail)',
-          locationLine: 'Gatineau / Ottawa, Canada · 819-319-1735',
+          availability: 'Disponible · Poste IA / ML Junior, Data ou Stage (Ottawa, Ontario / Télétravail)',
+          locationLine: 'Ottawa, Ontario, Canada · 819-319-1735',
           summaryTitle: 'Profil professionnel',
           summary:
             "Développeuse en Intelligence Artificielle formée au Collège La Cité avec une expérience pratique en Machine Learning appliqué, Deep Learning (PyTorch, TensorFlow/Keras), Vision par ordinateur (YOLO, MediaPipe), chatbots NLP/LLM (LangChain, Groq, OpenAI) ainsi qu'en analyse et conception de systèmes. Expérience complète de la préparation des données et du feature engineering jusqu'au déploiement d'APIs REST (FastAPI/Flask) et d'applications web. Bilingue français et anglais.",
@@ -327,7 +327,7 @@
           skills: [
             '<strong>Programmation :</strong> Python, JavaScript / Node.js, C#, Java, SQL, HTML5, CSS3',
             '<strong>Machine Learning appliqué :</strong> Apprentissage supervisé, classification, régression, clustering, feature engineering, validation croisée, Random Forest, SVM, Régression Logistique',
-            '<strong>Deep Learning &amp; Vision :</strong> PyTorch (Autoencoders, Denoising AE), TensorFlow, Keras, Ultralytics YOLO, MediaPipe, OpenCV, Three.js',
+            '<strong>Deep Learning, GPU &amp; Vision :</strong> PyTorch (CUDA sur GPU NVIDIA — RTX PRO 6000, Google Colab, CoCalc), SGLang, FlashInfer, INT4/FP8, TensorFlow, Keras, Ultralytics YOLO, MediaPipe, OpenCV, Three.js / WebGL',
             '<strong>NLP, Agents &amp; LLMs :</strong> LangChain, Groq API (Llama 3.3), OpenAI API, Prompt Engineering, mémoire conversationnelle, bases RAG &amp; embeddings',
             '<strong>Analyse &amp; Conception :</strong> Analyse et conception de systèmes, modélisation SQL / NoSQL (MongoDB Atlas/Compass), assurance qualité et tests logiciels',
             '<strong>APIs, Data &amp; Cloud :</strong> FastAPI, Flask, Streamlit, Pandas, NumPy, Power BI, Microsoft Azure (bases), Netlify, Git / GitHub'
@@ -362,10 +362,24 @@
           projTitle: 'Projets sélectionnés en IA &amp; Systèmes',
           projects: [
             {
-              title: 'Autoencoder Fraud Detection &amp; Cyber Intrusion (CICIDS2017)',
-              tech: 'PyTorch · FastAPI · Scikit-learn · Streamlit',
+              title: 'Generalist Gaming AI Agent — Compétition Kaggle (GARC / Princeton)',
+              tech: 'Python · NVIDIA RTX PRO 6000 · SGLang · FlashInfer · unittest',
               bullets: [
-                'Détection de fraudes bancaires par Autoencoder / Denoising AE (explication par variable) et API FastAPI multi-classes sur 78 variables réseau.'
+                'Agent IA temps réel offline (32 jeux 20 FPS, grille 200 ms) sur GPU NVIDIA RTX PRO 6000 (96 Go Blackwell SM120, INT4/FP8) ; profilage des goulots et latence Coach réduite 4× (35s → 6–10s) avec contrôleur Python 5 Hz et tests unitaires.'
+              ]
+            },
+            {
+              title: 'Classification CNN de Places de Stationnement sur GPU (Benchmark &amp; Transfer Learning)',
+              tech: 'PyTorch (CUDA) · CNN · Data Augmentation · Fine-Tuning',
+              bullets: [
+                'Comparaison reproductible (1 165 images, 3 classes) d’un CNN from scratch, de stratégies d’augmentation et du transfer learning (extraction vs fine-tuning) avec matrices de confusion, temps d’entraînement et compromis précision/vitesse.'
+              ]
+            },
+            {
+              title: 'Autoencoder Fraud Detection &amp; Cyber Intrusion (CICIDS2017)',
+              tech: 'PyTorch (CUDA) · FastAPI · Scikit-learn · Streamlit',
+              bullets: [
+                'Détection de fraudes bancaires par Autoencoder / Denoising AE entraînés sur GPU NVIDIA (CoCalc / Google Colab) avec explication par variable, et API FastAPI multi-classes sur 78 variables réseau.'
               ]
             },
             {
@@ -391,7 +405,7 @@
             }
           ],
           eduTitle: 'Formation &amp; Écussons Compétences Cité',
-          edu: '<strong>DEC — Informatique : Intelligence Artificielle</strong> · Collège La Cité, Ottawa (Sept. 2025 – Présent)<br/><span style="color:#475569;">Python, ML &amp; DL appliqués, Analyse/conception de systèmes, SQL/NoSQL, Power BI, Web et QA.</span><div class="cv-badges"><span class="cv-badge-pill" style="--c:#2b6ea3"><span class="cv-badge-dot"></span>Capacité bilingue · Transformation</span><span class="cv-badge-pill" style="--c:#1f9d55"><span class="cv-badge-dot"></span>Créativité · Transformation</span><span class="cv-badge-pill" style="--c:#c94048"><span class="cv-badge-dot"></span>Esprit d’entreprise &amp; initiative · Transformation</span></div>',
+          edu: '<strong>DEC — Informatique : Intelligence Artificielle</strong> · Collège La Cité, Ottawa (Sept. 2025 – Prévu 2027)<br/><span style="color:#475569;">Structures de données, Systèmes d’exploitation, Architecture des ordinateurs, Cloud, ML &amp; DL appliqués, Analyse/conception de systèmes, SQL/NoSQL et QA.</span><div class="cv-badges"><span class="cv-badge-pill" style="--c:#2b6ea3"><span class="cv-badge-dot"></span>Capacité bilingue · Transformation</span><span class="cv-badge-pill" style="--c:#1f9d55"><span class="cv-badge-dot"></span>Créativité · Transformation</span><span class="cv-badge-pill" style="--c:#c94048"><span class="cv-badge-dot"></span>Esprit d’entreprise &amp; initiative · Transformation</span></div>',
           langTitle: 'Langues',
           langs: '<strong>Français :</strong> Langue maternelle<br/><strong>Anglais :</strong> Maîtrise professionnelle (Bilingue)'
         },
@@ -403,8 +417,8 @@
           pdfUrl: './assets/cv/Nadia_Rachelle_Gouroubera_Resume_EN.pdf',
           printBtn: 'Print',
           role: 'Junior AI Developer | Applied Machine Learning & Deep Learning | NLP & LLMs',
-          availability: 'Open to Work · Junior AI / ML, Data or Co-op Roles (Ottawa–Gatineau / Remote)',
-          locationLine: 'Ottawa / Gatineau, Canada · 819-319-1735',
+          availability: 'Open to Work · Junior AI / ML, Data or Co-op Roles (Ottawa, Ontario / Remote)',
+          locationLine: 'Ottawa, Ontario, Canada · 819-319-1735',
           summaryTitle: 'Professional Summary',
           summary:
             'Artificial Intelligence Developer trained at Collège La Cité with hands-on experience in Applied Machine Learning, Applied Deep Learning (PyTorch, TensorFlow/Keras), Computer Vision (YOLO, MediaPipe), NLP/LLM applications (LangChain, Groq, OpenAI) and Systems Analysis & Design. Experienced across data preprocessing, feature engineering, REST APIs (FastAPI/Flask) and web deployment. Bilingual in French and English.',
@@ -412,7 +426,7 @@
           skills: [
             '<strong>Programming:</strong> Python, JavaScript / Node.js, C#, Java, SQL, HTML5, CSS3',
             '<strong>Applied Machine Learning:</strong> Supervised learning, classification, regression, clustering, feature engineering, cross-validation, Random Forest, SVM, Logistic Regression',
-            '<strong>Applied Deep Learning &amp; Vision:</strong> PyTorch (Autoencoders, Denoising AE), TensorFlow, Keras, Ultralytics YOLO, MediaPipe, OpenCV, Three.js',
+            '<strong>Applied Deep Learning, GPU &amp; Vision:</strong> PyTorch (CUDA on NVIDIA GPUs — RTX PRO 6000, Google Colab, CoCalc), SGLang, FlashInfer, INT4/FP8, TensorFlow, Keras, Ultralytics YOLO, MediaPipe, OpenCV, Three.js / WebGL',
             '<strong>NLP, AI Agents &amp; LLMs:</strong> LangChain, Groq API (Llama 3.3), OpenAI API, prompt engineering, conversational memory, RAG &amp; embeddings fundamentals',
             '<strong>Systems &amp; Databases:</strong> Systems analysis &amp; design, SQL / NoSQL modeling (MongoDB Atlas/Compass), software testing &amp; QA',
             '<strong>APIs, BI &amp; Cloud:</strong> FastAPI, Flask, Streamlit, Pandas, NumPy, Power BI, Microsoft Azure fundamentals, Netlify, Git / GitHub'
@@ -447,10 +461,24 @@
           projTitle: 'Selected AI &amp; Software Projects',
           projects: [
             {
-              title: 'Autoencoder Fraud Detection &amp; Cyber Intrusion Detection (CICIDS2017)',
-              tech: 'PyTorch · FastAPI · Scikit-learn · Streamlit',
+              title: 'Generalist Gaming AI Agent — Kaggle Competition (GARC / Princeton)',
+              tech: 'Python · NVIDIA RTX PRO 6000 · SGLang · FlashInfer · unittest',
               bullets: [
-                'Unsupervised PyTorch Autoencoder / Denoising AE fraud detector with per-feature explainability, plus 78-feature CICIDS2017 FastAPI risk classifier.'
+                'Offline real-time AI agent (32 games, 20 FPS, 200 ms grid) on NVIDIA RTX PRO 6000 (96 GB Blackwell SM120, INT4/FP8); profiled inference bottlenecks, cut Coach latency 4× (35s → 6–10s) with 5 Hz Python controllers and automated tests.'
+              ]
+            },
+            {
+              title: 'GPU-Accelerated CNN Parking-Spot Classifier &amp; Benchmark',
+              tech: 'PyTorch (CUDA) · CNN · Data Augmentation · Transfer Learning',
+              bullets: [
+                'Reproducible GPU benchmark (1,165 images, 3 classes) comparing a from-scratch CNN, multi-strategy data augmentation, and transfer learning (feature extraction vs. fine-tuning) on accuracy, training time, and deployment speed/complexity trade-offs.'
+              ]
+            },
+            {
+              title: 'Autoencoder Fraud Detection &amp; Cyber Intrusion Detection (CICIDS2017)',
+              tech: 'PyTorch (CUDA) · FastAPI · Scikit-learn · Streamlit',
+              bullets: [
+                'Unsupervised PyTorch Autoencoder / Denoising AE fraud detector trained on NVIDIA GPUs (CoCalc / Google Colab) with per-feature explainability, plus 78-feature CICIDS2017 FastAPI risk classifier.'
               ]
             },
             {
@@ -476,7 +504,7 @@
             }
           ],
           eduTitle: 'Education &amp; Compétences Cité Badges',
-          edu: '<strong>DEC — Computer Science: Artificial Intelligence</strong> · Collège La Cité, Ottawa (Sept. 2025 – Present)<br/><span style="color:#475569;">Python, Applied ML &amp; DL, Systems Analysis &amp; Design, SQL/NoSQL, Power BI, Web Development &amp; QA.</span><div class="cv-badges"><span class="cv-badge-pill" style="--c:#2b6ea3"><span class="cv-badge-dot"></span>Bilingual Capacity · Transformation</span><span class="cv-badge-pill" style="--c:#1f9d55"><span class="cv-badge-dot"></span>Creativity · Transformation</span><span class="cv-badge-pill" style="--c:#c94048"><span class="cv-badge-dot"></span>Entrepreneurship &amp; Initiative · Transformation</span></div>',
+          edu: '<strong>College Diploma (DEC) in Computer Science — Artificial Intelligence</strong> · Collège La Cité, Ottawa (Sept. 2025 – Expected 2027)<br/><span style="color:#475569;">Data Structures, Operating Systems, Computer Architecture, Cloud Computing, Applied ML &amp; DL, Systems Analysis &amp; Design, SQL/NoSQL &amp; QA.</span><div class="cv-badges"><span class="cv-badge-pill" style="--c:#2b6ea3"><span class="cv-badge-dot"></span>Bilingual Capacity · Transformation</span><span class="cv-badge-pill" style="--c:#1f9d55"><span class="cv-badge-dot"></span>Creativity · Transformation</span><span class="cv-badge-pill" style="--c:#c94048"><span class="cv-badge-dot"></span>Entrepreneurship &amp; Initiative · Transformation</span></div>',
           langTitle: 'Languages',
           langs: '<strong>French:</strong> Native<br/><strong>English:</strong> Professional working proficiency (Bilingual)'
         }
