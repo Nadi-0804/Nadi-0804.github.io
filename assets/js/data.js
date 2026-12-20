@@ -52,13 +52,13 @@ export const I18N = {
       'Distinctions officielles décernées par les professeurs et l’administration du Collège La Cité (niveau supérieur).',
     projectsTitle: 'Mes projets',
     projectsSub: 'Cliquez sur une capture pour agrandir l’interface, ou ouvrez le dépôt GitHub.',
-    filterAll: 'Tous (7)',
+    filterAll: 'Tous (8)',
     filterVision: 'Vision & 3D',
     filterDl: 'ML, DL & Sécurité',
     filterWeb: 'Web',
     moreReposTitle: 'Autres projets IA, ML & logiciels sur GitHub',
     moreReposText:
-      'Agents conversationnels MultiAgent IA, compétition Kaggle (prédiction de matchs), Text-to-Speech, prédiction de délais de livraison, chatbot nutritionnel et applications Java/C#.',
+      'Agents conversationnels MultiAgent IA, compétition Kaggle (prédiction de matchs), Text-to-Speech, chatbot nutritionnel et applications Java/C#.',
     moreReposBtn: 'Voir tous les dépôts ↗',
     stackTitle: 'Compétences & outils',
     stackSub: 'Langages, frameworks IA, bases de données et plateformes de déploiement.',
@@ -128,13 +128,13 @@ export const I18N = {
       'Official top-tier distinctions awarded by Collège La Cité faculty and administration.',
     projectsTitle: 'Featured Projects',
     projectsSub: 'Click any interface preview to zoom in, or open the GitHub repository.',
-    filterAll: 'All (7)',
+    filterAll: 'All (8)',
     filterVision: 'Vision & 3D',
     filterDl: 'ML, DL & Security',
     filterWeb: 'Web',
     moreReposTitle: 'Additional AI, ML & software projects on GitHub',
     moreReposText:
-      'MultiAgent IA conversational agents, Kaggle match outcome prediction, Text-to-Speech deep learning, delivery delay prediction, nutritional chatbot, Java and C# coursework.',
+      'MultiAgent IA conversational agents, Kaggle match outcome prediction, Text-to-Speech deep learning, nutritional chatbot, Java and C# coursework.',
     moreReposBtn: 'View all repositories ↗',
     stackTitle: 'Technical Skills & Stack',
     stackSub: 'Languages, AI frameworks, databases and deployment tools.',
@@ -277,6 +277,23 @@ export const BADGES = [
 
 export const PROJECTS = [
   {
+    id: 'shopexpress-radar',
+    category: 'dl',
+    tag: { fr: 'MLOps · Déploiement IA (Équipe)', en: 'MLOps · AI Deployment (Team)' },
+    title: {
+      fr: 'ShopExpress Radar — Prédiction de retards',
+      en: 'ShopExpress Radar — Delivery Delay Predictor'
+    },
+    summary: {
+      fr: 'Projet collaboratif réalisé avec Sokhna Aminata Mbacké : prédiction des retards de livraison dès l’expédition (7 variables sans fuite, rappel 84,04 %, F1 72,45 %) déployée de bout en bout avec MLflow, FastAPI (12 tests), Docker et une plateforme web/mobile à 3 profils métiers (SHA-256) sur Netlify.',
+      en: 'Team project built with Sokhna Aminata Mbacké: shipment-time delivery delay prediction (7 leak-free features, 84.04% recall, 72.45% F1) deployed end-to-end with MLflow, FastAPI (12 tests), Docker and a 3-role web/mobile platform (SHA-256) on Netlify.'
+    },
+    tech: ['Scikit-learn', 'MLflow', 'FastAPI', 'Docker', 'SHAP', 'Netlify'],
+    image: './assets/img/projects/shopexpress-radar.png',
+    repoUrl: 'https://github.com/Nadi-0804/Delais_de_Livraison',
+    liveUrl: 'https://shopexpress-radar.netlify.app/'
+  },
+  {
     id: 'holo-keyboard',
     category: 'vision',
     tag: { fr: 'Vision & 3D', en: 'Vision & 3D' },
@@ -409,6 +426,8 @@ export const TECH_STACK = [
     items: [
       { fr: 'Analyse & conception', en: 'Systems Analysis & Design' },
       'FastAPI / Flask',
+      'MLflow & DagsHub',
+      'SHAP',
       'Streamlit',
       'SQL & MongoDB Atlas',
       'Power BI',
@@ -422,6 +441,7 @@ export const TECH_STACK = [
       'JavaScript / Node.js',
       'C# / Java',
       'HTML5 / CSS3',
+      'Docker',
       'Microsoft Azure',
       'Netlify / Git & GitHub'
     ]
