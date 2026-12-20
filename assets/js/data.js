@@ -51,11 +51,15 @@ export const I18N = {
     badgesSub:
       'Distinctions officielles décernées par les professeurs et l’administration du Collège La Cité (niveau supérieur).',
     projectsTitle: 'Mes projets',
-    projectsSub: 'Cliquez sur une capture pour agrandir l’interface, ou ouvrez le dépôt GitHub.',
-    filterAll: 'Tous (8)',
+    projectsSub: 'Projets personnels et réalisations en équipe — cliquez sur une capture pour agrandir l’interface.',
+    personalProjectsTitle: 'Projets personnels',
+    personalProjectsSub: 'Applications IA, vision par ordinateur, cybersécurité et web conçues de façon autonome.',
+    teamProjectsTitle: 'Projets en équipe',
+    teamProjectsSub: 'Projets collaboratifs réalisés en équipe : déploiement IA, analyse de systèmes et développement web.',
+    filterAll: 'Tous (9)',
     filterVision: 'Vision & 3D',
     filterDl: 'ML, DL & Sécurité',
-    filterWeb: 'Web',
+    filterWeb: 'Web & Systèmes',
     moreReposTitle: 'Autres projets IA, ML & logiciels sur GitHub',
     moreReposText:
       'Agents conversationnels MultiAgent IA, compétition Kaggle (prédiction de matchs), Text-to-Speech, chatbot nutritionnel et applications Java/C#.',
@@ -72,6 +76,7 @@ export const I18N = {
     cvPdfChip: 'CV PDF ↓',
     backToTop: 'Haut de page ↑',
     enlargeHint: 'Agrandir l’interface',
+    previewBtn: 'Voir l’aperçu ↗',
     codeBtn: 'Code GitHub ↗',
     siteBtn: 'Visiter le site ↗'
   },
@@ -127,11 +132,15 @@ export const I18N = {
     badgesSub:
       'Official top-tier distinctions awarded by Collège La Cité faculty and administration.',
     projectsTitle: 'Featured Projects',
-    projectsSub: 'Click any interface preview to zoom in, or open the GitHub repository.',
-    filterAll: 'All (8)',
+    projectsSub: 'Personal projects and collaborative team work—click any preview to zoom in.',
+    personalProjectsTitle: 'Personal Projects',
+    personalProjectsSub: 'AI, computer vision, cybersecurity and web applications built independently.',
+    teamProjectsTitle: 'Team Projects',
+    teamProjectsSub: 'Collaborative projects built in teams across AI deployment, systems analysis and web design.',
+    filterAll: 'All (9)',
     filterVision: 'Vision & 3D',
     filterDl: 'ML, DL & Security',
-    filterWeb: 'Web',
+    filterWeb: 'Web & Systems',
     moreReposTitle: 'Additional AI, ML & software projects on GitHub',
     moreReposText:
       'MultiAgent IA conversational agents, Kaggle match outcome prediction, Text-to-Speech deep learning, nutritional chatbot, Java and C# coursework.',
@@ -148,6 +157,7 @@ export const I18N = {
     cvPdfChip: 'Resume PDF ↓',
     backToTop: 'Back to top ↑',
     enlargeHint: 'Zoom interface',
+    previewBtn: 'View preview ↗',
     codeBtn: 'GitHub Code ↗',
     siteBtn: 'Visit live site ↗'
   }
@@ -272,29 +282,37 @@ export const BADGES = [
         'Proactive innovation focused on generating tangible new value.'
       ]
     }
+  },
+  {
+    id: 'engagement',
+    theme: 'amber',
+    color: '#d4962a',
+    title: {
+      fr: 'Engagement',
+      en: 'Engagement'
+    },
+    level: { fr: 'Niveau Transformation', en: 'Transformation Level' },
+    date: { fr: 'Obtenu le 12 déc. 2026', en: 'Awarded Dec. 12, 2026' },
+    issuer: 'Collège La Cité',
+    points: {
+      fr: [
+        'Implication active et mobilisation durable au sein de projets collectifs, académiques et communautaires.',
+        'Sens élevé des responsabilités, fiabilité et contribution constructive à l’atteinte des objectifs communs.',
+        'Capacité à fédérer son entourage et à générer un impact positif concret par son engagement.'
+      ],
+      en: [
+        'Active involvement and sustained mobilization across collaborative, academic and community initiatives.',
+        'High sense of accountability, reliability and constructive contribution toward shared team goals.',
+        'Ability to rally peers and generate tangible positive impact through committed action.'
+      ]
+    }
   }
 ]
 
 export const PROJECTS = [
   {
-    id: 'shopexpress-radar',
-    category: 'dl',
-    tag: { fr: 'MLOps · Déploiement IA (Équipe)', en: 'MLOps · AI Deployment (Team)' },
-    title: {
-      fr: 'ShopExpress Radar — Prédiction de retards',
-      en: 'ShopExpress Radar — Delivery Delay Predictor'
-    },
-    summary: {
-      fr: 'Projet collaboratif réalisé avec Sokhna Aminata Mbacké : prédiction des retards de livraison dès l’expédition (7 variables sans fuite, rappel 84,04 %, F1 72,45 %) déployée de bout en bout avec MLflow, FastAPI (12 tests), Docker et une plateforme web/mobile à 3 profils métiers (SHA-256) sur Netlify.',
-      en: 'Team project built with Sokhna Aminata Mbacké: shipment-time delivery delay prediction (7 leak-free features, 84.04% recall, 72.45% F1) deployed end-to-end with MLflow, FastAPI (12 tests), Docker and a 3-role web/mobile platform (SHA-256) on Netlify.'
-    },
-    tech: ['Scikit-learn', 'MLflow', 'FastAPI', 'Docker', 'SHAP', 'Netlify'],
-    image: './assets/img/projects/shopexpress-radar.png',
-    repoUrl: 'https://github.com/Nadi-0804/Delais_de_Livraison',
-    liveUrl: 'https://shopexpress-radar.netlify.app/'
-  },
-  {
     id: 'holo-keyboard',
+    scope: 'personal',
     category: 'vision',
     tag: { fr: 'Vision & 3D', en: 'Vision & 3D' },
     title: 'Holo Keyboard AI',
@@ -309,6 +327,7 @@ export const PROJECTS = [
   },
   {
     id: 'handverse-ai',
+    scope: 'personal',
     category: 'vision',
     tag: { fr: 'Vision & 3D', en: 'Vision & 3D' },
     title: 'Handverse AI',
@@ -323,6 +342,7 @@ export const PROJECTS = [
   },
   {
     id: 'autoencoder-fraud',
+    scope: 'personal',
     category: 'dl',
     tag: { fr: 'Deep Learning · PyTorch', en: 'Deep Learning · PyTorch' },
     title: 'Autoencoder Fraud Detection',
@@ -337,6 +357,7 @@ export const PROJECTS = [
   },
   {
     id: 'cyber-risk',
+    scope: 'personal',
     category: 'dl',
     tag: { fr: 'Machine Learning · Sécurité', en: 'Machine Learning · Security' },
     title: {
@@ -354,6 +375,7 @@ export const PROJECTS = [
   },
   {
     id: 'yolo-vision',
+    scope: 'personal',
     category: 'vision',
     tag: { fr: 'Vision & 3D', en: 'Vision & 3D' },
     title: 'YOLO Vision AI',
@@ -368,6 +390,7 @@ export const PROJECTS = [
   },
   {
     id: 'competence-coiffure',
+    scope: 'personal',
     category: 'web',
     tag: { fr: 'Site client en ligne', en: 'Live Client Site' },
     title: 'Compétence Coiffure — Gatineau',
@@ -381,18 +404,67 @@ export const PROJECTS = [
     liveUrl: 'https://competencecoiffure.com/'
   },
   {
-    id: 'beauty-love',
+    id: 'shopexpress-radar',
+    scope: 'team',
+    category: 'dl',
+    tag: { fr: 'MLOps · Déploiement IA', en: 'MLOps · AI Deployment' },
+    team: {
+      fr: 'En équipe avec Sokhna Aminata Mbacké',
+      en: 'Team project with Sokhna Aminata Mbacké'
+    },
+    title: {
+      fr: 'ShopExpress Radar — Prédiction de retards',
+      en: 'ShopExpress Radar — Delivery Delay Predictor'
+    },
+    summary: {
+      fr: 'Prédiction des retards de livraison dès l’expédition (7 variables sans fuite, rappel 84,04 %, F1 72,45 %) déployée de bout en bout avec MLflow, FastAPI (12 tests), Docker et une plateforme web/mobile à 3 profils métiers (SHA-256) sur Netlify.',
+      en: 'Shipment-time delivery delay prediction (7 leak-free features, 84.04% recall, 72.45% F1) deployed end-to-end with MLflow, FastAPI (12 tests), Docker and a 3-role web/mobile platform (SHA-256) on Netlify.'
+    },
+    tech: ['Scikit-learn', 'MLflow', 'FastAPI', 'Docker', 'SHAP', 'Netlify'],
+    image: './assets/img/projects/shopexpress-radar.png',
+    repoUrl: 'https://github.com/Nadi-0804/Delais_de_Livraison',
+    liveUrl: 'https://shopexpress-radar.netlify.app/'
+  },
+  {
+    id: 'aero-laurentia',
+    scope: 'team',
     category: 'web',
-    tag: { fr: 'Web Design', en: 'Web Design' },
+    tag: { fr: 'Analyse & Conception de Systèmes', en: 'Systems Analysis & Design' },
+    team: {
+      fr: 'En équipe avec Sokhna Aminata Mbacké, Jacob Beaudry & Alex Séguin',
+      en: 'Team project with Sokhna Aminata Mbacké, Jacob Beaudry & Alex Séguin'
+    },
+    title: {
+      fr: 'SkyRéserve — Aéro Laurentia',
+      en: 'SkyRéserve — Aéro Laurentia'
+    },
+    summary: {
+      fr: 'Analyse et conception complète du système de réservation en ligne pour la compagnie régionale Aéro Laurentia (14 villes) : cadrage Agile/Scrum, Product Backlog de 20 user stories (MoSCoW), tableau Kanban Trello, Sprint 1 (15 SP) et 5 maquettes interactives draw.io (Desktop & Mobile, parcours bilingue < 5 min).',
+      en: 'End-to-end systems analysis and design of an online booking platform for regional airline Aéro Laurentia (14 cities): Agile/Scrum framework, 20-story MoSCoW Product Backlog, Trello Kanban board, Sprint 1 (15 SP) and 5 responsive draw.io wireframes (Desktop & Mobile bilingual flow < 5 min).'
+    },
+    tech: ['Agile / Scrum', 'MoSCoW', 'Draw.io Wireframes', 'Kanban (Trello)', 'Analyse Systèmes'],
+    image: './assets/img/projects/aero-laurentia.png',
+    repoUrl: null,
+    liveUrl: null
+  },
+  {
+    id: 'beauty-love',
+    scope: 'team',
+    category: 'web',
+    tag: { fr: 'Web Design · GitHub Pages', en: 'Web Design · GitHub Pages' },
+    team: {
+      fr: 'En équipe avec Sokhna Aminata Mbacké',
+      en: 'Team project with Sokhna Aminata Mbacké'
+    },
     title: 'Beauty Love',
     summary: {
-      fr: 'Site web e-commerce multi-pages dédié à la beauté et aux soins esthétiques (Accueil, À propos, Services, Contact) adapté pour bureau, tablette et mobile.',
-      en: 'Responsive multi-page beauty e-commerce website (Home, About, Services, Contact) adapted cleanly across desktop, tablet and mobile viewports.'
+      fr: 'Site web e-commerce multi-pages dédié à la beauté et aux soins esthétiques (Accueil, À propos, Services, Contact), conçu en HTML5/CSS3 responsive pour bureau, tablette et mobile et hébergé en ligne sur GitHub Pages.',
+      en: 'Responsive multi-page beauty e-commerce website (Home, About, Services, Contact) built with HTML5/CSS3 across desktop, tablet and mobile viewports and hosted live on GitHub Pages.'
     },
-    tech: ['HTML5', 'CSS3', 'Responsive UI', 'Multi-pages'],
+    tech: ['HTML5', 'CSS3', 'Responsive UI', 'GitHub Pages'],
     image: './assets/img/projects/beauty-love.png',
     repoUrl: 'https://github.com/Nadi-0804/web_client',
-    liveUrl: null
+    liveUrl: 'https://nadi-0804.github.io/web_client/'
   }
 ]
 

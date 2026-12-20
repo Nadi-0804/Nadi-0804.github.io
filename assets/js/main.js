@@ -232,6 +232,13 @@ function badgeIconSvg(id) {
       </svg>
     `
   }
+  if (id === 'engagement') {
+    return `
+      <svg viewBox="0 0 40 40" width="28" height="28" fill="none" aria-hidden="true">
+        <path d="M14.5 21V11.2a1.7 1.7 0 0 1 3.4 0V18m0-8.6a1.7 1.7 0 0 1 3.4 0V18m0-7.2a1.7 1.7 0 0 1 3.4 0V19m0-5.4a1.7 1.7 0 0 1 3.4 0v9.1c0 5.3-3.6 9.3-8.8 9.3h-1.2c-3.7 0-6.8-2.3-8.1-5.8l-2-5.4a1.8 1.8 0 0 1 3.2-1.6l3.3 3.4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    `
+  }
   return `
     <svg viewBox="0 0 40 40" width="28" height="28" fill="none" aria-hidden="true">
       <circle cx="20" cy="11.5" r="3.4" stroke="currentColor" stroke-width="2.2"/>
@@ -266,49 +273,101 @@ function renderBadges(immediate = false) {
   observeReveals(badgesGrid, immediate)
 }
 
+function buildProjectCard(project, t) {
+  const card = document.createElement('article')
+  card.className = 'project-card reveal-item'
+  const title = tVal(project.title)
+
+  const links = []
+  if (project.repoUrl) {
+    links.push(
+      `<a href="${project.repoUrl}" target="_blank" rel="noopener" class="btn-secondary btn-sm">${t.codeBtn}</a>`
+    )
+  }
+  if (project.liveUrl) {
+    links.push(
+      `<a href="${project.liveUrl}" target="_blank" rel="noopener" class="btn-primary btn-sm">${t.siteBtn}</a>`
+    )
+  }
+  if (!project.repoUrl && !project.liveUrl) {
+    links.push(
+      `<button type="button" class="btn-secondary btn-sm project-open-preview">${t.previewBtn}</button>`
+    )
+  }
+
+  const teamBadgeHtml = project.team
+    ? `<p class="project-team-badge">👥 ${project.team[currentLang]}</p>`
+    : ''
+
+  card.innerHTML = `
+    <button type="button" class="project-preview" aria-label="${t.enlargeHint} — ${title}">
+      <img src="${project.image}" alt="${title}" loading="lazy" />
+      <span class="preview-hint">${t.enlargeHint}</span>
+    </button>
+    <div class="project-body">
+      <span class="project-tag">${project.tag[currentLang]}</span>
+      <h3>${title}</h3>
+      ${teamBadgeHtml}
+      <p class="project-summary">${project.summary[currentLang]}</p>
+      <div class="project-tech">
+        ${project.tech.map((tech) => `<span>${tech}</span>`).join('')}
+      </div>
+      <div class="project-links">
+        ${links.join('')}
+      </div>
+    </div>
+  `
+
+  card.querySelector('.project-preview').addEventListener('click', () => openLightbox(project))
+  const openBtn = card.querySelector('.project-open-preview')
+  if (openBtn) {
+    openBtn.addEventListener('click', () => openLightbox(project))
+  }
+  return card
+}
+
 function renderProjects(filter = currentFilter, immediate = false) {
   currentFilter = filter
   const t = I18N[currentLang]
   const list = filter === 'all' ? PROJECTS : PROJECTS.filter((p) => p.category === filter)
+  const personal = list.filter((p) => p.scope !== 'team')
+  const team = list.filter((p) => p.scope === 'team')
   projectsGrid.innerHTML = ''
 
-  list.forEach((project) => {
-    const card = document.createElement('article')
-    card.className = 'project-card reveal-item'
-    const title = tVal(project.title)
-
-    const links = []
-    if (project.repoUrl) {
-      links.push(
-        `<a href="${project.repoUrl}" target="_blank" rel="noopener" class="btn-secondary btn-sm">${t.codeBtn}</a>`
-      )
+  const groups = [
+    {
+      key: 'personal',
+      title: t.personalProjectsTitle,
+      subtitle: t.personalProjectsSub,
+      items: personal
+    },
+    {
+      key: 'team',
+      title: t.teamProjectsTitle,
+      subtitle: t.teamProjectsSub,
+      items: team
     }
-    if (project.liveUrl) {
-      links.push(
-        `<a href="${project.liveUrl}" target="_blank" rel="noopener" class="btn-primary btn-sm">${t.siteBtn}</a>`
-      )
-    }
+  ]
 
-    card.innerHTML = `
-      <button type="button" class="project-preview" aria-label="${t.enlargeHint} — ${title}">
-        <img src="${project.image}" alt="${title}" loading="lazy" />
-        <span class="preview-hint">${t.enlargeHint}</span>
-      </button>
-      <div class="project-body">
-        <span class="project-tag">${project.tag[currentLang]}</span>
-        <h3>${title}</h3>
-        <p class="project-summary">${project.summary[currentLang]}</p>
-        <div class="project-tech">
-          ${project.tech.map((tech) => `<span>${tech}</span>`).join('')}
+  groups.forEach((group) => {
+    if (!group.items.length) return
+    const wrapper = document.createElement('div')
+    wrapper.className = `projects-group projects-group-${group.key}`
+    wrapper.innerHTML = `
+      <div class="projects-group-head reveal-item">
+        <div class="projects-group-title-row">
+          <h3>${group.title}</h3>
+          <span class="projects-group-count">${group.items.length}</span>
         </div>
-        <div class="project-links">
-          ${links.join('')}
-        </div>
+        <p>${group.subtitle}</p>
       </div>
+      <div class="projects-grid"></div>
     `
-
-    card.querySelector('.project-preview').addEventListener('click', () => openLightbox(project))
-    projectsGrid.appendChild(card)
+    const gridEl = wrapper.querySelector('.projects-grid')
+    group.items.forEach((project) => {
+      gridEl.appendChild(buildProjectCard(project, t))
+    })
+    projectsGrid.appendChild(wrapper)
   })
 
   observeReveals(projectsGrid, immediate)

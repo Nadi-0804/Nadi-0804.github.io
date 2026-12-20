@@ -234,8 +234,8 @@
         body {
           background: #ffffff;
           padding: 0;
-          font-size: 8.9pt;
-          line-height: 1.32;
+          font-size: 8.25pt;
+          line-height: 1.26;
         }
         .toolbar {
           display: none;
@@ -243,31 +243,70 @@
         .sheet {
           box-shadow: none;
           border-radius: 0;
-          padding: 8mm 11.5mm;
+          padding: 6.5mm 10.5mm;
           max-width: 100%;
         }
         .cv-header {
-          padding-bottom: 9px;
-          margin-bottom: 10px;
+          padding-bottom: 6px;
+          margin-bottom: 7px;
         }
-        .cv-section {
-          margin-bottom: 8.5px;
+        .cv-header h1 {
+          font-size: 16.5pt;
+          margin-bottom: 2px;
         }
-        .cv-section h2 {
-          margin-bottom: 5px;
-        }
-        .skills-grid {
-          gap: 4px 16px;
-          font-size: 8.8pt;
-        }
-        .summary {
+        .cv-role {
           font-size: 8.9pt;
         }
+        .cv-availability {
+          font-size: 8pt;
+          margin-top: 2px;
+        }
+        .cv-contact {
+          font-size: 8.1pt;
+          line-height: 1.35;
+        }
+        .cv-section {
+          margin-bottom: 6.5px;
+        }
+        .cv-section h2 {
+          font-size: 9.4pt;
+          padding-bottom: 2px;
+          margin-bottom: 4px;
+        }
+        .skills-grid {
+          gap: 3px 14px;
+          font-size: 8.05pt;
+        }
+        .summary {
+          font-size: 8.2pt;
+        }
         .entry {
-          margin-bottom: 5px;
+          margin-bottom: 4px;
+        }
+        .entry-head strong {
+          font-size: 8.65pt;
+        }
+        .entry-head span {
+          font-size: 7.9pt;
         }
         .entry ul {
-          font-size: 8.75pt;
+          font-size: 8.05pt;
+          margin-top: 1px;
+        }
+        .two-col {
+          grid-template-columns: 1.38fr 0.62fr;
+          gap: 14px;
+        }
+        .two-col p {
+          font-size: 8.1pt !important;
+        }
+        .cv-badges {
+          gap: 4px;
+          margin-top: 4px;
+        }
+        .cv-badge-pill {
+          font-size: 7.45pt;
+          padding: 1.5px 7px;
         }
       }
 
@@ -329,8 +368,8 @@
             '<strong>Machine Learning appliqué :</strong> Apprentissage supervisé, classification, régression, clustering, feature engineering, validation croisée, Random Forest, SVM, Régression Logistique',
             '<strong>Deep Learning, GPU &amp; Vision :</strong> PyTorch (CUDA sur GPU NVIDIA — RTX PRO 6000, Google Colab, CoCalc), SGLang, FlashInfer, INT4/FP8, TensorFlow, Keras, Ultralytics YOLO, MediaPipe, OpenCV, Three.js / WebGL',
             '<strong>NLP, Agents &amp; LLMs :</strong> LangChain, Groq API (Llama 3.3), OpenAI API, Prompt Engineering, mémoire conversationnelle, bases RAG &amp; embeddings',
-            '<strong>Analyse &amp; Conception :</strong> Analyse et conception de systèmes, modélisation SQL / NoSQL (MongoDB Atlas/Compass), assurance qualité et tests logiciels',
-            '<strong>APIs, Data &amp; Cloud :</strong> FastAPI, Flask, Streamlit, Pandas, NumPy, Power BI, Microsoft Azure (bases), Netlify, Git / GitHub'
+            '<strong>Analyse &amp; Conception :</strong> Analyse et conception de systèmes (Agile/Scrum, UML, MoSCoW, Kanban), modélisation SQL / NoSQL (MongoDB Atlas), tests logiciels &amp; QA',
+            '<strong>APIs, MLOps &amp; Cloud :</strong> FastAPI, Flask, MLflow, Docker, SHAP, Streamlit, Pandas, NumPy, Power BI, Microsoft Azure (bases), Netlify, Git / GitHub'
           ],
           expTitle: 'Expériences techniques',
           experiences: [
@@ -390,22 +429,22 @@
               ]
             },
             {
-              title: 'Kaggle Football Prediction · Text-to-Speech · Délais de Livraison · Chatbot Nutritionnel',
-              tech: 'SVM · Random Forest · Deep Learning · NLP',
+              title: 'ShopExpress Radar (Déploiement IA, Équipe) · SkyRéserve — Aéro Laurentia (Systèmes)',
+              tech: 'MLflow · FastAPI · Docker · SHAP · Agile/Scrum · Draw.io',
               bullets: [
-                'Modélisation prédictive et validation croisée sur données historiques, conversion texte-audio et agents conversationnels structurés.'
+                'Prédiction de retards de livraison (rappel 84,04 %, API FastAPI/Docker, portail web Netlify) et analyse/conception Agile/Scrum pour Aéro Laurentia (backlog 20 stories, Kanban, 5 wireframes).'
               ]
             },
             {
-              title: 'Compétence Coiffure (en production) · Beauty Love · Power BI &amp; MongoDB',
-              tech: 'HTML/CSS · Netlify · Power BI · MongoDB Atlas',
+              title: 'Compétence Coiffure (en ligne) · Beauty Love (GitHub Pages) · Power BI &amp; MongoDB',
+              tech: 'HTML/CSS · Netlify · GitHub Pages · Power BI · MongoDB',
               bullets: [
-                'Sites web responsives livrés (competencecoiffure.com), tableaux de bord Power BI et bases documentaires MongoDB.'
+                'Sites web responsives livrés (competencecoiffure.com, Beauty Love en équipe), tableaux de bord Power BI et bases documentaires MongoDB.'
               ]
             }
           ],
           eduTitle: 'Formation &amp; Écussons Compétences Cité',
-          edu: '<strong>DEC — Informatique : Intelligence Artificielle</strong> · Collège La Cité, Ottawa (Sept. 2025 – Prévu 2027)<br/><span style="color:#475569;">Structures de données, Systèmes d’exploitation, Architecture des ordinateurs, Cloud, ML &amp; DL appliqués, Analyse/conception de systèmes, SQL/NoSQL et QA.</span><div class="cv-badges"><span class="cv-badge-pill" style="--c:#2b6ea3"><span class="cv-badge-dot"></span>Capacité bilingue · Transformation</span><span class="cv-badge-pill" style="--c:#1f9d55"><span class="cv-badge-dot"></span>Créativité · Transformation</span><span class="cv-badge-pill" style="--c:#c94048"><span class="cv-badge-dot"></span>Esprit d’entreprise &amp; initiative · Transformation</span></div>',
+          edu: '<strong>DEC — Informatique : Intelligence Artificielle</strong> · Collège La Cité, Ottawa (Sept. 2025 – Prévu 2027)<br/><span style="color:#475569;">Structures de données, Systèmes d’exploitation, Architecture des ordinateurs, Cloud, ML &amp; DL appliqués, Analyse/conception de systèmes, SQL/NoSQL et QA.</span><div class="cv-badges"><span class="cv-badge-pill" style="--c:#2b6ea3"><span class="cv-badge-dot"></span>Capacité bilingue · Transformation</span><span class="cv-badge-pill" style="--c:#1f9d55"><span class="cv-badge-dot"></span>Créativité · Transformation</span><span class="cv-badge-pill" style="--c:#c94048"><span class="cv-badge-dot"></span>Esprit d’entreprise &amp; initiative · Transformation</span><span class="cv-badge-pill" style="--c:#d4962a"><span class="cv-badge-dot"></span>Engagement · Transformation</span></div>',
           langTitle: 'Langues',
           langs: '<strong>Français :</strong> Langue maternelle<br/><strong>Anglais :</strong> Maîtrise professionnelle (Bilingue)'
         },
@@ -428,8 +467,8 @@
             '<strong>Applied Machine Learning:</strong> Supervised learning, classification, regression, clustering, feature engineering, cross-validation, Random Forest, SVM, Logistic Regression',
             '<strong>Applied Deep Learning, GPU &amp; Vision:</strong> PyTorch (CUDA on NVIDIA GPUs — RTX PRO 6000, Google Colab, CoCalc), SGLang, FlashInfer, INT4/FP8, TensorFlow, Keras, Ultralytics YOLO, MediaPipe, OpenCV, Three.js / WebGL',
             '<strong>NLP, AI Agents &amp; LLMs:</strong> LangChain, Groq API (Llama 3.3), OpenAI API, prompt engineering, conversational memory, RAG &amp; embeddings fundamentals',
-            '<strong>Systems &amp; Databases:</strong> Systems analysis &amp; design, SQL / NoSQL modeling (MongoDB Atlas/Compass), software testing &amp; QA',
-            '<strong>APIs, BI &amp; Cloud:</strong> FastAPI, Flask, Streamlit, Pandas, NumPy, Power BI, Microsoft Azure fundamentals, Netlify, Git / GitHub'
+            '<strong>Systems &amp; Databases:</strong> Systems analysis &amp; design (Agile/Scrum, UML, MoSCoW, Kanban), SQL / NoSQL modeling (MongoDB Atlas), software testing &amp; QA',
+            '<strong>APIs, MLOps &amp; Cloud:</strong> FastAPI, Flask, MLflow, Docker, SHAP, Streamlit, Pandas, NumPy, Power BI, Microsoft Azure fundamentals, Netlify, Git / GitHub'
           ],
           expTitle: 'Technical Experience',
           experiences: [
@@ -489,22 +528,22 @@
               ]
             },
             {
-              title: 'Kaggle Football Prediction · Text-to-Speech · Delivery Delay · Nutritional Chatbot',
-              tech: 'SVM · Random Forest · Deep Learning · NLP',
+              title: 'ShopExpress Radar (AI Deployment, Team) · SkyRéserve — Aéro Laurentia (Systems)',
+              tech: 'MLflow · FastAPI · Docker · SHAP · Agile/Scrum · Draw.io',
               bullets: [
-                'Cross-validated classification models, deep-learning audio synthesis exploration and structured conversational workflows.'
+                'End-to-end delivery delay predictor (84.04% recall, FastAPI/Docker, Netlify portal) and Agile/Scrum systems design for Aéro Laurentia (20-story backlog, Kanban, 5 wireframes).'
               ]
             },
             {
-              title: 'Compétence Coiffure (Live) · Beauty Love · Power BI &amp; MongoDB',
-              tech: 'HTML/CSS · Netlify · Power BI · MongoDB Atlas',
+              title: 'Compétence Coiffure (Live) · Beauty Love (GitHub Pages) · Power BI &amp; MongoDB',
+              tech: 'HTML/CSS · Netlify · GitHub Pages · Power BI · MongoDB',
               bullets: [
-                'Responsive production websites (competencecoiffure.com), Power BI data visualizations and MongoDB collections.'
+                'Responsive live websites (competencecoiffure.com, Beauty Love team site), Power BI dashboards and MongoDB collections.'
               ]
             }
           ],
           eduTitle: 'Education &amp; Compétences Cité Badges',
-          edu: '<strong>College Diploma (DEC) in Computer Science — Artificial Intelligence</strong> · Collège La Cité, Ottawa (Sept. 2025 – Expected 2027)<br/><span style="color:#475569;">Data Structures, Operating Systems, Computer Architecture, Cloud Computing, Applied ML &amp; DL, Systems Analysis &amp; Design, SQL/NoSQL &amp; QA.</span><div class="cv-badges"><span class="cv-badge-pill" style="--c:#2b6ea3"><span class="cv-badge-dot"></span>Bilingual Capacity · Transformation</span><span class="cv-badge-pill" style="--c:#1f9d55"><span class="cv-badge-dot"></span>Creativity · Transformation</span><span class="cv-badge-pill" style="--c:#c94048"><span class="cv-badge-dot"></span>Entrepreneurship &amp; Initiative · Transformation</span></div>',
+          edu: '<strong>College Diploma (DEC) in Computer Science — Artificial Intelligence</strong> · Collège La Cité, Ottawa (Sept. 2025 – Expected 2027)<br/><span style="color:#475569;">Data Structures, Operating Systems, Computer Architecture, Cloud Computing, Applied ML &amp; DL, Systems Analysis &amp; Design, SQL/NoSQL &amp; QA.</span><div class="cv-badges"><span class="cv-badge-pill" style="--c:#2b6ea3"><span class="cv-badge-dot"></span>Bilingual Capacity · Transformation</span><span class="cv-badge-pill" style="--c:#1f9d55"><span class="cv-badge-dot"></span>Creativity · Transformation</span><span class="cv-badge-pill" style="--c:#c94048"><span class="cv-badge-dot"></span>Entrepreneurship &amp; Initiative · Transformation</span><span class="cv-badge-pill" style="--c:#d4962a"><span class="cv-badge-dot"></span>Engagement · Transformation</span></div>',
           langTitle: 'Languages',
           langs: '<strong>French:</strong> Native<br/><strong>English:</strong> Professional working proficiency (Bilingual)'
         }
