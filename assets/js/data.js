@@ -56,7 +56,7 @@ export const I18N = {
     personalProjectsSub: 'Applications IA, vision par ordinateur, cybersécurité et web conçues de façon autonome.',
     teamProjectsTitle: 'Projets en équipe',
     teamProjectsSub: 'Projets collaboratifs réalisés en équipe : déploiement IA, analyse de systèmes et développement web.',
-    filterAll: 'Tous (11)',
+    filterAll: 'Tous (12)',
     filterVision: 'Vision & 3D',
     filterDl: 'ML, DL & Sécurité',
     filterWeb: 'Web & Systèmes',
@@ -137,7 +137,7 @@ export const I18N = {
     personalProjectsSub: 'AI, computer vision, cybersecurity and web applications built independently.',
     teamProjectsTitle: 'Team Projects',
     teamProjectsSub: 'Collaborative projects built in teams across AI deployment, systems analysis and web design.',
-    filterAll: 'All (11)',
+    filterAll: 'All (12)',
     filterVision: 'Vision & 3D',
     filterDl: 'ML, DL & Security',
     filterWeb: 'Web & Systems',
@@ -310,6 +310,21 @@ export const BADGES = [
 ]
 
 export const PROJECTS = [
+  {
+    id: 'localpulse-recsys',
+    scope: 'personal',
+    category: 'dl',
+    tag: { fr: 'RecSys · Géo & NLP', en: 'RecSys · Geo & NLP' },
+    title: 'LocalPulse-RecSys',
+    summary: {
+      fr: 'Système de recommandation hybride de contenus locaux (proximité géospatiale Haversine + NLP TF-IDF FR/EN + filtrage collaboratif sur SQLite) avec modération/anonymisation temps réel (<1 ms) et évaluation offline HitRate@5 & NDCG@5.',
+      en: 'Hybrid local-content recommendation engine (Haversine geospatial proximity + bilingual TF-IDF NLP + collaborative filtering on SQLite) with sub-millisecond anonymous story privacy moderation and offline HitRate@5 & NDCG@5 benchmarking.'
+    },
+    tech: ['Python', 'SQL / SQLite', 'Hybrid RecSys', 'NLP', 'FastAPI', 'Streamlit'],
+    image: './assets/img/projects/localpulse-recsys.png',
+    repoUrl: 'https://github.com/Nadi-0804/LocalPulse-RecSys',
+    liveUrl: null
+  },
   {
     id: 'fairmatch-nlp',
     scope: 'personal',
