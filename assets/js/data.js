@@ -326,18 +326,18 @@ export const PROJECTS = [
     liveUrl: null
   },
   {
-    id: 'handverse-ai',
+    id: 'manual-holo',
     scope: 'personal',
     category: 'vision',
     tag: { fr: 'Vision & 3D', en: 'Vision & 3D' },
-    title: 'Handverse AI',
+    title: 'manual-holo',
     summary: {
       fr: 'Contrôle d’objets 3D en temps réel devant la webcam : pointer pour sélectionner, pincer pour déplacer, pivoter à main ouverte et redimensionner à deux mains (avec mode souris intégré).',
       en: 'Real-time 3D object manipulation via webcam hand gestures: point to select, pinch to drag, open hand to rotate and two-hand pinch to scale, with mouse fallback.'
     },
     tech: ['Three.js', 'MediaPipe', 'WebGL', 'JavaScript'],
     image: './assets/img/projects/handverse.png',
-    repoUrl: 'https://github.com/Nadi-0804/HANDVERSE_AI',
+    repoUrl: 'https://github.com/Nadi-0804/manual-holo',
     liveUrl: null
   },
   {
