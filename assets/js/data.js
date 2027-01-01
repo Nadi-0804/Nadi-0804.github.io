@@ -56,7 +56,7 @@ export const I18N = {
     personalProjectsSub: 'Applications IA, vision par ordinateur, cybersécurité et web conçues de façon autonome.',
     teamProjectsTitle: 'Projets en équipe',
     teamProjectsSub: 'Projets collaboratifs réalisés en équipe : déploiement IA, analyse de systèmes et développement web.',
-    filterAll: 'Tous (10)',
+    filterAll: 'Tous (11)',
     filterVision: 'Vision & 3D',
     filterDl: 'ML, DL & Sécurité',
     filterWeb: 'Web & Systèmes',
@@ -137,7 +137,7 @@ export const I18N = {
     personalProjectsSub: 'AI, computer vision, cybersecurity and web applications built independently.',
     teamProjectsTitle: 'Team Projects',
     teamProjectsSub: 'Collaborative projects built in teams across AI deployment, systems analysis and web design.',
-    filterAll: 'All (10)',
+    filterAll: 'All (11)',
     filterVision: 'Vision & 3D',
     filterDl: 'ML, DL & Security',
     filterWeb: 'Web & Systems',
@@ -310,6 +310,21 @@ export const BADGES = [
 ]
 
 export const PROJECTS = [
+  {
+    id: 'fairmatch-nlp',
+    scope: 'personal',
+    category: 'dl',
+    tag: { fr: 'NLP · Fairness & Audit IA', en: 'NLP · Fairness & AI Audit' },
+    title: 'FairMatch-NLP',
+    summary: {
+      fr: 'Moteur NLP explicable de matching CV ↔ offre avec anonymisation PII/attributs sensibles, génération de messages personnalisés et audit d’équité algorithmique avant/après (règle des 80 %, parité démographique, égalité des chances).',
+      en: 'Explainable NLP resume–job matching engine with blind PII/demographic redaction, personalized recruiter outreach, and before-vs-after algorithmic fairness auditing (80% Disparate Impact rule, Demographic Parity, Equal Opportunity).'
+    },
+    tech: ['Python', 'NLP / TF-IDF', 'Fairness Audit', 'FastAPI', 'Streamlit'],
+    image: './assets/img/projects/fairmatch-nlp.png',
+    repoUrl: 'https://github.com/Nadi-0804/FairMatch-NLP',
+    liveUrl: null
+  },
   {
     id: 'blueprintquote-ai',
     scope: 'personal',
