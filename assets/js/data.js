@@ -28,21 +28,21 @@ export const I18N = {
     factLangLabel: 'Langues',
     factLangVal: 'Bilingue · Français & Anglais',
     factGitLabel: 'GitHub',
-    factGitVal: 'Nadi-0804 · 10+ dépôts ↗',
+    factGitVal: 'Nadi-0804 · 20+ dépôts ↗',
     aboutTitle: 'Domaines d’expertise',
     aboutSub: 'Ce que je maîtrise en IA appliquée, ingénierie logicielle et données.',
     aboutCards: [
       {
-        title: 'Machine Learning & Deep Learning appliqué',
-        text: 'Prétraitement de données, feature engineering, validation croisée (Random Forest, SVM, Régression Logistique) et réseaux profonds sous PyTorch, TensorFlow et Keras — incluant la vision par ordinateur (YOLO, MediaPipe) et la détection d’anomalies par Autoencodeurs.'
+        title: 'Machine Learning, RecSys & Fairness IA',
+        text: 'Modèles supervisés, systèmes de recommandation hybrides (géospatial + NLP + collaboratif), audit de biais algorithmiques (règle des 80 %, SHAP), détection d’anomalies (PyTorch Autoencoders) et vision par ordinateur (YOLO, MediaPipe, segmentation de plans).'
       },
       {
-        title: 'NLP, Agents IA & Applications LLM',
-        text: 'Conception de chatbots et d’agents intelligents avec LangChain, Groq (Llama 3.3) et OpenAI API, intégrant mémoire conversationnelle, prompt engineering, recherche web et notions de RAG / embeddings.'
+        title: 'NLP, Agents IA & Workflows LLM',
+        text: 'Conception de workflows LLM structurés (Claude, OpenAI, Groq Llama 3.3, LangChain) : parsing CV/offres, anonymisation PII, modération temps réel, extraction documentaire vers Excel (.xlsx), mémoire conversationnelle et bases RAG.'
       },
       {
-        title: 'Analyse, conception de systèmes & Web',
-        text: 'Analyse et conception de systèmes, modélisation SQL et NoSQL (MongoDB Atlas/Compass), APIs REST (FastAPI, Flask), tableaux de bord Power BI & Streamlit, tests logiciels et déploiement (Netlify, Azure).'
+        title: 'Full-Stack Web, APIs & Systèmes',
+        text: 'Développement client/serveur (FastAPI, Flask, Node.js, HTML5/CSS3/JS/TS, authentification par rôles SHA-256), modélisation SQL/SQLite & MongoDB, tableaux de bord Streamlit & Power BI, tests automatisés, Docker et déploiement (Netlify, Azure, GitHub Pages).'
       }
     ],
     expTitle: 'Parcours & expériences',
@@ -109,21 +109,21 @@ export const I18N = {
     factLangLabel: 'Languages',
     factLangVal: 'Bilingual · French & English',
     factGitLabel: 'GitHub',
-    factGitVal: 'Nadi-0804 · 10+ repos ↗',
+    factGitVal: 'Nadi-0804 · 20+ repos ↗',
     aboutTitle: 'Core Expertise',
     aboutSub: 'Applied AI, systems engineering and full-stack data delivery.',
     aboutCards: [
       {
-        title: 'Applied Machine Learning & Deep Learning',
-        text: 'Data preprocessing, feature engineering, cross-validation (Random Forest, SVM, Logistic Regression) and neural networks with PyTorch, TensorFlow and Keras—including real-time computer vision (YOLO, MediaPipe) and Autoencoder anomaly detection.'
+        title: 'Applied ML, RecSys & Algorithmic Fairness',
+        text: 'Supervised modeling, hybrid recommender systems (geospatial + NLP + collaborative), fairness & bias auditing (80% Disparate Impact rule, SHAP), PyTorch anomaly detection (Autoencoders) and computer vision (YOLO, MediaPipe, floorplan segmentation).'
       },
       {
-        title: 'NLP, AI Agents & LLM Applications',
-        text: 'Building conversational AI agents and chatbots using LangChain, Groq (Llama 3.3) and OpenAI API with conversational memory, prompt engineering, web-search integration and RAG / embeddings fundamentals.'
+        title: 'NLP, AI Agents & LLM Workflows',
+        text: 'Building structured LLM workflows (Claude, OpenAI, Groq Llama 3.3, LangChain): resume/job parsing, blind PII redaction, real-time moderation, document-to-Excel (.xlsx) automation, conversational memory and RAG fundamentals.'
       },
       {
-        title: 'Systems Analysis, Design & Web',
-        text: 'Systems analysis and software design, SQL & NoSQL modeling (MongoDB Atlas/Compass), REST APIs (FastAPI, Flask), Power BI & Streamlit dashboards, QA testing and cloud deployment (Netlify, Azure).'
+        title: 'Full-Stack Web, APIs & Data Systems',
+        text: 'Client/server web engineering (FastAPI, Flask, Node.js, HTML5/CSS3/JS/TS, SHA-256 role-based authentication), SQL/SQLite & MongoDB modeling, Streamlit & Power BI dashboards, automated QA testing, Docker and cloud deployment (Netlify, Azure, GitHub Pages).'
       }
     ],
     expTitle: 'Experience & Education',
@@ -515,47 +515,49 @@ export const PROJECTS = [
 
 export const TECH_STACK = [
   {
-    category: { fr: 'Machine Learning & Deep Learning', en: 'Machine Learning & Deep Learning' },
+    category: { fr: 'ML, RecSys, Fairness & Vision', en: 'ML, RecSys, Fairness & Vision' },
     items: [
       'PyTorch',
       'TensorFlow / Keras',
       'Scikit-learn',
-      'Random Forest / SVM',
+      'Hybrid RecSys (Geo + CF)',
+      'SHAP & Fairness Auditing',
       'Autoencoders / DAE',
       'Ultralytics YOLO',
-      'MediaPipe',
-      'OpenCV'
+      'MediaPipe & OpenCV'
     ]
   },
   {
     category: { fr: 'NLP, Agents IA & LLMs', en: 'NLP, AI Agents & LLMs' },
     items: [
-      'LangChain',
+      'Anthropic Claude / OpenAI',
       'Groq API (Llama 3.3)',
-      'OpenAI API',
-      'Prompt Engineering',
-      'Conversational Memory',
+      'LangChain',
+      'TF-IDF & NLP Parsing',
+      'Structured JSON Prompts',
+      'PII Redaction & Moderation',
       'RAG & Embeddings'
     ]
   },
   {
-    category: { fr: 'Systèmes, APIs & Données', en: 'Systems, APIs & Data' },
+    category: { fr: 'Full-Stack Web, APIs & Données', en: 'Full-Stack Web, APIs & Data' },
     items: [
-      { fr: 'Analyse & conception', en: 'Systems Analysis & Design' },
       'FastAPI / Flask',
-      'MLflow & DagsHub',
-      'SHAP',
-      'Streamlit',
-      'SQL & MongoDB Atlas',
-      'Power BI',
+      'Role-Based Auth (SHA-256)',
+      'SQL / SQLite & MongoDB',
+      'MLflow & Automated QA Tests',
+      'Streamlit & Power BI',
+      'Excel (.xlsx) Automation',
+      { fr: 'Analyse & conception (UML / Scrum)', en: 'Systems Analysis (UML / Scrum)' },
       'Pandas / NumPy'
     ]
   },
   {
-    category: { fr: 'Langages, Cloud & Outils', en: 'Languages, Cloud & Tools' },
+    category: { fr: 'Langages, Cloud & Déploiement', en: 'Languages, Cloud & Deployment' },
     items: [
       'Python',
-      'JavaScript / Node.js',
+      'JavaScript / TypeScript',
+      'Node.js',
       'C# / Java',
       'HTML5 / CSS3',
       'Docker',

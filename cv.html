@@ -356,20 +356,20 @@
           downloadBtn: 'Télécharger PDF ↓',
           pdfUrl: './assets/cv/Nadia_Rachelle_Gouroubera_CV_FR.pdf',
           printBtn: 'Imprimer',
-          role: 'Développeuse IA Junior | Machine Learning & Deep Learning | NLP & LLM',
+          role: 'Développeuse IA Junior | ML, NLP, RecSys, Fairness & Full-Stack Web/APIs',
           availability: 'Disponible · Poste IA / ML Junior, Data ou Stage (Ottawa, Ontario / Télétravail)',
           locationLine: 'Ottawa, Ontario, Canada · 819-319-1735',
           summaryTitle: 'Profil professionnel',
           summary:
-            "Développeuse en Intelligence Artificielle formée au Collège La Cité avec une expérience pratique en Machine Learning appliqué, Deep Learning (PyTorch, TensorFlow/Keras), Vision par ordinateur (YOLO, MediaPipe), chatbots NLP/LLM (LangChain, Groq, OpenAI) ainsi qu'en analyse et conception de systèmes. Expérience complète de la préparation des données et du feature engineering jusqu'au déploiement d'APIs REST (FastAPI/Flask) et d'applications web. Bilingue français et anglais.",
+            "Développeuse en Intelligence Artificielle formée au Collège La Cité avec une expérience pratique en Machine Learning appliqué, systèmes de recommandation hybrides, audit d'équité/biais algorithmiques (SHAP, règle des 80 %), Deep Learning & Vision (PyTorch, YOLO, MediaPipe), workflows LLM (Claude, OpenAI, Groq, LangChain) ainsi qu'en développement web client/serveur (FastAPI, Flask, authentification par rôles SHA-256, SQL/SQLite, MongoDB, Docker). Bilingue français et anglais.",
           skillsTitle: 'Compétences techniques',
           skills: [
-            '<strong>Programmation :</strong> Python, JavaScript / Node.js, C#, Java, SQL, HTML5, CSS3',
-            '<strong>Machine Learning appliqué :</strong> Apprentissage supervisé, classification, régression, clustering, feature engineering, validation croisée, Random Forest, SVM, Régression Logistique',
-            '<strong>Deep Learning, GPU &amp; Vision :</strong> PyTorch (CUDA sur GPU NVIDIA — RTX PRO 6000, Google Colab, CoCalc), SGLang, FlashInfer, INT4/FP8, TensorFlow, Keras, Ultralytics YOLO, MediaPipe, OpenCV, Three.js / WebGL',
-            '<strong>NLP, Agents &amp; LLMs :</strong> LangChain, Groq API (Llama 3.3), OpenAI API, Prompt Engineering, mémoire conversationnelle, bases RAG &amp; embeddings',
-            '<strong>Analyse &amp; Conception :</strong> Analyse et conception de systèmes (Agile/Scrum, UML, MoSCoW, Kanban), modélisation SQL / NoSQL (MongoDB Atlas), tests logiciels &amp; QA',
-            '<strong>APIs, MLOps &amp; Cloud :</strong> FastAPI, Flask, MLflow, Docker, SHAP, Streamlit, Pandas, NumPy, Power BI, Microsoft Azure (bases), Netlify, Git / GitHub'
+            '<strong>Programmation :</strong> Python, JavaScript / TypeScript / Node.js, C#, Java, SQL (SQLite), HTML5, CSS3',
+            '<strong>ML, RecSys &amp; Fairness IA :</strong> Classification, recommandation hybride (géo + NLP + collaboratif), audit de biais (règle des 80 %, SHAP), validation croisée, Random Forest, SVM, Autoencodeurs',
+            '<strong>Deep Learning, GPU &amp; Vision :</strong> PyTorch (CUDA — RTX PRO 6000, Colab, CoCalc), SGLang, FlashInfer, INT4/FP8, TensorFlow/Keras, segmentation de plans, YOLO, MediaPipe, OpenCV, Three.js',
+            '<strong>NLP, Agents &amp; LLMs :</strong> Anthropic Claude, OpenAI API, Groq (Llama 3.3), LangChain, prompts JSON structurés, parsing CV/offres, anonymisation PII &amp; modération, RAG &amp; embeddings',
+            '<strong>Web Full-Stack, Serveur &amp; Auth :</strong> FastAPI, Flask, APIs REST, interfaces responsives, authentification par rôles (SHA-256), SQL / SQLite &amp; MongoDB Atlas, analyse UML / Agile Scrum',
+            '<strong>MLOps, Données &amp; Cloud :</strong> MLflow, Docker, tests automatisés (unittest / QA), automatisation Excel (.xlsx), Streamlit, Pandas, NumPy, Power BI, Microsoft Azure (bases), Netlify, Git / GitHub'
           ],
           expTitle: 'Expériences techniques',
           experiences: [
@@ -398,48 +398,48 @@
               ]
             }
           ],
-          projTitle: 'Projets sélectionnés en IA &amp; Systèmes',
+          projTitle: 'Projets sélectionnés en IA, Données &amp; Full-Stack',
           projects: [
             {
-              title: 'Generalist Gaming AI Agent — Compétition Kaggle (GARC / Princeton)',
-              tech: 'Python · NVIDIA RTX PRO 6000 · SGLang · FlashInfer · unittest',
+              title: 'LocalPulse-RecSys — Recommandation Hybride Géolocalisée &amp; Modération',
+              tech: 'Python · SQLite · NLP · FastAPI · Streamlit',
               bullets: [
-                'Agent IA temps réel offline (32 jeux 20 FPS, grille 200 ms) sur GPU NVIDIA RTX PRO 6000 (96 Go Blackwell SM120, INT4/FP8) ; profilage des goulots et latence Coach réduite 4× (35s → 6–10s) avec contrôleur Python 5 Hz et tests unitaires.'
+                'Moteur de recommandation hybride (proximité Haversine + NLP TF-IDF FR/EN + filtrage collaboratif) sur SQLite avec anonymisation PII temps réel (&lt;1 ms), benchmark offline (HitRate@5 92 %, NDCG@5 73 %) et 6 tests automatisés.'
               ]
             },
             {
-              title: 'Classification CNN de Places de Stationnement sur GPU (Benchmark &amp; Transfer Learning)',
-              tech: 'PyTorch (CUDA) · CNN · Data Augmentation · Fine-Tuning',
+              title: 'FairMatch-NLP — Matching CV/Offre Explicable &amp; Audit de Biais IA',
+              tech: 'Python · NLP · TF-IDF · Fairness (80 %) · FastAPI',
               bullets: [
-                'Comparaison reproductible (1 165 images, 3 classes) d’un CNN from scratch, de stratégies d’augmentation et du transfer learning (extraction vs fine-tuning) avec matrices de confusion, temps d’entraînement et compromis précision/vitesse.'
+                'Parsing CV/offres avec anonymisation aveugle PII, ranking hybride explicable, messages personnalisés et audit d’équité avant/après (règle des 80 %, parité démographique, 100 % précision top-K, 7 tests automatisés).'
               ]
             },
             {
-              title: 'Autoencoder Fraud Detection &amp; Cyber Intrusion (CICIDS2017)',
-              tech: 'PyTorch (CUDA) · FastAPI · Scikit-learn · Streamlit',
+              title: 'BlueprintQuote-AI — Extraction sur Plans, Devis Excel (.xlsx) &amp; Facturation LLM',
+              tech: 'Python · Vision IA · Claude/LLMs · Excel · FastAPI',
               bullets: [
-                'Détection de fraudes bancaires par Autoencoder / Denoising AE entraînés sur GPU NVIDIA (CoCalc / Google Colab) avec explication par variable, et API FastAPI multi-classes sur 78 variables réseau.'
+                'Segmentation de plans architecturaux par vision par ordinateur, export Excel (.xlsx) à formules SUM/TVH 13 % et parsing de suivis de chantier vers facturation périodique (Streamlit + FastAPI, 8 tests automatisés).'
               ]
             },
             {
-              title: 'Holo Keyboard AI, manual-holo &amp; YOLO Vision AI',
-              tech: 'MediaPipe · Three.js · YOLO · OpenCV · WebRTC',
+              title: 'ShopExpress Radar (MLOps &amp; Web Auth, Équipe) · HR Analytics (Rétention RH)',
+              tech: 'Scikit-learn · SHAP · MLflow · FastAPI · Docker · SHA-256',
               bullets: [
-                'Clavier holographique sans contact (frappe Air-Tap 2 mains), manipulation 3D par gestes et détection d’objets temps réel WebRTC.'
+                'Prédiction de retards de livraison (rappel 84,04 %, SHAP, 12 tests FastAPI/Docker, portail 3 rôles SHA-256 sur Netlify) et modélisation de rétention RH sur IBM HR (1 470 employés, 35 variables).'
               ]
             },
             {
-              title: 'ShopExpress Radar (Déploiement IA, Équipe) · SkyRéserve — Aéro Laurentia (Systèmes)',
-              tech: 'MLflow · FastAPI · Docker · SHAP · Agile/Scrum · Draw.io',
+              title: 'Generalist Gaming AI (Kaggle) · Autoencoder Fraud &amp; Cyber Risk (CICIDS2017)',
+              tech: 'PyTorch (CUDA) · SGLang · INT4/FP8 · FastAPI · Streamlit',
               bullets: [
-                'Prédiction de retards de livraison (rappel 84,04 %, API FastAPI/Docker, portail web Netlify) et analyse/conception Agile/Scrum pour Aéro Laurentia (backlog 20 stories, Kanban, 5 wireframes).'
+                'Agent IA temps réel Kaggle sur RTX PRO 6000 (latence réduite 4×), détection de fraudes par Autoencodeurs et classifieur réseau 13 classes / 78 variables.'
               ]
             },
             {
-              title: 'Compétence Coiffure (en ligne) · Beauty Love (GitHub Pages) · Power BI &amp; MongoDB',
-              tech: 'HTML/CSS · Netlify · GitHub Pages · Power BI · MongoDB',
+              title: 'Vision 3D (MedVerse AI, Holo Keyboard, YOLO) · Systèmes &amp; Web (Foodies Chap, SkyRéserve)',
+              tech: 'MediaPipe · Three.js · YOLO · Agile/Scrum · Netlify',
               bullets: [
-                'Sites web responsives livrés (competencecoiffure.com, Beauty Love en équipe), tableaux de bord Power BI et bases documentaires MongoDB.'
+                'Interfaces gestuelles 3D/webcam temps réel, refonte opérationnelle zéro papier (Foodies Chap), analyse Agile/Scrum (SkyRéserve) et sites web déployés (Compétence Coiffure, Beauty Love).'
               ]
             }
           ],
@@ -455,20 +455,20 @@
           downloadBtn: 'Download PDF ↓',
           pdfUrl: './assets/cv/Nadia_Rachelle_Gouroubera_Resume_EN.pdf',
           printBtn: 'Print',
-          role: 'Junior AI Developer | Applied Machine Learning & Deep Learning | NLP & LLMs',
+          role: 'Junior AI Developer | ML, NLP, RecSys, Fairness & Full-Stack Web/APIs',
           availability: 'Open to Work · Junior AI / ML, Data or Co-op Roles (Ottawa, Ontario / Remote)',
           locationLine: 'Ottawa, Ontario, Canada · 819-319-1735',
           summaryTitle: 'Professional Summary',
           summary:
-            'Artificial Intelligence Developer trained at Collège La Cité with hands-on experience in Applied Machine Learning, Applied Deep Learning (PyTorch, TensorFlow/Keras), Computer Vision (YOLO, MediaPipe), NLP/LLM applications (LangChain, Groq, OpenAI) and Systems Analysis & Design. Experienced across data preprocessing, feature engineering, REST APIs (FastAPI/Flask) and web deployment. Bilingual in French and English.',
+            'Artificial Intelligence Developer trained at Collège La Cité with hands-on experience in Applied Machine Learning, hybrid recommender systems, algorithmic fairness & bias auditing (SHAP, 80% rule), Deep Learning & Computer Vision (PyTorch, YOLO, MediaPipe), structured LLM workflows (Claude, OpenAI, Groq, LangChain), and full-stack client/server engineering (FastAPI, Flask, SHA-256 role-based authentication, SQL/SQLite, MongoDB, Docker). Bilingual in English and French.',
           skillsTitle: 'Technical Skills',
           skills: [
-            '<strong>Programming:</strong> Python, JavaScript / Node.js, C#, Java, SQL, HTML5, CSS3',
-            '<strong>Applied Machine Learning:</strong> Supervised learning, classification, regression, clustering, feature engineering, cross-validation, Random Forest, SVM, Logistic Regression',
-            '<strong>Applied Deep Learning, GPU &amp; Vision:</strong> PyTorch (CUDA on NVIDIA GPUs — RTX PRO 6000, Google Colab, CoCalc), SGLang, FlashInfer, INT4/FP8, TensorFlow, Keras, Ultralytics YOLO, MediaPipe, OpenCV, Three.js / WebGL',
-            '<strong>NLP, AI Agents &amp; LLMs:</strong> LangChain, Groq API (Llama 3.3), OpenAI API, prompt engineering, conversational memory, RAG &amp; embeddings fundamentals',
-            '<strong>Systems &amp; Databases:</strong> Systems analysis &amp; design (Agile/Scrum, UML, MoSCoW, Kanban), SQL / NoSQL modeling (MongoDB Atlas), software testing &amp; QA',
-            '<strong>APIs, MLOps &amp; Cloud:</strong> FastAPI, Flask, MLflow, Docker, SHAP, Streamlit, Pandas, NumPy, Power BI, Microsoft Azure fundamentals, Netlify, Git / GitHub'
+            '<strong>Programming:</strong> Python, JavaScript / TypeScript / Node.js, C#, Java, SQL (SQLite), HTML5, CSS3',
+            '<strong>ML, RecSys &amp; AI Fairness:</strong> Classification, hybrid recommendation (geo + NLP + collaborative), bias auditing (80% Disparate Impact rule, SHAP), cross-validation, Random Forest, SVM, Autoencoders',
+            '<strong>Deep Learning, GPU &amp; Vision:</strong> PyTorch (CUDA — RTX PRO 6000, Colab, CoCalc), SGLang, FlashInfer, INT4/FP8, TensorFlow/Keras, floorplan segmentation, YOLO, MediaPipe, OpenCV, Three.js',
+            '<strong>NLP, Agents &amp; LLMs:</strong> Anthropic Claude, OpenAI API, Groq (Llama 3.3), LangChain, structured JSON prompts, resume/job parsing, PII redaction &amp; moderation, RAG &amp; embeddings',
+            '<strong>Full-Stack Web, Server &amp; Auth:</strong> FastAPI, Flask, REST APIs, responsive UI, role-based authentication (SHA-256), SQL / SQLite &amp; MongoDB Atlas, UML / Agile Scrum analysis',
+            '<strong>MLOps, Data &amp; Cloud:</strong> MLflow, Docker, automated QA testing (unittest), Excel (.xlsx) automation, Streamlit, Pandas, NumPy, Power BI, Microsoft Azure fundamentals, Netlify, Git / GitHub'
           ],
           expTitle: 'Technical Experience',
           experiences: [
@@ -497,48 +497,48 @@
               ]
             }
           ],
-          projTitle: 'Selected AI &amp; Software Projects',
+          projTitle: 'Selected AI, Data &amp; Full-Stack Projects',
           projects: [
             {
-              title: 'Generalist Gaming AI Agent — Kaggle Competition (GARC / Princeton)',
-              tech: 'Python · NVIDIA RTX PRO 6000 · SGLang · FlashInfer · unittest',
+              title: 'LocalPulse-RecSys — Hybrid Geospatial Recommender &amp; Privacy Moderation',
+              tech: 'Python · SQLite · NLP · FastAPI · Streamlit',
               bullets: [
-                'Offline real-time AI agent (32 games, 20 FPS, 200 ms grid) on NVIDIA RTX PRO 6000 (96 GB Blackwell SM120, INT4/FP8); profiled inference bottlenecks, cut Coach latency 4× (35s → 6–10s) with 5 Hz Python controllers and automated tests.'
+                'Hybrid local-content recommender (Haversine proximity + bilingual TF-IDF NLP + collaborative filtering) on SQLite with sub-millisecond PII redaction, offline evaluation (HitRate@5 92%, NDCG@5 73%) and 6 automated tests.'
               ]
             },
             {
-              title: 'GPU-Accelerated CNN Parking-Spot Classifier &amp; Benchmark',
-              tech: 'PyTorch (CUDA) · CNN · Data Augmentation · Transfer Learning',
+              title: 'FairMatch-NLP — Explainable Resume–Job Matching &amp; Bias Auditor',
+              tech: 'Python · NLP · TF-IDF · Fairness (80%) · FastAPI',
               bullets: [
-                'Reproducible GPU benchmark (1,165 images, 3 classes) comparing a from-scratch CNN, multi-strategy data augmentation, and transfer learning (feature extraction vs. fine-tuning) on accuracy, training time, and deployment speed/complexity trade-offs.'
+                'NLP resume/job parser with blind PII redaction, explainable hybrid ranking, personalized outreach and before-vs-after fairness audit (80% Disparate Impact rule, 100% top-K precision, 7 automated tests).'
               ]
             },
             {
-              title: 'Autoencoder Fraud Detection &amp; Cyber Intrusion Detection (CICIDS2017)',
-              tech: 'PyTorch (CUDA) · FastAPI · Scikit-learn · Streamlit',
+              title: 'BlueprintQuote-AI — Drawing Takeoff, Formula Excel (.xlsx) &amp; LLM Invoicing',
+              tech: 'Python · Computer Vision · Claude/LLMs · Excel · FastAPI',
               bullets: [
-                'Unsupervised PyTorch Autoencoder / Denoising AE fraud detector trained on NVIDIA GPUs (CoCalc / Google Colab) with per-feature explainability, plus 78-feature CICIDS2017 FastAPI risk classifier.'
+                'Computer-vision architectural floorplan segmentation, formula-enabled Excel (.xlsx) quotes with 13% HST, and LLM-assisted field-log-to-invoicing tracker (Streamlit + FastAPI, 8 automated tests).'
               ]
             },
             {
-              title: 'Holo Keyboard AI, manual-holo &amp; YOLO Vision AI',
-              tech: 'MediaPipe · Three.js · YOLO · OpenCV · WebRTC',
+              title: 'ShopExpress Radar (MLOps &amp; Web Auth, Team) · HR Analytics (Workforce Retention)',
+              tech: 'Scikit-learn · SHAP · MLflow · FastAPI · Docker · SHA-256',
               bullets: [
-                'Contactless two-hand Air-Tap holographic keyboard, 3D gesture manipulation engine and real-time WebRTC object detection.'
+                'End-to-end delivery delay predictor (84.04% recall, SHAP, 12 FastAPI/Docker tests, 3-role SHA-256 portal on Netlify) and IBM HR employee retention modeling (1,470 employees, 35 features).'
               ]
             },
             {
-              title: 'ShopExpress Radar (AI Deployment, Team) · SkyRéserve — Aéro Laurentia (Systems)',
-              tech: 'MLflow · FastAPI · Docker · SHAP · Agile/Scrum · Draw.io',
+              title: 'Generalist Gaming AI (Kaggle) · Autoencoder Fraud &amp; Cyber Risk (CICIDS2017)',
+              tech: 'PyTorch (CUDA) · SGLang · INT4/FP8 · FastAPI · Streamlit',
               bullets: [
-                'End-to-end delivery delay predictor (84.04% recall, FastAPI/Docker, Netlify portal) and Agile/Scrum systems design for Aéro Laurentia (20-story backlog, Kanban, 5 wireframes).'
+                'Offline real-time Kaggle AI agent on RTX PRO 6000 (4× Coach latency reduction), PyTorch Autoencoder fraud detector and 13-class / 78-feature network risk API.'
               ]
             },
             {
-              title: 'Compétence Coiffure (Live) · Beauty Love (GitHub Pages) · Power BI &amp; MongoDB',
-              tech: 'HTML/CSS · Netlify · GitHub Pages · Power BI · MongoDB',
+              title: '3D Vision (MedVerse AI, Holo Keyboard, YOLO) · Systems &amp; Web (Foodies Chap, SkyRéserve)',
+              tech: 'MediaPipe · Three.js · YOLO · Agile/Scrum · Netlify',
               bullets: [
-                'Responsive live websites (competencecoiffure.com, Beauty Love team site), Power BI dashboards and MongoDB collections.'
+                'Contactless 3D/webcam gesture interfaces, paperless SMB workflow redesign (Foodies Chap), Agile/Scrum architecture (SkyRéserve) and live client/team websites (Compétence Coiffure, Beauty Love).'
               ]
             }
           ],
