@@ -56,7 +56,7 @@ export const I18N = {
     personalProjectsSub: 'Applications IA, vision par ordinateur, cybersécurité et web conçues de façon autonome.',
     teamProjectsTitle: 'Projets en équipe',
     teamProjectsSub: 'Projets collaboratifs réalisés en équipe : déploiement IA, analyse de systèmes et développement web.',
-    filterAll: 'Tous (9)',
+    filterAll: 'Tous (10)',
     filterVision: 'Vision & 3D',
     filterDl: 'ML, DL & Sécurité',
     filterWeb: 'Web & Systèmes',
@@ -137,7 +137,7 @@ export const I18N = {
     personalProjectsSub: 'AI, computer vision, cybersecurity and web applications built independently.',
     teamProjectsTitle: 'Team Projects',
     teamProjectsSub: 'Collaborative projects built in teams across AI deployment, systems analysis and web design.',
-    filterAll: 'All (9)',
+    filterAll: 'All (10)',
     filterVision: 'Vision & 3D',
     filterDl: 'ML, DL & Security',
     filterWeb: 'Web & Systems',
@@ -310,6 +310,21 @@ export const BADGES = [
 ]
 
 export const PROJECTS = [
+  {
+    id: 'blueprintquote-ai',
+    scope: 'personal',
+    category: 'vision',
+    tag: { fr: 'Vision IA · LLMs · Excel', en: 'Vision AI · LLMs · Excel' },
+    title: 'BlueprintQuote-AI',
+    summary: {
+      fr: 'Système d’extraction automatique de surfaces sur plans architecturaux (vision par ordinateur + calibration d’échelle) avec génération de devis Excel (.xlsx à formules), suivi de travaux assisté par LLM (Claude/OpenAI/Groq) et facturation périodique.',
+      en: 'Automated architectural floorplan takeoff (computer vision room segmentation & scale calibration) with formula-enabled Excel (.xlsx) quote generation, LLM-assisted scope-of-work tracking and progress invoicing.'
+    },
+    tech: ['Python', 'Computer Vision', 'LLMs', 'FastAPI', 'Streamlit', 'Excel (.xlsx)'],
+    image: './assets/img/projects/blueprintquote-ai.png',
+    repoUrl: 'https://github.com/Nadi-0804/BlueprintQuote-AI',
+    liveUrl: null
+  },
   {
     id: 'holo-keyboard',
     scope: 'personal',
