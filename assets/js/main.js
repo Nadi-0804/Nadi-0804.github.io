@@ -1,5 +1,5 @@
-import { BADGES, EXPERIENCES, I18N, PROJECTS, TECH_STACK } from './data.js'
-import { initParticleNetwork, initPortraitOrbit } from './motionBg.js'
+import { BADGES, EXPERIENCES, I18N, PROJECTS, TECH_STACK } from './data.js?v=20270102'
+import { initParticleNetwork, initPortraitOrbit } from './motionBg.js?v=20270102'
 
 const projectsGrid = document.querySelector('#projects-grid')
 const stackGrid = document.querySelector('#stack-grid')

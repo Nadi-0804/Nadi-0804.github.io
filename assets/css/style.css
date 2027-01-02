@@ -1007,8 +1007,10 @@ main,
 }
 
 .project-summary {
-  font-size: 14px;
-  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.62;
+  color: var(--text);
+  opacity: 0.9;
 }
 
 .project-tech,
@@ -1368,8 +1370,12 @@ main,
 }
 
 @media (max-width: 520px) {
-  .nav-actions .btn-secondary:not(.lang-btn) {
+  .nav-actions .btn-secondary:not(.lang-btn):not(#back-projects-btn) {
     display: none;
+  }
+
+  .project-links .btn-primary {
+    width: 100%;
   }
 
   .welcome-pill {

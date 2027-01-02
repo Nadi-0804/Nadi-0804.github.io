@@ -1,5 +1,5 @@
-import { PROJECTS } from './data.js'
-import { PROJECT_DETAILS } from './projectDetails.js'
+import { PROJECTS } from './data.js?v=20270102'
+import { PROJECT_DETAILS } from './projectDetails.js?v=20270102'
 
 const root = document.querySelector('#project-detail-root')
 const langToggle = document.querySelector('#lang-toggle')
