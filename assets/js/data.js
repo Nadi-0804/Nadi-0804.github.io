@@ -76,6 +76,7 @@ export const I18N = {
     cvPdfChip: 'CV PDF ↓',
     backToTop: 'Haut de page ↑',
     enlargeHint: 'Agrandir l’interface',
+    storyBtn: 'Lire la fiche →',
     previewBtn: 'Voir l’aperçu ↗',
     codeBtn: 'Code GitHub ↗',
     siteBtn: 'Visiter le site ↗'
@@ -157,6 +158,7 @@ export const I18N = {
     cvPdfChip: 'Resume PDF ↓',
     backToTop: 'Back to top ↑',
     enlargeHint: 'Zoom interface',
+    storyBtn: 'Read story →',
     previewBtn: 'View preview ↗',
     codeBtn: 'GitHub Code ↗',
     siteBtn: 'Visit live site ↗'
@@ -317,8 +319,8 @@ export const PROJECTS = [
     tag: { fr: 'RecSys · Géo & NLP', en: 'RecSys · Geo & NLP' },
     title: 'LocalPulse-RecSys',
     summary: {
-      fr: 'Système de recommandation hybride de contenus locaux (proximité géospatiale Haversine + NLP TF-IDF FR/EN + filtrage collaboratif sur SQLite) avec modération/anonymisation temps réel (<1 ms) et évaluation offline HitRate@5 & NDCG@5.',
-      en: 'Hybrid local-content recommendation engine (Haversine geospatial proximity + bilingual TF-IDF NLP + collaborative filtering on SQLite) with sub-millisecond anonymous story privacy moderation and offline HitRate@5 & NDCG@5 benchmarking.'
+      fr: 'Aide les habitants d’une ville à découvrir les meilleures infos autour d’eux (quartier, sorties, cafés) tout en protégeant automatiquement la vie privée des messages anonymes.',
+      en: 'Helps city residents discover genuinely nearby local stories and events while automatically protecting personal privacy on anonymous posts.'
     },
     tech: ['Python', 'SQL / SQLite', 'Hybrid RecSys', 'NLP', 'FastAPI', 'Streamlit'],
     image: './assets/img/projects/localpulse-recsys.png',
@@ -332,8 +334,8 @@ export const PROJECTS = [
     tag: { fr: 'NLP · Fairness & Audit IA', en: 'NLP · Fairness & AI Audit' },
     title: 'FairMatch-NLP',
     summary: {
-      fr: 'Moteur NLP explicable de matching CV ↔ offre avec anonymisation PII/attributs sensibles, génération de messages personnalisés et audit d’équité algorithmique avant/après (règle des 80 %, parité démographique, égalité des chances).',
-      en: 'Explainable NLP resume–job matching engine with blind PII/demographic redaction, personalized recruiter outreach, and before-vs-after algorithmic fairness auditing (80% Disparate Impact rule, Demographic Parity, Equal Opportunity).'
+      fr: 'Rend le tri des CV plus juste et transparent : masque les données personnelles avant l’analyse, explique clairement chaque note et vérifie qu’aucun groupe n’est défavorisé.',
+      en: 'Makes hiring fairer and transparent: masks personal identifiers before screening, explains every score clearly, and checks that no group is unfairly penalized.'
     },
     tech: ['Python', 'NLP / TF-IDF', 'Fairness Audit', 'FastAPI', 'Streamlit'],
     image: './assets/img/projects/fairmatch-nlp.png',
@@ -347,8 +349,8 @@ export const PROJECTS = [
     tag: { fr: 'Vision IA · LLMs · Excel', en: 'Vision AI · LLMs · Excel' },
     title: 'BlueprintQuote-AI',
     summary: {
-      fr: 'Système d’extraction automatique de surfaces sur plans architecturaux (vision par ordinateur + calibration d’échelle) avec génération de devis Excel (.xlsx à formules), suivi de travaux assisté par LLM (Claude/OpenAI/Groq) et facturation périodique.',
-      en: 'Automated architectural floorplan takeoff (computer vision room segmentation & scale calibration) with formula-enabled Excel (.xlsx) quote generation, LLM-assisted scope-of-work tracking and progress invoicing.'
+      fr: 'Aide les entreprises de construction à mesurer automatiquement un plan pour créer un devis Excel, puis à transformer les messages de chantier en suivi de facturation clair.',
+      en: 'Helps construction teams measure architectural floorplans into ready-to-edit Excel quotes and turn raw site updates into clear progress billing notes.'
     },
     tech: ['Python', 'Computer Vision', 'LLMs', 'FastAPI', 'Streamlit', 'Excel (.xlsx)'],
     image: './assets/img/projects/blueprintquote-ai.png',
@@ -392,8 +394,8 @@ export const PROJECTS = [
     tag: { fr: 'Deep Learning · PyTorch', en: 'Deep Learning · PyTorch' },
     title: 'Autoencoder Fraud Detection',
     summary: {
-      fr: 'Détection de fraudes bancaires par PyTorch en comparant un Autoencodeur classique et un Denoising Autoencoder entraînés sur les transactions saines, avec explication variable par variable.',
-      en: 'Unsupervised credit card fraud detection in PyTorch comparing an Autoencoder and a Denoising Autoencoder trained on normal transactions with per-feature anomaly breakdown.'
+      fr: 'Repère automatiquement les paiements par carte bancaire suspects, même face à de nouvelles fraudes, en expliquant clairement pourquoi chaque alerte se déclenche.',
+      en: 'Automatically spots suspicious bank card payments—even brand-new fraud patterns—and clearly explains why each alert was triggered.'
     },
     tech: ['PyTorch', 'Scikit-learn', 'Pandas', 'Streamlit'],
     image: './assets/img/projects/autoencoder.png',
@@ -410,8 +412,8 @@ export const PROJECTS = [
       en: 'Network Intrusion Risk Prediction'
     },
     summary: {
-      fr: 'Classification de trafic réseau sur CICIDS2017 (78 variables, 13 classes d’attaques) combinant une API FastAPI et un tableau de bord Streamlit avec scénarios pré-calibrés et analyse CSV.',
-      en: 'Network intrusion detection on CICIDS2017 (78 features, 13 classes) pairing a hardened FastAPI backend with a Streamlit dashboard, calibrated presets and CSV batch export.'
+      fr: 'Analyse le trafic informatique d’une organisation pour distinguer une activité normale de 13 types de cyberattaques, via un tableau de bord simple et des fichiers CSV.',
+      en: 'Analyzes network traffic to separate healthy activity from 13 types of cyberattacks through an intuitive dashboard and CSV batch analysis.'
     },
     tech: ['FastAPI', 'Random Forest', 'CICIDS2017', 'Streamlit'],
     image: './assets/img/projects/cyber-risk.png',
@@ -462,8 +464,8 @@ export const PROJECTS = [
       en: 'ShopExpress Radar — Delivery Delay Predictor'
     },
     summary: {
-      fr: 'Prédiction des retards de livraison dès l’expédition (7 variables sans fuite, rappel 84,04 %, F1 72,45 %) déployée de bout en bout avec MLflow, FastAPI (12 tests), Docker et une plateforme web/mobile à 3 profils métiers (SHA-256) sur Netlify.',
-      en: 'Shipment-time delivery delay prediction (7 leak-free features, 84.04% recall, 72.45% F1) deployed end-to-end with MLflow, FastAPI (12 tests), Docker and a 3-role web/mobile platform (SHA-256) on Netlify.'
+      fr: 'Anticipe dès l’expédition si un colis risque d’arriver en retard (84 % des retards détectés) dans une plateforme web sécurisée à 3 profils pour agir avant le client.',
+      en: 'Predicts at shipping time whether a parcel may arrive late (84% of delays caught) inside a live 3-role web platform so teams can act early.'
     },
     tech: ['Scikit-learn', 'MLflow', 'FastAPI', 'Docker', 'SHAP', 'Netlify'],
     image: './assets/img/projects/shopexpress-radar.png',
@@ -484,8 +486,8 @@ export const PROJECTS = [
       en: 'SkyRéserve — Aéro Laurentia'
     },
     summary: {
-      fr: 'Analyse et conception complète du système de réservation en ligne pour la compagnie régionale Aéro Laurentia (14 villes) : cadrage Agile/Scrum, Product Backlog de 20 user stories (MoSCoW), tableau Kanban Trello, Sprint 1 (15 SP) et 5 maquettes interactives draw.io (Desktop & Mobile, parcours bilingue < 5 min).',
-      en: 'End-to-end systems analysis and design of an online booking platform for regional airline Aéro Laurentia (14 cities): Agile/Scrum framework, 20-story MoSCoW Product Backlog, Trello Kanban board, Sprint 1 (15 SP) and 5 responsive draw.io wireframes (Desktop & Mobile bilingual flow < 5 min).'
+      fr: 'Conception complète d’une plateforme de réservation de vols pour une compagnie régionale (14 villes) avec 20 besoins priorisés et 5 maquettes pensées pour réserver en moins de 5 minutes.',
+      en: 'Complete blueprint for a regional airline booking platform (14 cities) with 20 prioritized user needs and 5 responsive mockups built for sub-5-minute booking.'
     },
     tech: ['Agile / Scrum', 'MoSCoW', 'Draw.io Wireframes', 'Kanban (Trello)', 'Analyse Systèmes'],
     image: './assets/img/projects/aero-laurentia.png',

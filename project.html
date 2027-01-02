@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fiche Projet — Nadia Rachelle Gouroubera</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./assets/css/style.css" />
+  </head>
+  <body>
+    <div class="ambient-glow" aria-hidden="true"></div>
+
+    <header class="navbar">
+      <div class="nav-inner">
+        <a href="./index.html" class="brand">
+          <span class="brand-dot"></span>
+          <span>Nadia Rachelle</span>
+        </a>
+
+        <div class="nav-actions">
+          <a href="./index.html#projets" class="btn-secondary btn-sm" id="back-projects-btn">
+            ← Tous les projets
+          </a>
+          <button
+            type="button"
+            id="lang-toggle"
+            class="btn-secondary btn-sm lang-btn"
+            title="Switch language FR / EN"
+          >
+            EN
+          </button>
+          <a href="./cv.html" target="_blank" rel="noopener" class="btn-secondary btn-sm" id="nav-cv-btn">
+            Mon CV
+          </a>
+          <button
+            type="button"
+            id="theme-toggle"
+            class="btn-icon"
+            title="Changer de thème"
+            aria-label="Changer de thème"
+          >
+            ☀
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="project-detail-shell" id="project-detail-root"></main>
+
+    <script type="module" src="./assets/js/projectPage.js"></script>
+  </body>
+</html>

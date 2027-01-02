@@ -277,8 +277,11 @@ function buildProjectCard(project, t) {
   const card = document.createElement('article')
   card.className = 'project-card reveal-item'
   const title = tVal(project.title)
+  const detailUrl = `./project.html?id=${encodeURIComponent(project.id)}`
 
-  const links = []
+  const links = [
+    `<a href="${detailUrl}" class="btn-primary btn-sm">${t.storyBtn}</a>`
+  ]
   if (project.repoUrl) {
     links.push(
       `<a href="${project.repoUrl}" target="_blank" rel="noopener" class="btn-secondary btn-sm">${t.codeBtn}</a>`
@@ -286,12 +289,7 @@ function buildProjectCard(project, t) {
   }
   if (project.liveUrl) {
     links.push(
-      `<a href="${project.liveUrl}" target="_blank" rel="noopener" class="btn-primary btn-sm">${t.siteBtn}</a>`
-    )
-  }
-  if (!project.repoUrl && !project.liveUrl) {
-    links.push(
-      `<button type="button" class="btn-secondary btn-sm project-open-preview">${t.previewBtn}</button>`
+      `<a href="${project.liveUrl}" target="_blank" rel="noopener" class="btn-secondary btn-sm">${t.siteBtn}</a>`
     )
   }
 
@@ -306,7 +304,7 @@ function buildProjectCard(project, t) {
     </button>
     <div class="project-body">
       <span class="project-tag">${project.tag[currentLang]}</span>
-      <h3>${title}</h3>
+      <h3><a href="${detailUrl}" class="project-title-link">${title}</a></h3>
       ${teamBadgeHtml}
       <p class="project-summary">${project.summary[currentLang]}</p>
       <div class="project-tech">
